@@ -25,7 +25,13 @@ The build is tested with a throwaway test CA only. Nothing below is in the repos
 
 - [ ] README.md answers written by the responsible human submitter, including the
       AI-assisted submission declaration.
-- [ ] Both security contacts: PGP keys on keyserver.ubuntu.com and/or as .asc files here.
+- [x] Both security contacts have PGP keys on keyserver.ubuntu.com and keys.openpgp.org:
+      Teodor-Cristian RADOI 83BB439C113F59928710F2E754EFC7F658A7CA37,
+      Gunal Sadic A883F65E2B8A16B5A0998AAEE56C9EEDAA1A93F5.
+- [ ] Their exported public keys as .asc files here, so the review does not depend on a keyserver.
+- Note: shim 16.1 or later only, never 16.0. Under 16.0 the AlmaLinux stub cannot load its
+  kernel; 16.1 caches the sections it verified and loads it. So the systemd PR #174 is optional
+  hardening for us, not a requirement.
 - [ ] Our systemd-boot and systemd-stub builds (SBAT `systemd-boot.zeroday`,
       `systemd-stub.zeroday`) published with their sources and build instructions.
 - [ ] Tag `zeroday-shim-x86_64-YYYYMMDD`, push, open the issue with the tag link.

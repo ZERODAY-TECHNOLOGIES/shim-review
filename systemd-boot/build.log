@@ -1,0 +1,953 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 6.34kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B 0.0s done
+#3 DONE 0.1s
+
+#4 [build 1/6] FROM docker.io/library/almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
+#4 ...
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#4 [build 1/6] FROM docker.io/library/almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
+#4 resolve docker.io/library/almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375
+#4 resolve docker.io/library/almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375 0.2s done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 334.50kB 0.1s done
+#5 DONE 0.3s
+
+#6 [build 2/6] RUN rm -f /etc/yum.repos.d/*.repo  && for r in BaseOS AppStream CRB; do       printf '[alma-10.3-%s]\nname=AlmaLinux 10.3 %s\nbaseurl=https://repo.almalinux.org/almalinux/10.3/%s/x86_64/os/,https://vault.almalinux.org/10.3/%s/x86_64/os/\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10\n'         "$r" "$r" "$r" "$r" > "/etc/yum.repos.d/alma-10.3-$r.repo";     done  && dnf -y install --setopt=install_weak_deps=False       gcc-14.4.1-5.el10_3.alma.3       cpp-14.4.1-5.el10_3.alma.3       libgcc-14.4.1-5.el10_3.alma.3       binutils-2.41-66.el10_3.alma.1       glibc-devel-2.39-147.el10_3.alma.1       kernel-headers-6.12.0-264.25.1.el10_3       python3-3.12.16-3.el10_3       python3-libs-3.12.16-3.el10_3       python3-jinja2-3.1.6-1.el10_0       python3-pyelftools-0.30-7.el10       meson-1.7.2-1.el10.alma.1       ninja-build-1.11.1-9.el10       gperf-3.1-21.el10       pkgconf-pkg-config-2.1.0-3.el10       libcap-devel-2.69-7.el10_2.1       libmount-devel-2.40.2-24.el10_3.24       libxcrypt-devel-4.4.36-10.el10       git-core-2.52.1-1.el10_3       cpio-2.15-3.el10       diffutils-3.10-8.el10  && dnf clean all  && rpm -qa --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort > /build-env.txt  && grep -E '^(gcc|binutils|glibc-devel|python3|python3-pyelftools|meson|ninja-build|rpm)-[0-9]' /build-env.txt
+#6 1.965 AlmaLinux 10.3 AppStream                        3.0 MB/s | 3.0 MB     00:01    
+#6 5.416 AlmaLinux 10.3 BaseOS                           4.6 MB/s |  14 MB     00:03    
+#6 7.378 AlmaLinux 10.3 CRB                              1.5 MB/s | 799 kB     00:00    
+#6 8.037 Package libgcc-14.4.1-5.el10_3.alma.3.x86_64 is already installed.
+#6 8.037 Package binutils-2.41-66.el10_3.alma.1.x86_64 is already installed.
+#6 8.146 Dependencies resolved.
+#6 8.150 ================================================================================
+#6 8.150  Package            Arch   Version                    Repository           Size
+#6 8.150 ================================================================================
+#6 8.150 Installing:
+#6 8.150  cpio               x86_64 2.15-3.el10                alma-10.3-BaseOS    295 k
+#6 8.150  cpp                x86_64 14.4.1-5.el10_3.alma.3     alma-10.3-AppStream  13 M
+#6 8.150  diffutils          x86_64 3.10-8.el10                alma-10.3-BaseOS    411 k
+#6 8.150  gcc                x86_64 14.4.1-5.el10_3.alma.3     alma-10.3-AppStream  38 M
+#6 8.150  git-core           x86_64 2.52.1-1.el10_3            alma-10.3-AppStream 5.1 M
+#6 8.150  glibc-devel        x86_64 2.39-147.el10_3.alma.1     alma-10.3-AppStream 582 k
+#6 8.150  gperf              x86_64 3.1-21.el10                alma-10.3-AppStream 400 k
+#6 8.150  kernel-headers     x86_64 6.12.0-264.25.1.el10_3     alma-10.3-AppStream 3.4 M
+#6 8.150  libcap-devel       x86_64 2.69-7.el10_2.1            alma-10.3-AppStream  47 k
+#6 8.150  libmount-devel     x86_64 2.40.2-24.el10_3.24        alma-10.3-AppStream  26 k
+#6 8.150  libxcrypt-devel    x86_64 4.4.36-10.el10             alma-10.3-AppStream  33 k
+#6 8.150  meson              noarch 1.7.2-1.el10.alma.1        alma-10.3-CRB       2.1 M
+#6 8.150  ninja-build        x86_64 1.11.1-9.el10              alma-10.3-CRB       181 k
+#6 8.150  pkgconf-pkg-config x86_64 2.1.0-3.el10               alma-10.3-BaseOS    9.7 k
+#6 8.150  python3-jinja2     noarch 3.1.6-1.el10_0             alma-10.3-AppStream 330 k
+#6 8.150  python3-pyelftools noarch 0.30-7.el10                alma-10.3-CRB       390 k
+#6 8.150 Upgrading:
+#6 8.150  python3            x86_64 3.12.16-3.el10_3           alma-10.3-BaseOS     28 k
+#6 8.150  python3-libs       x86_64 3.12.16-3.el10_3           alma-10.3-BaseOS    9.4 M
+#6 8.150 Installing dependencies:
+#6 8.150  authselect         x86_64 1.5.3-1.el10               alma-10.3-BaseOS    223 k
+#6 8.150  authselect-libs    x86_64 1.5.3-1.el10               alma-10.3-BaseOS    244 k
+#6 8.150  cracklib           x86_64 2.9.11-8.el10              alma-10.3-BaseOS     97 k
+#6 8.150  cracklib-dicts     x86_64 2.9.11-8.el10              alma-10.3-BaseOS    3.6 M
+#6 8.150  emacs-filesystem   noarch 1:29.4-19.el10_3           alma-10.3-BaseOS    8.0 k
+#6 8.150  gdbm               x86_64 1:1.23-12.el10_0           alma-10.3-BaseOS    154 k
+#6 8.150  libblkid-devel     x86_64 2.40.2-24.el10_3.24        alma-10.3-AppStream  25 k
+#6 8.150  libcbor            x86_64 0.11.0-3.el10              alma-10.3-BaseOS     33 k
+#6 8.150  libedit            x86_64 3.1-52.20230828cvs.el10    alma-10.3-BaseOS    105 k
+#6 8.150  libfido2           x86_64 1.14.0-7.el10              alma-10.3-BaseOS     98 k
+#6 8.150  libmpc             x86_64 1.3.1-7.el10               alma-10.3-AppStream  71 k
+#6 8.150  libpkgconf         x86_64 2.1.0-3.el10               alma-10.3-BaseOS     38 k
+#6 8.150  libpwquality       x86_64 1.4.5-13.el10              alma-10.3-BaseOS    107 k
+#6 8.150  libselinux-devel   x86_64 3.11-2.el10                alma-10.3-AppStream 165 k
+#6 8.150  libsepol-devel     x86_64 3.11-2.el10                alma-10.3-AppStream  51 k
+#6 8.150  libutempter        x86_64 1.2.1-15.el10              alma-10.3-BaseOS     26 k
+#6 8.150  make               x86_64 1:4.4.1-9.el10             alma-10.3-BaseOS    589 k
+#6 8.150  openssh            x86_64 9.9p1-34.el10_3.alma.1     alma-10.3-BaseOS    354 k
+#6 8.150  openssh-clients    x86_64 9.9p1-34.el10_3.alma.1     alma-10.3-BaseOS    754 k
+#6 8.150  pam                x86_64 1.6.1-11.el10              alma-10.3-BaseOS    563 k
+#6 8.150  pcre2-devel        x86_64 10.44-1.5.el10_2           alma-10.3-AppStream 534 k
+#6 8.150  pcre2-utf16        x86_64 10.44-1.5.el10_2           alma-10.3-AppStream 224 k
+#6 8.150  pcre2-utf32        x86_64 10.44-1.5.el10_2           alma-10.3-AppStream 211 k
+#6 8.150  pkgconf            x86_64 2.1.0-3.el10               alma-10.3-BaseOS     43 k
+#6 8.150  pkgconf-m4         noarch 2.1.0-3.el10               alma-10.3-BaseOS     14 k
+#6 8.150  python3-markupsafe x86_64 2.1.3-6.el10               alma-10.3-AppStream  35 k
+#6 8.150  python3-setuptools noarch 69.0.3-12.el10_0           alma-10.3-BaseOS    1.4 M
+#6 8.150  util-linux         x86_64 2.40.2-24.el10_3.24        alma-10.3-BaseOS    1.2 M
+#6 8.150  vim-filesystem     noarch 2:9.1.083-26.el10_3        alma-10.3-BaseOS     14 k
+#6 8.150 
+#6 8.150 Transaction Summary
+#6 8.150 ================================================================================
+#6 8.150 Install  45 Packages
+#6 8.150 Upgrade   2 Packages
+#6 8.150 
+#6 8.154 Total download size: 85 M
+#6 8.154 Downloading Packages:
+#6 9.831 (1/47): git-core-2.52.1-1.el10_3.x86_64.rpm     3.1 MB/s | 5.1 MB     00:01    
+#6 11.48 (2/47): cpp-14.4.1-5.el10_3.alma.3.x86_64.rpm   3.9 MB/s |  13 MB     00:03    
+#6 11.59 (3/47): glibc-devel-2.39-147.el10_3.alma.1.x86_ 333 kB/s | 582 kB     00:01    
+#6 11.70 (4/47): gperf-3.1-21.el10.x86_64.rpm            1.8 MB/s | 400 kB     00:00    
+#6 12.54 (5/47): kernel-headers-6.12.0-264.25.1.el10_3.x 3.6 MB/s | 3.4 MB     00:00    
+#6 12.56 (6/47): libblkid-devel-2.40.2-24.el10_3.24.x86_  29 kB/s |  25 kB     00:00    
+#6 12.59 (7/47): libcap-devel-2.69-7.el10_2.1.x86_64.rpm 872 kB/s |  47 kB     00:00    
+#6 12.61 (8/47): libmount-devel-2.40.2-24.el10_3.24.x86_ 464 kB/s |  26 kB     00:00    
+#6 12.68 (9/47): libmpc-1.3.1-7.el10.x86_64.rpm          806 kB/s |  71 kB     00:00    
+#6 12.75 (10/47): libselinux-devel-3.11-2.el10.x86_64.rp 1.2 MB/s | 165 kB     00:00    
+#6 12.77 (11/47): libsepol-devel-3.11-2.el10.x86_64.rpm  592 kB/s |  51 kB     00:00    
+#6 12.81 (12/47): libxcrypt-devel-4.4.36-10.el10.x86_64. 518 kB/s |  33 kB     00:00    
+#6 13.01 (13/47): pcre2-devel-10.44-1.5.el10_2.x86_64.rp 2.2 MB/s | 534 kB     00:00    
+#6 13.05 (14/47): pcre2-utf16-10.44-1.5.el10_2.x86_64.rp 972 kB/s | 224 kB     00:00    
+#6 13.16 (15/47): pcre2-utf32-10.44-1.5.el10_2.x86_64.rp 1.3 MB/s | 211 kB     00:00    
+#6 13.22 (16/47): python3-jinja2-3.1.6-1.el10_0.noarch.r 1.9 MB/s | 330 kB     00:00    
+#6 13.24 (17/47): python3-markupsafe-2.1.3-6.el10.x86_64 455 kB/s |  35 kB     00:00    
+#6 13.33 (18/47): authselect-1.5.3-1.el10.x86_64.rpm     2.0 MB/s | 223 kB     00:00    
+#6 13.39 (19/47): authselect-libs-1.5.3-1.el10.x86_64.rp 1.6 MB/s | 244 kB     00:00    
+#6 13.49 (20/47): cpio-2.15-3.el10.x86_64.rpm            1.9 MB/s | 295 kB     00:00    
+#6 13.52 (21/47): cracklib-2.9.11-8.el10.x86_64.rpm      746 kB/s |  97 kB     00:00    
+#6 14.47 (22/47): cracklib-dicts-2.9.11-8.el10.x86_64.rp 3.7 MB/s | 3.6 MB     00:00    
+#6 14.53 (23/47): diffutils-3.10-8.el10.x86_64.rpm       409 kB/s | 411 kB     00:01    
+#6 14.55 (24/47): emacs-filesystem-29.4-19.el10_3.noarch 105 kB/s | 8.0 kB     00:00    
+#6 14.62 (25/47): libcbor-0.11.0-3.el10.x86_64.rpm       494 kB/s |  33 kB     00:00    
+#6 14.65 (26/47): gdbm-1.23-12.el10_0.x86_64.rpm         1.2 MB/s | 154 kB     00:00    
+#6 14.73 (27/47): libedit-3.1-52.20230828cvs.el10.x86_64 956 kB/s | 105 kB     00:00    
+#6 14.75 (28/47): libfido2-1.14.0-7.el10.x86_64.rpm      984 kB/s |  98 kB     00:00    
+#6 14.79 (29/47): libpkgconf-2.1.0-3.el10.x86_64.rpm     633 kB/s |  38 kB     00:00    
+#6 14.87 (30/47): libpwquality-1.4.5-13.el10.x86_64.rpm  957 kB/s | 107 kB     00:00    
+#6 14.89 (31/47): libutempter-1.2.1-15.el10.x86_64.rpm   312 kB/s |  26 kB     00:00    
+#6 15.08 (32/47): make-4.4.1-9.el10.x86_64.rpm           2.7 MB/s | 589 kB     00:00    
+#6 15.17 (33/47): openssh-9.9p1-34.el10_3.alma.1.x86_64. 1.3 MB/s | 354 kB     00:00    
+#6 15.33 (34/47): openssh-clients-9.9p1-34.el10_3.alma.1 3.0 MB/s | 754 kB     00:00    
+#6 15.49 (35/47): pam-1.6.1-11.el10.x86_64.rpm           1.7 MB/s | 563 kB     00:00    
+#6 15.51 (36/47): pkgconf-2.1.0-3.el10.x86_64.rpm        246 kB/s |  43 kB     00:00    
+#6 15.55 (37/47): pkgconf-m4-2.1.0-3.el10.noarch.rpm     239 kB/s |  14 kB     00:00    
+#6 15.57 (38/47): pkgconf-pkg-config-2.1.0-3.el10.x86_64 177 kB/s | 9.7 kB     00:00    
+#6 15.97 (39/47): python3-setuptools-69.0.3-12.el10_0.no 3.4 MB/s | 1.4 MB     00:00    
+#6 16.22 (40/47): util-linux-2.40.2-24.el10_3.24.x86_64. 1.9 MB/s | 1.2 MB     00:00    
+#6 16.24 (41/47): vim-filesystem-9.1.083-26.el10_3.noarc  51 kB/s |  14 kB     00:00    
+#6 16.81 (42/47): meson-1.7.2-1.el10.alma.1.noarch.rpm   3.6 MB/s | 2.1 MB     00:00    
+#6 16.83 (43/47): ninja-build-1.11.1-9.el10.x86_64.rpm   305 kB/s | 181 kB     00:00    
+#6 17.03 (44/47): gcc-14.4.1-5.el10_3.alma.3.x86_64.rpm  4.3 MB/s |  38 MB     00:08    
+#6 17.04 (45/47): python3-3.12.16-3.el10_3.x86_64.rpm    132 kB/s |  28 kB     00:00    
+#6 17.15 (46/47): python3-pyelftools-0.30-7.el10.noarch. 1.1 MB/s | 390 kB     00:00    
+#6 18.92 (47/47): python3-libs-3.12.16-3.el10_3.x86_64.r 5.0 MB/s | 9.4 MB     00:01    
+#6 18.93 --------------------------------------------------------------------------------
+#6 18.93 Total                                           7.8 MB/s |  85 MB     00:10     
+#6 20.40 Running transaction check
+#6 20.57 Transaction check succeeded.
+#6 20.57 Running transaction test
+#6 21.41 Transaction test succeeded.
+#6 21.41 Running transaction
+#6 23.08   Preparing        :                                                        1/1 
+#6 25.11   Upgrading        : python3-libs-3.12.16-3.el10_3.x86_64                  1/49 
+#6 25.19   Upgrading        : python3-3.12.16-3.el10_3.x86_64                       2/49 
+#6 25.24   Installing       : cracklib-2.9.11-8.el10.x86_64                         3/49 
+#6 25.32   Installing       : authselect-libs-1.5.3-1.el10.x86_64                   4/49 
+#6 25.35   Installing       : libmpc-1.3.1-7.el10.x86_64                            5/49 
+#6 25.98   Installing       : cpp-14.4.1-5.el10_3.alma.3.x86_64                     6/49 
+#6 26.14   Installing       : cracklib-dicts-2.9.11-8.el10.x86_64                   7/49 
+#6 26.18   Installing       : libpwquality-1.4.5-13.el10.x86_64                     8/49 
+#6 26.22   Installing       : python3-markupsafe-2.1.3-6.el10.x86_64                9/49 
+#6 26.68   Installing       : python3-setuptools-69.0.3-12.el10_0.noarch           10/49 
+#6 26.75   Installing       : vim-filesystem-2:9.1.083-26.el10_3.noarch            11/49 
+#6 26.78   Installing       : pkgconf-m4-2.1.0-3.el10.noarch                       12/49 
+#6 26.83   Installing       : make-1:4.4.1-9.el10.x86_64                           13/49 
+#6 26.85   Running scriptlet: libutempter-1.2.1-15.el10.x86_64                     14/49 
+#6 26.99   Installing       : libutempter-1.2.1-15.el10.x86_64                     14/49 
+#6 27.02   Installing       : libpkgconf-2.1.0-3.el10.x86_64                       15/49 
+#6 27.04   Installing       : pkgconf-2.1.0-3.el10.x86_64                          16/49 
+#6 27.07   Installing       : pkgconf-pkg-config-2.1.0-3.el10.x86_64               17/49 
+#6 27.10   Installing       : libblkid-devel-2.40.2-24.el10_3.24.x86_64            18/49 
+#6 27.14   Installing       : libsepol-devel-3.11-2.el10.x86_64                    19/49 
+#6 27.17   Installing       : libedit-3.1-52.20230828cvs.el10.x86_64               20/49 
+#6 27.20   Installing       : libcbor-0.11.0-3.el10.x86_64                         21/49 
+#6 27.23   Installing       : libfido2-1.14.0-7.el10.x86_64                        22/49 
+#6 27.25   Installing       : gdbm-1:1.23-12.el10_0.x86_64                         23/49 
+#6 27.39   Installing       : pam-1.6.1-11.el10.x86_64                             24/49 
+#6 27.62   Installing       : util-linux-2.40.2-24.el10_3.24.x86_64                25/49 
+#6 27.62 warning: /etc/adjtime created as /etc/adjtime.rpmnew
+#6 27.62 
+#6 27.66   Running scriptlet: util-linux-2.40.2-24.el10_3.24.x86_64                25/49 
+#6 27.71 Created symlink '/etc/systemd/system/timers.target.wants/fstrim.timer' → '/usr/lib/systemd/system/fstrim.timer'.
+#6 27.71 
+#6 27.74   Installing       : openssh-9.9p1-34.el10_3.alma.1.x86_64                26/49 
+#6 27.82   Installing       : openssh-clients-9.9p1-34.el10_3.alma.1.x86_64        27/49 
+#6 27.84   Running scriptlet: openssh-clients-9.9p1-34.el10_3.alma.1.x86_64        27/49 
+#6 27.89   Installing       : emacs-filesystem-1:29.4-19.el10_3.noarch             28/49 
+#6 27.92   Installing       : ninja-build-1.11.1-9.el10.x86_64                     29/49 
+#6 27.96   Installing       : pcre2-utf32-10.44-1.5.el10_2.x86_64                  30/49 
+#6 27.98   Installing       : pcre2-utf16-10.44-1.5.el10_2.x86_64                  31/49 
+#6 28.13   Installing       : pcre2-devel-10.44-1.5.el10_2.x86_64                  32/49 
+#6 28.25   Installing       : libselinux-devel-3.11-2.el10.x86_64                  33/49 
+#6 28.88   Installing       : kernel-headers-6.12.0-264.25.1.el10_3.x86_64         34/49 
+#6 28.96   Installing       : libxcrypt-devel-4.4.36-10.el10.x86_64                35/49 
+#6 29.18   Installing       : glibc-devel-2.39-147.el10_3.alma.1.x86_64            36/49 
+#6 30.58   Installing       : gcc-14.4.1-5.el10_3.alma.3.x86_64                    37/49 
+#6 30.62   Installing       : libmount-devel-2.40.2-24.el10_3.24.x86_64            38/49 
+#6 31.03   Installing       : meson-1.7.2-1.el10.alma.1.noarch                     39/49 
+#6 31.28   Installing       : git-core-2.52.1-1.el10_3.x86_64                      40/49 
+#6 31.34   Installing       : libcap-devel-2.69-7.el10_2.1.x86_64                  41/49 
+#6 31.40   Installing       : python3-jinja2-3.1.6-1.el10_0.noarch                 42/49 
+#6 31.44   Installing       : authselect-1.5.3-1.el10.x86_64                       43/49 
+#6 31.54   Installing       : python3-pyelftools-0.30-7.el10.noarch                44/49 
+#6 31.58   Installing       : diffutils-3.10-8.el10.x86_64                         45/49 
+#6 31.62   Installing       : cpio-2.15-3.el10.x86_64                              46/49 
+#6 31.65   Installing       : gperf-3.1-21.el10.x86_64                             47/49 
+#6 31.68   Cleanup          : python3-3.12.16-2.el10_3.x86_64                      48/49 
+#6 31.73   Cleanup          : python3-libs-3.12.16-2.el10_3.x86_64                 49/49 
+#6 31.77   Running scriptlet: authselect-libs-1.5.3-1.el10.x86_64                  49/49 
+#6 31.81   Running scriptlet: python3-libs-3.12.16-2.el10_3.x86_64                 49/49 
+#6 33.24 
+#6 33.24 Upgraded:
+#6 33.24   python3-3.12.16-3.el10_3.x86_64      python3-libs-3.12.16-3.el10_3.x86_64     
+#6 33.24 Installed:
+#6 33.24   authselect-1.5.3-1.el10.x86_64                                                
+#6 33.24   authselect-libs-1.5.3-1.el10.x86_64                                           
+#6 33.24   cpio-2.15-3.el10.x86_64                                                       
+#6 33.24   cpp-14.4.1-5.el10_3.alma.3.x86_64                                             
+#6 33.24   cracklib-2.9.11-8.el10.x86_64                                                 
+#6 33.24   cracklib-dicts-2.9.11-8.el10.x86_64                                           
+#6 33.24   diffutils-3.10-8.el10.x86_64                                                  
+#6 33.24   emacs-filesystem-1:29.4-19.el10_3.noarch                                      
+#6 33.24   gcc-14.4.1-5.el10_3.alma.3.x86_64                                             
+#6 33.24   gdbm-1:1.23-12.el10_0.x86_64                                                  
+#6 33.24   git-core-2.52.1-1.el10_3.x86_64                                               
+#6 33.24   glibc-devel-2.39-147.el10_3.alma.1.x86_64                                     
+#6 33.24   gperf-3.1-21.el10.x86_64                                                      
+#6 33.24   kernel-headers-6.12.0-264.25.1.el10_3.x86_64                                  
+#6 33.24   libblkid-devel-2.40.2-24.el10_3.24.x86_64                                     
+#6 33.24   libcap-devel-2.69-7.el10_2.1.x86_64                                           
+#6 33.24   libcbor-0.11.0-3.el10.x86_64                                                  
+#6 33.24   libedit-3.1-52.20230828cvs.el10.x86_64                                        
+#6 33.24   libfido2-1.14.0-7.el10.x86_64                                                 
+#6 33.24   libmount-devel-2.40.2-24.el10_3.24.x86_64                                     
+#6 33.24   libmpc-1.3.1-7.el10.x86_64                                                    
+#6 33.24   libpkgconf-2.1.0-3.el10.x86_64                                                
+#6 33.24   libpwquality-1.4.5-13.el10.x86_64                                             
+#6 33.24   libselinux-devel-3.11-2.el10.x86_64                                           
+#6 33.24   libsepol-devel-3.11-2.el10.x86_64                                             
+#6 33.24   libutempter-1.2.1-15.el10.x86_64                                              
+#6 33.24   libxcrypt-devel-4.4.36-10.el10.x86_64                                         
+#6 33.24   make-1:4.4.1-9.el10.x86_64                                                    
+#6 33.24   meson-1.7.2-1.el10.alma.1.noarch                                              
+#6 33.24   ninja-build-1.11.1-9.el10.x86_64                                              
+#6 33.24   openssh-9.9p1-34.el10_3.alma.1.x86_64                                         
+#6 33.24   openssh-clients-9.9p1-34.el10_3.alma.1.x86_64                                 
+#6 33.24   pam-1.6.1-11.el10.x86_64                                                      
+#6 33.24   pcre2-devel-10.44-1.5.el10_2.x86_64                                           
+#6 33.24   pcre2-utf16-10.44-1.5.el10_2.x86_64                                           
+#6 33.24   pcre2-utf32-10.44-1.5.el10_2.x86_64                                           
+#6 33.24   pkgconf-2.1.0-3.el10.x86_64                                                   
+#6 33.24   pkgconf-m4-2.1.0-3.el10.noarch                                                
+#6 33.24   pkgconf-pkg-config-2.1.0-3.el10.x86_64                                        
+#6 33.24   python3-jinja2-3.1.6-1.el10_0.noarch                                          
+#6 33.24   python3-markupsafe-2.1.3-6.el10.x86_64                                        
+#6 33.24   python3-pyelftools-0.30-7.el10.noarch                                         
+#6 33.24   python3-setuptools-69.0.3-12.el10_0.noarch                                    
+#6 33.24   util-linux-2.40.2-24.el10_3.24.x86_64                                         
+#6 33.24   vim-filesystem-2:9.1.083-26.el10_3.noarch                                     
+#6 33.24 
+#6 33.24 Complete!
+#6 33.75 18 files removed
+#6 33.97 binutils-2.41-66.el10_3.alma.1.x86_64
+#6 33.97 gcc-14.4.1-5.el10_3.alma.3.x86_64
+#6 33.97 glibc-devel-2.39-147.el10_3.alma.1.x86_64
+#6 33.97 meson-1.7.2-1.el10.alma.1.noarch
+#6 33.97 ninja-build-1.11.1-9.el10.x86_64
+#6 33.97 python3-3.12.16-3.el10_3.x86_64
+#6 33.97 python3-pyelftools-0.30-7.el10.noarch
+#6 33.97 rpm-4.19.1.1-29.el10_3.alma.1.x86_64
+#6 DONE 34.2s
+
+#7 [build 3/6] WORKDIR /build
+#7 DONE 0.3s
+
+#8 [build 4/6] RUN curl -fsSLO https://vault.almalinux.org/10.3/BaseOS/Source/Packages/systemd-257-33.el10.alma.2.src.rpm  && echo '8da506d9ddcdaee7830a3bb8c378da358c179a8549bcf90ac6ff295576675f27  systemd-257-33.el10.alma.2.src.rpm' | sha256sum -c -  && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10  && rpm -Kv systemd-257-33.el10.alma.2.src.rpm  && rpm -K systemd-257-33.el10.alma.2.src.rpm | grep -q ': digests signatures OK$'  && test "$(rpm -qp --qf '%{BUILDTIME}' systemd-257-33.el10.alma.2.src.rpm)" = "1788787935"
+#8 5.129 systemd-257-33.el10.alma.2.src.rpm: OK
+#8 5.185 systemd-257-33.el10.alma.2.src.rpm:
+#8 5.276     Header V4 RSA/SHA256 Signature, key ID c2a1e572: OK
+#8 5.276     Header SHA256 digest: OK
+#8 5.276     Header SHA1 digest: OK
+#8 5.276     Payload SHA256 digest: OK
+#8 5.276     V4 RSA/SHA256 Signature, key ID c2a1e572: OK
+#8 5.276     MD5 digest: OK
+#8 DONE 5.6s
+
+#9 [build 5/6] RUN mkdir srpm && cd srpm  && rpm2cpio ../systemd-257-33.el10.alma.2.src.rpm | cpio -idm --quiet  && cd .. && tar -xzf srpm/systemd-257.tar.gz  && cd systemd-257  && export GIT_AUTHOR_DATE="@1788787935" GIT_COMMITTER_DATE="@1788787935"  && git init -q && git config user.name build && git config user.email build@localhost  && git add -A && git commit -q -m 'systemd 257 (upstream tarball)'  && n=0  && for p in $(awk '/^Patch[0-9]+:/ {print $2}' ../srpm/systemd.spec); do       git apply --index -p1 "../srpm/$p" && git commit -q -m "$p" || exit 1;       n=$((n + 1));     done  && echo "applied $n patches from the spec"  && test "$n" = 900  && sed -r -i 's/^u!/u/' sysusers.d/*.conf*  && git log -1 --format='last patch: %s'
+#9 22.68 ../srpm/0226-hwdb-update-to-main-2025-02-07.patch:891: trailing whitespace.
+#9 22.68  ACCEL_MOUNT_MATRIX=0, -1, 0; 1, 0, 0; 0, 0, -1 
+#9 22.68 ../srpm/0226-hwdb-update-to-main-2025-02-07.patch:923: trailing whitespace.
+#9 22.68 # EXO Wings 2in1 w1125 
+#9 22.69 warning: 2 lines add whitespace errors.
+#9 48.58 ../srpm/0427-Fix-Positivo-K116J-search-key-and-www-shortcut.patch:23: trailing whitespace.
+#9 48.58  KEYBOARD_KEY_69=www                                    
+#9 48.58 ../srpm/0427-Fix-Positivo-K116J-search-key-and-www-shortcut.patch:24: trailing whitespace.
+#9 48.58  KEYBOARD_KEY_6e=search                                 
+#9 48.59 warning: 2 lines add whitespace errors.
+#9 51.43 ../srpm/0455-udev-net_id-introduce-naming-scheme-for-RHEL-9.8.patch:29: trailing whitespace.
+#9 51.43            
+#9 51.43 warning: 1 line adds whitespace errors.
+#9 57.39 ../srpm/0510-Update-60-sensor.hwdb-Add-support-for-Lenovo-Legion-.patch:24: trailing whitespace.
+#9 57.39 sensor:modalias:platform:HID-SENSOR-200073:dmi:*svnLENOVO:pn83E1:* 
+#9 57.39 warning: 1 line adds whitespace errors.
+#9 83.73 ../srpm/0764-hwdb-sensor-gpd-refactor.patch:21: trailing whitespace.
+#9 83.73 # TODO: Now that we can match sku, try to search if it could be a better mach. 
+#9 83.73 warning: 1 line adds whitespace errors.
+#9 84.55 ../srpm/0777-hwdb-sensor-mediacom-in-line-comment.patch:23: trailing whitespace.
+#9 84.55  
+#9 84.56 warning: 1 line adds whitespace errors.
+#9 95.02 ../srpm/0848-hwdb-add-Fn-key-mappings-for-MSI-GE76-Raider-10UG.patch:21: trailing whitespace.
+#9 95.02 # MSI GE76 Raider 10UG uses Fn+F3 for touchpad and Fn+F6 and Fn+F7 
+#9 95.02 ../srpm/0848-hwdb-add-Fn-key-mappings-for-MSI-GE76-Raider-10UG.patch:22: trailing whitespace.
+#9 95.02 # for crosshair-mode and gaming-mode respectively but the latter 
+#9 95.02 warning: 2 lines add whitespace errors.
+#9 105.0 ../srpm/0897-hwdb-Add-HP-EliteBook-845-G7-Fn-F11-airplane-mode-ke.patch:28: trailing whitespace.
+#9 105.0  KEYBOARD_KEY_f8=!wlan                                  # Fn+F11 airplane mode switch 
+#9 105.1 warning: 1 line adds whitespace errors.
+#9 107.5 applied 900 patches from the spec
+#9 107.5 last patch: 0900-Update-hwdb.patch
+#9 DONE 108.2s
+
+#10 [build 6/6] RUN cd systemd-257  && ver=257-33.el10.alma.2.zeroday  && meson setup build       -Dauto_features=disabled -Dmode=release -Dtests=false -Dman=disabled -Dhtml=disabled       -Defi=true -Dbootloader=enabled -Dukify=disabled -Dsplit-bin=true       -Dversion-tag="$ver" -Dvcs-tag=false       -Dsbat-distro=zeroday       -Dsbat-distro-generation=1       -Dsbat-distro-summary='ZERODAY TECHNOLOGIES'       -Dsbat-distro-pkgname=systemd       -Dsbat-distro-version="$ver"       -Dsbat-distro-url=mailto:security@zer0day.ro  && meson compile -C build -j 2 systemd-bootx64.efi linuxx64.efi.stub
+#10 8.906 The Meson build system
+#10 8.906 Version: 1.7.2
+#10 8.906 Source dir: /build/systemd-257
+#10 8.906 Build dir: /build/systemd-257/build
+#10 8.906 Build type: native build
+#10 8.906 Project name: systemd
+#10 8.906 Project version: 257.3
+#10 8.906 C compiler for the host machine: cc (gcc 14.4.1 "cc (GCC) 14.4.1 20260724 (Red Hat 14.4.1-5)")
+#10 8.906 C linker for the host machine: cc ld.bfd 2.41-66
+#10 8.906 Host machine cpu family: x86_64
+#10 8.906 Host machine cpu: x86_64
+#10 8.906 Program tools/git-setup.sh found: YES (/build/systemd-257/tools/git-setup.sh)
+#10 8.906 Message: Activated pre-commit hook
+#10 8.906 Program tools/meson-build.sh found: YES (/build/systemd-257/tools/meson-build.sh)
+#10 8.906 Compiler for language cpp for the host machine not found.
+#10 8.906 Compiler for C supports arguments -Wno-missing-field-initializers: YES 
+#10 8.906 Compiler for C supports arguments -Wno-unknown-warning-option: NO 
+#10 8.906 Compiler for C supports arguments -Wno-unused-parameter: YES 
+#10 8.906 Compiler for C supports arguments -Wno-nonnull-compare: YES 
+#10 8.906 Compiler for C supports arguments -Warray-bounds: YES 
+#10 8.906 Compiler for C supports arguments -Warray-bounds=2: YES 
+#10 8.906 Compiler for C supports arguments -Wdate-time: YES 
+#10 8.906 Compiler for C supports arguments -Wendif-labels: YES 
+#10 8.906 Compiler for C supports arguments -Werror=format=2: YES 
+#10 8.906 Compiler for C supports arguments -Werror=format-signedness: YES 
+#10 8.906 Compiler for C supports arguments -Werror=implicit-function-declaration: YES 
+#10 8.906 Compiler for C supports arguments -Werror=implicit-int: YES 
+#10 8.906 Compiler for C supports arguments -Werror=incompatible-pointer-types: YES 
+#10 8.906 Compiler for C supports arguments -Werror=int-conversion: YES 
+#10 8.906 Compiler for C supports arguments -Werror=missing-declarations: YES 
+#10 8.906 Compiler for C supports arguments -Werror=missing-prototypes: YES 
+#10 8.906 Compiler for C supports arguments -Werror=overflow: YES 
+#10 8.906 Compiler for C supports arguments -Werror=override-init: YES 
+#10 8.906 Compiler for C supports arguments -Werror=return-type: YES 
+#10 8.906 Compiler for C supports arguments -Werror=shift-count-overflow: YES 
+#10 8.906 Compiler for C supports arguments -Werror=shift-overflow=2: YES 
+#10 8.906 Compiler for C supports arguments -Werror=strict-flex-arrays: YES 
+#10 8.906 Compiler for C supports arguments -Werror=undef: YES 
+#10 8.906 Compiler for C supports arguments -Wfloat-equal: YES 
+#10 8.906 Compiler for C supports arguments -Wimplicit-fallthrough=5: YES 
+#10 8.906 Compiler for C supports arguments -Winit-self: YES 
+#10 8.906 Compiler for C supports arguments -Wlogical-op: YES 
+#10 8.906 Compiler for C supports arguments -Wmissing-include-dirs: YES 
+#10 8.906 Compiler for C supports arguments -Wmissing-noreturn: YES 
+#10 8.906 Compiler for C supports arguments -Wnested-externs: YES 
+#10 8.906 Compiler for C supports arguments -Wold-style-definition: YES 
+#10 8.906 Compiler for C supports arguments -Wpointer-arith: YES 
+#10 8.906 Compiler for C supports arguments -Wredundant-decls: YES 
+#10 8.906 Compiler for C supports arguments -Wshadow: YES 
+#10 8.906 Compiler for C supports arguments -Wstrict-aliasing=2: YES 
+#10 8.906 Compiler for C supports arguments -Wstrict-prototypes: YES 
+#10 8.906 Compiler for C supports arguments -Wsuggest-attribute=noreturn: YES 
+#10 8.906 Compiler for C supports arguments -Wunterminated-string-initialization: NO 
+#10 8.906 Compiler for C supports arguments -Wunused-function: YES 
+#10 8.906 Compiler for C supports arguments -Wwrite-strings: YES 
+#10 8.906 Compiler for C supports arguments -Wzero-length-bounds: YES 
+#10 8.906 Compiler for C supports arguments -Wno-error=#warnings: NO 
+#10 8.906 Compiler for C supports arguments -Wno-string-plus-int: NO 
+#10 8.906 Compiler for C supports arguments -fdiagnostics-show-option: YES 
+#10 8.906 Compiler for C supports arguments -fno-common: YES 
+#10 8.906 Compiler for C supports arguments -fstack-protector: YES 
+#10 8.906 Compiler for C supports arguments -fstack-protector-strong: YES 
+#10 8.906 Compiler for C supports arguments -fstrict-flex-arrays=3: YES 
+#10 8.906 Compiler for C supports arguments --param=ssp-buffer-size=4: YES 
+#10 8.906 Compiler for C supports arguments -Wno-unused-result: YES 
+#10 8.906 Compiler for C supports arguments -ftrivial-auto-var-init=zero: YES 
+#10 8.906 Compiler for C supports link arguments -fstack-protector: YES 
+#10 8.906 Compiler for C supports arguments -fno-strict-aliasing: YES 
+#10 8.906 Compiler for C supports arguments -fstrict-flex-arrays=1: YES 
+#10 8.906 Compiler for C supports arguments -fvisibility=hidden: YES 
+#10 8.906 Compiler for C supports link arguments -Wl,--fatal-warnings: YES 
+#10 8.906 Compiler for C supports link arguments -Wl,-z,now: YES 
+#10 8.906 Compiler for C supports link arguments -Wl,-z,relro: YES 
+#10 8.906 Compiler for C supports link arguments -Wl,--warn-common: YES 
+#10 8.906 Compiler for C supports arguments -Wzero-length-bounds: YES (cached)
+#10 8.906 Checking if "-Werror=shadow with local shadowing" compiles: YES 
+#10 8.906 Compiler for C supports arguments -Wstringop-truncation: YES 
+#10 8.906 Checking for size of "dev_t" : 8 
+#10 8.906 Checking for size of "ino_t" : 8 
+#10 8.906 Checking for size of "rlim_t" : 8 
+#10 8.906 Checking for size of "time_t" : 8 
+#10 8.906 Checking for size of "typeof(((struct timex *)0)->freq)" : 8 
+#10 8.906 Computing int of "LONG_MAX" : 9223372036854775807
+#10 8.906 Checking for size of "char16_t" : 2 
+#10 8.906 Checking for size of "char32_t" : 4 
+#10 8.906 Checking for size of "struct mount_attr" : 32 
+#10 8.906 Checking for size of "struct statx" : 256 
+#10 8.906 Checking for size of "struct dirent64" : 280 
+#10 8.906 Checking for size of "struct sched_attr" : 56 
+#10 8.906 Checking for function "secure_getenv" : YES 
+#10 8.906 Checking for function "__secure_getenv" : NO 
+#10 8.906 Checking for function "memfd_create" : YES 
+#10 8.906 Checking for function "gettid" : YES 
+#10 8.906 Checking for function "fchmodat2" : NO 
+#10 8.906 Checking for function "pivot_root" : NO 
+#10 8.906 Checking for function "ioprio_get" : NO 
+#10 8.906 Checking for function "ioprio_set" : NO 
+#10 8.906 Checking for function "sched_setattr" : YES 
+#10 8.906 Checking for function "name_to_handle_at" : YES 
+#10 8.906 Checking for function "setns" : YES 
+#10 8.906 Checking for function "renameat2" : YES 
+#10 8.906 Checking for function "kcmp" : NO 
+#10 8.906 Checking for function "keyctl" : NO 
+#10 8.906 Checking for function "copy_file_range" : YES 
+#10 8.906 Checking for function "bpf" : NO 
+#10 8.906 Checking for function "statx" : YES 
+#10 8.906 Checking for function "explicit_bzero" : YES 
+#10 8.906 Checking for function "reallocarray" : YES 
+#10 8.906 Checking for function "set_mempolicy" : NO 
+#10 8.906 Checking for function "get_mempolicy" : NO 
+#10 8.906 Checking for function "pidfd_send_signal" : YES 
+#10 8.906 Checking for function "pidfd_open" : YES 
+#10 8.906 Checking for function "rt_sigqueueinfo" : NO 
+#10 8.906 Checking for function "rt_tgsigqueueinfo" : NO 
+#10 8.906 Checking for function "mallinfo" : YES 
+#10 8.906 Checking for function "mallinfo2" : YES 
+#10 8.906 Checking for function "execveat" : YES 
+#10 8.906 Checking for function "close_range" : YES 
+#10 8.906 Checking for function "epoll_pwait2" : YES 
+#10 8.906 Checking for function "mount_setattr" : YES 
+#10 8.906 Checking for function "move_mount" : YES 
+#10 8.906 Checking for function "open_tree" : YES 
+#10 8.906 Checking for function "fsopen" : YES 
+#10 8.906 Checking for function "fsconfig" : YES 
+#10 8.906 Checking for function "fsmount" : YES 
+#10 8.906 Checking for function "getdents64" : YES 
+#10 8.906 Checking for function "pidfd_spawn" : YES 
+#10 8.906 Checking for function "quotactl_fd" : NO 
+#10 8.906 Checking for function "getrandom" : YES 
+#10 8.906 Program awk found: YES (/usr/bin/awk)
+#10 8.906 Program diff found: YES (/usr/bin/diff)
+#10 8.906 Program echo found: YES (/usr/bin/echo)
+#10 8.906 Program env found: YES (/usr/bin/env)
+#10 8.906 Program find found: YES (/usr/bin/find)
+#10 8.906 Program getent found: YES (/usr/bin/getent)
+#10 8.906 Program git found: YES (/usr/bin/git)
+#10 8.906 Program gperf found: YES (/usr/bin/gperf)
+#10 8.906 Program id found: YES (/usr/bin/id)
+#10 8.906 Program ln found: YES (/usr/bin/ln)
+#10 8.906 Program rsync found: NO
+#10 8.906 Program sed found: YES (/usr/bin/sed)
+#10 8.906 Program sh found: YES (/usr/bin/sh)
+#10 8.906 Program stat found: YES (/usr/bin/stat)
+#10 8.906 Program quotaon /usr/sbin/quotaon /sbin/quotaon found: NO
+#10 8.906 Program quotacheck /usr/sbin/quotacheck /sbin/quotacheck found: NO
+#10 8.906 Program kmod /usr/sbin/kmod /sbin/kmod found: NO
+#10 8.906 Program kexec /usr/sbin/kexec /sbin/kexec found: NO
+#10 8.906 Program sulogin found: YES (/usr/sbin/sulogin)
+#10 8.906 Program mount found: YES (/usr/bin/mount)
+#10 8.906 Program umount found: YES (/usr/bin/umount)
+#10 8.906 Program loadkeys /usr/sbin/loadkeys /sbin/loadkeys found: NO
+#10 8.906 Program setfont /usr/sbin/setfont /sbin/setfont found: NO
+#10 8.906 Program nologin found: YES (/usr/sbin/nologin)
+#10 8.906 Message: gperf len type is size_t
+#10 8.906 Has header "sys/capability.h" : YES 
+#10 8.906 Has header "crypt.h" : YES 
+#10 8.906 Has header "linux/ioprio.h" : YES 
+#10 8.906 Has header "linux/memfd.h" : YES 
+#10 8.906 Has header "linux/time_types.h" : YES 
+#10 8.906 Has header "sys/auxv.h" : YES 
+#10 8.906 Has header "sys/sdt.h" : NO 
+#10 8.906 Has header "threads.h" : YES 
+#10 8.906 Has header "valgrind/memcheck.h" : NO 
+#10 8.906 Has header "valgrind/valgrind.h" : NO 
+#10 8.906 Run-time dependency threads found: YES
+#10 8.906 Library rt found: YES
+#10 8.906 Library m found: YES
+#10 8.906 Library dl found: YES
+#10 8.906 Found pkg-config: YES (/usr/bin/pkg-config) 2.1.0
+#10 12.89 Run-time dependency libcrypt found: YES 4.4.36
+#10 12.89 Run-time dependency libcap found: YES 2.69
+#10 12.89 Checking if "libatomic" links: NO 
+#10 12.89 Checking for function "crypt_ra" with dependency libcrypt: YES 
+#10 12.89 Checking for function "crypt_preferred_method" with dependency libcrypt: YES 
+#10 12.89 Checking for function "crypt_gensalt_ra" with dependency libcrypt: YES 
+#10 12.89 Dependency libbpf skipped: feature bpf-framework disabled
+#10 12.89 Run-time dependency mount found: YES 2.40.2
+#10 12.89 Dependency fdisk skipped: feature fdisk disabled
+#10 12.89 Dependency pwquality skipped: feature pwquality disabled
+#10 12.89 Dependency passwdqc skipped: feature passwdqc disabled
+#10 12.89 Dependency libseccomp skipped: feature seccomp disabled
+#10 12.89 Dependency libselinux skipped: feature selinux disabled
+#10 12.89 Dependency libapparmor skipped: feature apparmor disabled
+#10 12.89 Dependency polkit-gobject-1 skipped: feature polkit disabled
+#10 12.89 Dependency libacl skipped: feature acl disabled
+#10 12.89 Dependency audit skipped: feature audit disabled
+#10 12.89 Dependency blkid skipped: feature blkid disabled
+#10 12.89 Dependency libkmod skipped: feature kmod disabled
+#10 12.89 Dependency xencontrol skipped: feature xenctrl disabled
+#10 12.89 Dependency pam skipped: feature pam disabled
+#10 12.89 Library pam skipped: feature pam disabled
+#10 12.89 Dependency pam_misc skipped: feature pam disabled
+#10 12.89 Library pam_misc skipped: feature pam disabled
+#10 12.89 Dependency libmicrohttpd skipped: feature microhttpd disabled
+#10 12.89 Dependency libcryptsetup skipped: feature libcryptsetup disabled
+#10 12.89 Dependency libcurl skipped: feature libcurl disabled
+#10 12.89 Dependency libidn2 skipped: feature libidn2 disabled
+#10 12.89 Dependency libidn skipped: feature libidn disabled
+#10 12.89 Dependency libiptc skipped: feature libiptc disabled
+#10 12.89 Dependency libqrencode skipped: feature qrencode disabled
+#10 12.89 Dependency libgcrypt skipped: feature gcrypt disabled
+#10 12.89 Dependency gpg-error skipped: feature gcrypt disabled
+#10 12.89 Library gpg-error skipped: feature gcrypt disabled
+#10 12.89 Dependency gnutls skipped: feature gnutls disabled
+#10 12.89 Dependency openssl skipped: feature openssl disabled
+#10 12.89 Dependency p11-kit-1 skipped: feature p11kit disabled
+#10 12.89 Dependency libfido2 skipped: feature libfido2 disabled
+#10 12.89 Dependency tss2-esys tss2-rc tss2-mu tss2-tcti-device skipped: feature tpm2 disabled
+#10 12.89 Dependency libdw skipped: feature elfutils disabled
+#10 12.89 Dependency zlib skipped: feature zlib disabled
+#10 12.89 Dependency bzip2 skipped: feature bzip2 disabled
+#10 12.89 Library bz2 skipped: feature bzip2 disabled
+#10 12.89 Dependency liblzma skipped: feature xz disabled
+#10 12.89 Dependency liblz4 skipped: feature lz4 disabled
+#10 12.89 Dependency libzstd skipped: feature zstd disabled
+#10 12.89 Dependency libarchive skipped: feature libarchive disabled
+#10 12.89 Dependency xkbcommon skipped: feature xkbcommon disabled
+#10 12.89 Dependency libpcre2-8 skipped: feature pcre2 disabled
+#10 12.89 Dependency glib-2.0 skipped: feature glib disabled
+#10 12.89 Dependency gobject-2.0 skipped: feature glib disabled
+#10 12.89 Dependency gio-2.0 skipped: feature glib disabled
+#10 12.89 Dependency dbus-1 skipped: feature dbus disabled
+#10 12.89 Message: default-dnssec cannot be set to yes or allow-downgrade openssl and gcrypt are disabled. Setting default-dnssec to no.
+#10 12.89 Program python3 (jinja2) found: YES (/usr/bin/python3) modules: jinja2
+#10 12.89 Program python3 (elftools) found: YES (/usr/bin/python3) modules: elftools
+#10 12.89 Checking if "32bit build possible" links: NO 
+#10 12.89 Program python3 (pefile) found: NO
+#10 12.89 Program tools/check-efi-alignment.py found: YES (/build/systemd-257/tools/check-efi-alignment.py)
+#10 12.89 Message: Using neither provided nor generated vmlinux.h, some features will not be available.
+#10 12.89 Program tools/check-version-history.py found: YES (/usr/bin/python3 /build/systemd-257/tools/check-version-history.py)
+#10 12.89 Program tools/elf2efi.py found: YES (/build/systemd-257/tools/elf2efi.py)
+#10 12.89 Program tools/dbus_exporter.py found: YES (/build/systemd-257/tools/dbus_exporter.py)
+#10 12.89 Program tools/generate-gperfs.py found: YES (/build/systemd-257/tools/generate-gperfs.py)
+#10 12.89 Program tools/make-autosuspend-rules.py found: YES (/build/systemd-257/tools/make-autosuspend-rules.py)
+#10 12.89 Program tools/make-directive-index.py found: YES (/build/systemd-257/tools/make-directive-index.py)
+#10 12.89 Program tools/sync-docs.py found: YES (/build/systemd-257/tools/sync-docs.py)
+#10 12.89 Program tools/make-man-index.py found: YES (/build/systemd-257/tools/make-man-index.py)
+#10 12.89 Program tools/meson-render-jinja2.py found: YES (/build/systemd-257/tools/meson-render-jinja2.py)
+#10 12.89 Program tools/update-dbus-docs.py found: YES (/build/systemd-257/tools/update-dbus-docs.py)
+#10 12.89 Program tools/update-hwdb-autosuspend.sh found: YES (/build/systemd-257/tools/update-hwdb-autosuspend.sh)
+#10 12.89 Program tools/update-hwdb.sh found: YES (/build/systemd-257/tools/update-hwdb.sh)
+#10 12.89 Program tools/update-man-rules.py found: YES (/build/systemd-257/tools/update-man-rules.py)
+#10 12.89 Program tools/update-syscall-tables.sh found: YES (/build/systemd-257/tools/update-syscall-tables.sh)
+#10 12.89 Program tools/xml_helper.py found: YES (/build/systemd-257/tools/xml_helper.py)
+#10 12.89 Configuring config.h using configuration
+#10 12.89 Program msgfmt found: NO
+#10 12.89 po/meson.build:7: WARNING: Gettext not found, all translation (po) targets will be ignored.
+#10 12.89 Program generate-af-list.sh found: YES (/build/systemd-257/src/basic/generate-af-list.sh)
+#10 12.89 Program generate-arphrd-list.sh found: YES (/build/systemd-257/src/basic/generate-arphrd-list.sh)
+#10 12.89 Program generate-cap-list.sh found: YES (/build/systemd-257/src/basic/generate-cap-list.sh)
+#10 12.89 Program generate-errno-list.sh found: YES (/build/systemd-257/src/basic/generate-errno-list.sh)
+#10 12.89 Program missing_syscalls.py found: YES (/usr/bin/python3 /build/systemd-257/src/basic/missing_syscalls.py)
+#10 12.89 Program check-filesystems.sh found: YES (/build/systemd-257/src/basic/check-filesystems.sh)
+#10 12.89 Program generate-filesystem-list.py found: YES (/build/systemd-257/src/basic/generate-filesystem-list.py)
+#10 12.89 Program generate-filesystem-switch-case.py found: YES (/build/systemd-257/src/basic/generate-filesystem-switch-case.py)
+#10 12.89 Program sd-journal/generate-audit_type-list.sh found: YES (/build/systemd-257/src/libsystemd/sd-journal/generate-audit_type-list.sh)
+#10 12.89 Program generate-syscall-list.py found: YES (/build/systemd-257/src/shared/generate-syscall-list.py)
+#10 12.89 Program generate-ip-protocol-list.sh found: YES (/build/systemd-257/src/shared/generate-ip-protocol-list.sh)
+#10 12.89 Program generate-keyboard-keys-list.sh found: YES (/build/systemd-257/src/udev/generate-keyboard-keys-list.sh)
+#10 12.89 Program generate-keyboard-keys-gperf.sh found: YES (/build/systemd-257/src/udev/generate-keyboard-keys-gperf.sh)
+#10 12.89 Configuring efi_config.h using configuration
+#10 12.89 Compiler for C supports arguments -fwide-exec-charset=UCS2: YES 
+#10 12.89 Compiler for C supports arguments -maccumulate-outgoing-args: YES 
+#10 12.89 Compiler for C supports arguments -mstack-protector-guard=global: YES 
+#10 12.89 Compiler for C supports link arguments -Wl,-z,nopack-relative-relocs: YES 
+#10 12.89 Compiler for C supports arguments -fcf-protection=none: YES 
+#10 12.89 Compiler for C supports arguments -fno-asynchronous-unwind-tables: YES 
+#10 12.89 Compiler for C supports arguments -fno-exceptions: YES 
+#10 12.89 Compiler for C supports arguments -fno-unwind-tables: YES 
+#10 12.89 Compiler for C supports arguments -fno-sanitize=all: YES 
+#10 12.89 Compiler for C supports link arguments -Wl,--no-wchar-size-warning: NO 
+#10 12.89 Checking if "linker supports -static-pie" links: YES 
+#10 12.89 Checking if "linker supports LTO with -nostdlib" links: YES 
+#10 12.89 Program test-kernel-install.sh found: YES (/build/systemd-257/src/kernel-install/test-kernel-install.sh)
+#10 12.89 Program generate-dns_type-gperf.py found: YES (/build/systemd-257/src/resolve/generate-dns_type-gperf.py)
+#10 12.89 Program generate-sym-test.py found: YES (/build/systemd-257/src/test/generate-sym-test.py)
+#10 12.89 Program generate-directives.py found: YES (/usr/bin/python3 /build/systemd-257/test/fuzz/generate-directives.py)
+#10 12.89 Message: network/test-acd is a manual test
+#10 12.89 Message: network/test-ipv4ll-manual is a manual test
+#10 12.89 Message: network/test-ndisc-send is a manual test
+#10 12.89 Message: udev/test-udev-rule-runner is a manual test
+#10 12.89 Message: coredump/test-coredump-vacuum is a manual test
+#10 12.89 Message: login/test-inhibit is a manual test
+#10 12.89 Message: login/test-session-properties is a manual test
+#10 12.89 Message: resolve/test-dnssec-complex is a manual test
+#10 12.89 Message: resolve/test-resolved-dummy-server is a manual test
+#10 12.89 Message: test/test-ask-password-api is a manual test
+#10 12.89 Message: test/test-btrfs is a manual test
+#10 12.89 Message: test/test-btrfs-physical-offset is a manual test
+#10 12.89 Message: test/test-chase-manual is a manual test
+#10 14.92 Message: test/test-coredump-stacktrace is a manual test
+#10 14.92 Message: test/test-display-quota is a manual test
+#10 14.92 Message: test/test-dlopen is a manual test
+#10 14.92 Message: test/test-ipcrm is an unsafe test
+#10 14.92 Message: test/test-nft-set is a manual test
+#10 14.92 Message: test/test-shift-uid is a manual test
+#10 14.92 Message: test/test-watchdog is an unsafe test
+#10 14.92 Message: core/test-install is a manual test
+#10 14.92 Message: core/test-ns is a manual test
+#10 14.92 Message: test/test-aux-scope is a manual test
+#10 14.92 Message: libsystemd/test-bus-benchmark is a manual test
+#10 14.92 Message: libsystemd/test-journal-append is a manual test
+#10 14.92 Message: libsystemd/test-journal-dump is a manual test
+#10 14.92 Program mkosi found: NO
+#10 14.92 Configuring test-sysusers.sh using configuration
+#10 14.92 Program rule-syntax-check.py found: YES (/build/systemd-257/test/rule-syntax-check.py)
+#10 14.92 Program test-fstab-generator.sh found: YES (/build/systemd-257/test/test-fstab-generator.sh)
+#10 14.92 Program test-network-generator-conversion.sh found: YES (/build/systemd-257/test/test-network-generator-conversion.sh)
+#10 14.92 Program rpm found: YES (/usr/bin/rpm)
+#10 14.92 Program rpmspec found: NO
+#10 14.92 Program test-rpm-macros.sh found: YES (/build/systemd-257/test/test-rpm-macros.sh)
+#10 14.92 Message: Skipping test-rpm-macros since rpm and/or rpmspec are not available
+#10 14.92 Program integration-test-wrapper.py found: YES (/build/systemd-257/test/integration-test-wrapper.py)
+#10 14.92 Configuring TEST-64-UDEV-STORAGE.service using configuration
+#10 14.92 Configuring TEST-01-BASIC.service using configuration
+#10 14.92 Configuring TEST-02-UNITTESTS.service using configuration
+#10 14.92 Configuring TEST-03-JOBS.service using configuration
+#10 14.92 Configuring TEST-04-JOURNAL.service using configuration
+#10 14.92 Configuring TEST-05-RLIMITS.service using configuration
+#10 14.92 Configuring TEST-06-SELINUX.service using configuration
+#10 14.92 Configuring TEST-09-REBOOT.service using configuration
+#10 14.92 Configuring TEST-13-NSPAWN.service using configuration
+#10 14.92 Configuring TEST-15-DROPIN.service using configuration
+#10 14.92 Configuring TEST-17-UDEV.service using configuration
+#10 14.92 Configuring TEST-18-FAILUREACTION.service using configuration
+#10 14.92 Configuring TEST-19-CGROUP.service using configuration
+#10 14.92 Configuring TEST-21-DFUZZER.service using configuration
+#10 14.92 Configuring TEST-22-TMPFILES.service using configuration
+#10 14.92 Configuring TEST-23-UNIT-FILE.service using configuration
+#10 14.92 Configuring TEST-24-CRYPTSETUP.service using configuration
+#10 14.92 Configuring TEST-25-IMPORT.service using configuration
+#10 14.92 Configuring TEST-26-SYSTEMCTL.service using configuration
+#10 14.92 Configuring TEST-31-DEVICE-ENUMERATION.service using configuration
+#10 14.92 Configuring TEST-32-OOMPOLICY.service using configuration
+#10 14.92 Configuring TEST-34-DYNAMICUSERMIGRATE.service using configuration
+#10 14.92 Configuring TEST-35-LOGIN.service using configuration
+#10 14.92 Configuring TEST-36-NUMAPOLICY.service using configuration
+#10 14.92 Configuring TEST-38-FREEZER.service using configuration
+#10 14.92 Configuring TEST-43-PRIVATEUSER-UNPRIV.service using configuration
+#10 14.92 Configuring TEST-50-DISSECT.service using configuration
+#10 14.92 Configuring TEST-52-HONORFIRSTSHUTDOWN.service using configuration
+#10 14.92 Configuring TEST-53-TIMER.service using configuration
+#10 14.92 Configuring TEST-54-CREDS.service using configuration
+#10 14.92 Configuring TEST-55-OOMD.service using configuration
+#10 14.92 Configuring TEST-58-REPART.service using configuration
+#10 14.92 Configuring TEST-59-RELOADING-RESTART.service using configuration
+#10 14.92 Configuring TEST-60-MOUNT-RATELIMIT.service using configuration
+#10 14.92 Configuring TEST-62-RESTRICT-IFACES.service using configuration
+#10 14.92 Configuring TEST-63-PATH.service using configuration
+#10 14.92 Configuring TEST-65-ANALYZE.service using configuration
+#10 14.92 Configuring TEST-66-DEVICE-ISOLATION.service using configuration
+#10 14.92 Configuring TEST-67-INTEGRITY.service using configuration
+#10 14.92 Configuring TEST-68-PROPAGATE-EXIT-STATUS.service using configuration
+#10 14.92 Configuring TEST-70-TPM2.service using configuration
+#10 14.92 Configuring TEST-71-HOSTNAME.service using configuration
+#10 14.92 Configuring TEST-72-SYSUPDATE.service using configuration
+#10 14.92 Configuring TEST-73-LOCALE.service using configuration
+#10 14.92 Configuring TEST-74-AUX-UTILS.service using configuration
+#10 14.92 Configuring TEST-76-SYSCTL.service using configuration
+#10 14.92 Configuring TEST-78-SIGQUEUE.service using configuration
+#10 14.92 Configuring TEST-79-MEMPRESS.service using configuration
+#10 14.92 Configuring TEST-80-NOTIFYACCESS.service using configuration
+#10 14.92 Configuring TEST-81-GENERATORS.service using configuration
+#10 14.92 Configuring TEST-83-BTRFS.service using configuration
+#10 14.92 Configuring TEST-86-MULTI-PROFILE-UKI.service using configuration
+#10 14.92 Configuring TEST-87-AUX-UTILS-VM.service using configuration
+#10 14.92 Program xsltproc found: NO
+#10 14.92 Message: Skipping crypttab.5 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping homectl.1 because ENABLE_HOMED is false
+#10 14.92 Message: Skipping homed.conf.5 because ENABLE_HOMED is false
+#10 14.92 Message: Skipping integritytab.5 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping journal-remote.conf.5 because HAVE_MICROHTTPD is false
+#10 14.92 Message: Skipping journal-upload.conf.5 because HAVE_MICROHTTPD is false
+#10 14.92 Message: Skipping modules-load.d.5 because HAVE_KMOD is false
+#10 14.92 Message: Skipping nss-mymachines.8 because ENABLE_NSS_MYMACHINES is false
+#10 14.92 Message: Skipping nss-resolve.8 because ENABLE_NSS_RESOLVE is false
+#10 14.92 Message: Skipping org.freedesktop.home1.5 because ENABLE_HOMED is false
+#10 14.92 Message: Skipping org.freedesktop.import1.5 because ENABLE_IMPORTD is false
+#10 14.92 Message: Skipping org.freedesktop.sysupdate1.5 because ENABLE_SYSUPDATED is false
+#10 14.92 Message: Skipping pam_systemd.8 because HAVE_PAM is false
+#10 14.92 Message: Skipping pam_systemd_home.8 because ENABLE_PAM_HOME is false
+#10 14.92 Message: Skipping pam_systemd_loadkey.8 because HAVE_PAM is false
+#10 14.92 Message: Skipping repart.d.5 because ENABLE_REPART is false
+#10 14.92 Message: Skipping sd-login.3 because HAVE_PAM is false
+#10 14.92 Message: Skipping sd_get_seats.3 because HAVE_PAM is false
+#10 14.92 Message: Skipping sd_login_monitor_new.3 because HAVE_PAM is false
+#10 14.92 Message: Skipping sd_pid_get_owner_uid.3 because HAVE_PAM is false
+#10 14.92 Message: Skipping sd_seat_get_active.3 because HAVE_PAM is false
+#10 14.92 Message: Skipping sd_session_is_active.3 because HAVE_PAM is false
+#10 14.92 Message: Skipping sd_uid_get_state.3 because HAVE_PAM is false
+#10 14.92 Message: Skipping systemd-bless-boot.service.8 because ENABLE_BOOTLOADER HAVE_BLKID is false
+#10 14.92 Message: Skipping systemd-bsod.service.8 because HAVE_QRENCODE ENABLE_INITRD is false
+#10 14.92 Message: Skipping systemd-cryptenroll.1 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping systemd-cryptsetup-generator.8 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping systemd-cryptsetup.8 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping systemd-dissect.1 because HAVE_BLKID is false
+#10 14.92 Message: Skipping systemd-gpt-auto-generator.8 because HAVE_BLKID is false
+#10 14.92 Message: Skipping systemd-homed.service.8 because ENABLE_HOMED is false
+#10 14.92 Message: Skipping systemd-importd.service.8 because ENABLE_IMPORTD is false
+#10 14.92 Message: Skipping systemd-integritysetup-generator.8 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping systemd-integritysetup@.service.8 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping systemd-journal-gatewayd.service.8 because ENABLE_REMOTE HAVE_MICROHTTPD is false
+#10 14.92 Message: Skipping systemd-journal-remote.service.8 because ENABLE_REMOTE HAVE_MICROHTTPD is false
+#10 14.92 Message: Skipping systemd-journal-upload.service.8 because ENABLE_REMOTE HAVE_LIBCURL is false
+#10 14.92 Message: Skipping systemd-measure.1 because HAVE_TPM2 HAVE_BLKID HAVE_OPENSSL is false
+#10 14.92 Message: Skipping systemd-modules-load.service.8 because HAVE_KMOD is false
+#10 14.92 Message: Skipping systemd-pcrlock.8 because ENABLE_BOOTLOADER HAVE_OPENSSL HAVE_TPM2 is false
+#10 14.92 Message: Skipping systemd-pcrphase.service.8 because ENABLE_BOOTLOADER HAVE_OPENSSL HAVE_TPM2 is false
+#10 14.92 Message: Skipping systemd-repart.8 because ENABLE_REPART is false
+#10 14.92 Message: Skipping systemd-sysupdate.8 because ENABLE_SYSUPDATE is false
+#10 14.92 Message: Skipping systemd-sysupdated.service.8 because ENABLE_SYSUPDATED is false
+#10 14.92 Message: Skipping systemd-user-sessions.service.8 because HAVE_PAM is false
+#10 14.92 Message: Skipping systemd-veritysetup-generator.8 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping systemd-veritysetup@.service.8 because HAVE_LIBCRYPTSETUP is false
+#10 14.92 Message: Skipping systemd-vmspawn.1 because ENABLE_VMSPAWN is false
+#10 14.92 Message: Skipping sysupdate.d.5 because ENABLE_SYSUPDATE is false
+#10 14.92 Message: Skipping sysupdate.features.5 because ENABLE_SYSUPDATE is false
+#10 14.92 Message: Skipping ukify.1 because ENABLE_UKIFY is false
+#10 16.82 Message: Skipping updatectl.1 because ENABLE_SYSUPDATED is false
+#10 16.82 Message: Skipping veritytab.5 because HAVE_LIBCRYPTSETUP is false
+#10 16.82 Message: python-lxml not available, not making man page indices
+#10 16.82 Configuring man using configuration
+#10 16.82 Configuring html using configuration
+#10 16.82 Compiler for C supports arguments -std=c90: YES 
+#10 16.82 Compiler for C supports arguments -std=c99: YES 
+#10 16.82 Compiler for C supports arguments -std=c11: YES 
+#10 16.82 Compiler for C supports arguments -std=c17: YES 
+#10 16.82 Compiler for C supports arguments -std=c23: YES 
+#10 16.82 Compiler for C supports arguments -std=gnu90: YES 
+#10 16.82 Compiler for C supports arguments -std=gnu99: YES 
+#10 16.82 Compiler for C supports arguments -std=gnu11: YES 
+#10 16.82 Compiler for C supports arguments -std=gnu17: YES 
+#10 16.82 Compiler for C supports arguments -std=gnu23: YES 
+#10 16.82 Did not find CMake 'cmake'
+#10 16.82 Found CMake: NO
+#10 16.82 Run-time dependency bash-completion found: NO (tried pkgconfig and cmake)
+#10 16.82 Checking for size of "long" : 8 
+#10 16.82 Message: Not installing tmpfiles.d/systemd-nologin.conf because HAVE_PAM is 0
+#10 16.82 Program jekyll found: NO
+#10 16.82 Program tools/check-help.sh found: YES (/build/systemd-257/tools/check-help.sh)
+#10 16.82 Program tools/check-version.sh found: YES (/build/systemd-257/tools/check-version.sh)
+#10 16.82 Compiler for C supports link arguments -fsanitize=address,undefined: NO 
+#10 16.82 Program tools/git-contrib.sh found: YES (/build/systemd-257/tools/git-contrib.sh)
+#10 16.82 Program tools/check-api-docs.sh found: YES (/build/systemd-257/tools/check-api-docs.sh)
+#10 16.82 Program tools/meson-extract-unit-files.py found: YES (/build/systemd-257/tools/meson-extract-unit-files.py)
+#10 16.82 Build targets in project: 791
+#10 16.82 
+#10 16.82 systemd 257.3
+#10 16.82 
+#10 16.82     build mode                               : release
+#10 16.82     split bin-sbin                           : true
+#10 16.82     prefix directory                         : /usr
+#10 16.82     sysconf directory                        : /etc
+#10 16.82     include directory                        : /usr/include
+#10 16.82     lib directory                            : /usr/lib64
+#10 16.82     SysV init scripts                        : /etc/init.d
+#10 16.82     SysV rc?.d directories                   : /etc/rc.d
+#10 16.82     PAM modules directory                    : /usr/lib64/security
+#10 16.82     PAM configuration directory              : /usr/lib/pam.d
+#10 16.82     ssh server configuration directory       : /etc/ssh/sshd_config.d
+#10 16.82     ssh server privilege separation directory: /run/sshd
+#10 16.82     ssh client configuration directory       : /etc/ssh/ssh_config.d
+#10 16.82     libcryptsetup plugins directory          : /usr/lib64/cryptsetup
+#10 16.82     Shell profile directory                  : /etc/profile.d
+#10 16.82     RPM macros directory                     : /usr/lib/rpm/macros.d
+#10 16.82     modprobe.d directory                     : /usr/lib/modprobe.d
+#10 16.82     D-Bus policy directory                   : /usr/share/dbus-1/system.d
+#10 16.82     D-Bus session directory                  : /usr/share/dbus-1/services
+#10 16.82     D-Bus system directory                   : /usr/share/dbus-1/system-services
+#10 16.82     D-Bus interfaces directory               : /usr/share/dbus-1/interfaces
+#10 16.82     bash completions directory               : /usr/share/bash-completion/completions
+#10 16.82     zsh completions directory                : /usr/share/zsh/site-functions
+#10 16.82     private shared lib version tag           : 257
+#10 16.82     extra start script                       : /etc/rc.local
+#10 16.82     debug shell                              : /bin/sh @ /dev/tty9
+#10 16.82     system UIDs                              : <=999 (alloc >=201)
+#10 16.82     system GIDs                              : <=999 (alloc >=201)
+#10 16.82     dynamic UIDs                             : 61184…65519
+#10 16.82     container UID bases                      : 524288…1878982656
+#10 16.82     foreign UID base                         : 2147352576
+#10 16.82     static UID/GID allocations               : tty-gid:5
+#10 16.82     /dev/kvm access mode                     : 0666
+#10 16.82     render group access mode                 : 0666
+#10 16.82     certificate root directory               : /etc/ssl
+#10 16.82     support URL                              : https://lists.freedesktop.org/mailman/listinfo/systemd-devel
+#10 16.82     nobody user name                         : nobody
+#10 16.82     nobody group name                        : nobody
+#10 16.82     fallback hostname                        : localhost
+#10 16.82     default compression method               : none
+#10 16.82     default DNSSEC mode                      : no
+#10 16.82     default DNS-over-TLS mode                : no
+#10 16.82     default mDNS mode                        : yes
+#10 16.82     default LLMNR mode                       : yes
+#10 16.82     default DNS servers                      : 1.1.1.1#cloudflare-dns.com
+#10 16.82                                                8.8.8.8#dns.google
+#10 16.82                                                1.0.0.1#cloudflare-dns.com
+#10 16.82                                                8.8.4.4#dns.google
+#10 16.82                                                2606:4700:4700::1111#cloudflare-dns.com
+#10 16.82                                                2001:4860:4860::8888#dns.google
+#10 16.82                                                2606:4700:4700::1001#cloudflare-dns.com
+#10 16.82                                                2001:4860:4860::8844#dns.google
+#10 16.82     default NTP servers                      : time1.google.com
+#10 16.82                                                time2.google.com
+#10 16.82                                                time3.google.com
+#10 16.82                                                time4.google.com
+#10 16.82     default net.naming_scheme= value         : latest
+#10 16.82     default KillUserProcesses= value         : true
+#10 16.82     default locale                           : C.UTF-8
+#10 16.82     default nspawn locale                    : C.UTF-8
+#10 16.82     default status unit format               : description
+#10 16.82     default user $PATH                       : (same as system services)
+#10 16.82     systemd service watchdog                 : 3min
+#10 16.82     time epoch                               : 1788787935 (2026-09-07T13:32:15+00:00)
+#10 16.82 
+#10 16.82   UEFI
+#10 16.82     UEFI architectures                       : x64
+#10 16.82     SBAT distro                              : "zeroday"
+#10 16.82     SBAT distro generation                   : 1
+#10 16.82     SBAT distro version                      : "257-33.el10.alma.2.zeroday"
+#10 16.82     SBAT distro summary                      : "ZERODAY TECHNOLOGIES"
+#10 16.82     SBAT distro URL                          : "mailto:security@zer0day.ro"
+#10 16.82 
+#10 16.82   Features
+#10 16.82     enabled                                  : IMA, IPE, SMACK, backlight, binfmt, bootloader, coredump, efi, environment.d, firstboot, hibernate, hostnamed, hwdb, initrd, kernel-install, localed, logind, machined, mountfsd, networkd, nsresourced, nss-myhostname, nss-systemd, oomd, portabled, pstore, quotacheck, randomseed, resolve, rfkill, sysext, systemd-analyze, sysusers, storagetm, timedated, timesyncd, tmpfiles, userdb, vconsole, xdg-autostart, dmi, idn, tpm, SysV compat, utmp, ldconfig, adm group, wheel group, gshadow, link-udev-shared, link-systemctl-shared, link-networkd-shared, link-timesyncd-shared, link-journalctl-shared, link-boot-shared, link-portabled-shared
+#10 16.82     disabled                                 : ACL, AUDIT, AppArmor, PAM, SECCOMP, SELinux, blkid, elfutils, gcrypt, gnutls, libarchive, libbpf, libcryptsetup, libcryptsetup-plugins, libcurl, libfdisk, libfido2, libidn, libidn2, libiptc, microhttpd, openssl, p11kit, passwdqc, pcre2, pwquality, qrencode, tpm2, xkbcommon, zstd, lz4, xz, zlib, bzip2, bpf-framework, homed, importd, nss-mymachines, nss-resolve, repart, sysupdate, sysupdated, vmspawn, polkit, legacy-pkla, kmod, xenctrl, dbus, glib, man pages, html pages, man page indices, compat-mutable-uid-boundaries, debug hashmap, debug mmap cache, debug siphash, trace logging, slow tests, fuzz tests, install tests, first-boot-full-preset, fexecve, standalone-binaries, coverage, static-libsystemd, static-libudev, cryptolib, DNS-over-TLS
+#10 16.82 
+#10 16.82   User defined options
+#10 16.82     auto_features                            : disabled
+#10 16.82     bootloader                               : enabled
+#10 16.82     efi                                      : true
+#10 16.82     html                                     : disabled
+#10 16.82     man                                      : disabled
+#10 16.82     mode                                     : release
+#10 16.82     sbat-distro                              : zeroday
+#10 16.82     sbat-distro-generation                   : 1
+#10 16.82     sbat-distro-pkgname                      : systemd
+#10 16.82     sbat-distro-summary                      : ZERODAY TECHNOLOGIES
+#10 16.82     sbat-distro-url                          : mailto:security@zer0day.ro
+#10 19.45     sbat-distro-version                      : 257-33.el10.alma.2.zeroday
+#10 19.45     split-bin                                : true
+#10 19.45     tests                                    : false
+#10 19.45     ukify                                    : disabled
+#10 19.45     vcs-tag                                  : false
+#10 19.45     version-tag                              : 257-33.el10.alma.2.zeroday
+#10 19.45 
+#10 19.45 Found ninja-1.11.1 at /usr/bin/ninja
+#10 20.42 ninja: Entering directory `/build/systemd-257/build'
+#10 20.62 [1/41] Generating version.h with a custom command
+#10 20.70 [2/41] Compiling C object src/boot/libefix64.a.p/.._fundamental_bootspec-fundamental.c.o
+#10 20.71 [3/41] Compiling C object src/boot/libefix64.a.p/.._fundamental_chid-fundamental.c.o
+#10 20.74 [4/41] Compiling C object src/boot/libefix64.a.p/.._fundamental_efivars-fundamental.c.o
+#10 20.80 [5/41] Compiling C object src/boot/libefix64.a.p/.._fundamental_sha256-fundamental.c.o
+#10 20.80 [6/41] Compiling C object src/boot/libefix64.a.p/.._fundamental_sha1-fundamental.c.o
+#10 20.84 [7/41] Compiling C object src/boot/libefix64.a.p/.._fundamental_uki.c.o
+#10 20.87 [8/41] Compiling C object src/boot/libefix64.a.p/.._fundamental_string-util-fundamental.c.o
+#10 20.89 [9/41] Compiling C object src/boot/libefix64.a.p/chid.c.o
+#10 20.94 [10/41] Compiling C object src/boot/libefix64.a.p/console.c.o
+#10 20.96 [11/41] Compiling C object src/boot/libefix64.a.p/device-path-util.c.o
+#10 21.01 [12/41] Compiling C object src/boot/libefix64.a.p/devicetree.c.o
+#10 21.03 [13/41] Compiling C object src/boot/libefix64.a.p/drivers.c.o
+#10 21.10 [14/41] Compiling C object src/boot/libefix64.a.p/efivars.c.o
+#10 21.17 [15/41] Compiling C object src/boot/libefix64.a.p/efi-string.c.o
+#10 21.17 [16/41] Compiling C object src/boot/libefix64.a.p/export-vars.c.o
+#10 21.22 [17/41] Compiling C object src/boot/libefix64.a.p/graphics.c.o
+#10 21.25 [18/41] Compiling C object src/boot/libefix64.a.p/initrd.c.o
+#10 21.28 [19/41] Compiling C object src/boot/libefix64.a.p/log.c.o
+#10 21.35 [20/41] Compiling C object src/boot/libefix64.a.p/part-discovery.c.o
+#10 21.35 [21/41] Compiling C object src/boot/libefix64.a.p/measure.c.o
+#10 21.44 [22/41] Compiling C object src/boot/libefix64.a.p/random-seed.c.o
+#10 21.44 [23/41] Compiling C object src/boot/libefix64.a.p/pe.c.o
+#10 21.50 [24/41] Compiling C object src/boot/libefix64.a.p/shim.c.o
+#10 21.54 [25/41] Compiling C object src/boot/libefix64.a.p/secure-boot.c.o
+#10 21.57 [26/41] Compiling C object src/boot/libefix64.a.p/smbios.c.o
+#10 21.60 [27/41] Compiling C object src/boot/libefix64.a.p/ticks.c.o
+#10 21.69 [28/41] Compiling C object src/boot/libefix64.a.p/vmm.c.o
+#10 21.69 [29/41] Compiling C object src/boot/libefix64.a.p/util.c.o
+#10 21.73 [30/41] Linking static target src/boot/libefix64.a
+#10 21.80 [31/41] Compiling C object src/boot/systemd-bootx64.elf.p/bcd.c.o
+#10 21.91 [32/41] Compiling C object src/boot/linuxx64.elf.stub.p/cpio.c.o
+#10 21.99 [33/41] Compiling C object src/boot/linuxx64.elf.stub.p/linux.c.o
+#10 22.07 [34/41] Compiling C object src/boot/linuxx64.elf.stub.p/splash.c.o
+#10 22.08 [35/41] Compiling C object src/boot/systemd-bootx64.elf.p/boot.c.o
+#10 22.11 [36/41] Linking target src/boot/systemd-bootx64.elf
+#10 22.18 [37/41] Compiling C object src/boot/linuxx64.elf.stub.p/linux_x86.c.o
+#10 22.24 [38/41] Compiling C object src/boot/linuxx64.elf.stub.p/stub.c.o
+#10 22.28 [39/41] Linking target src/boot/linuxx64.elf.stub
+#10 22.44 [40/41] Generating src/boot/systemd-bootx64.efi with a custom command
+#10 22.49 [41/41] Generating src/boot/linuxx64.efi.stub with a custom command
+#10 22.50 INFO: autodetecting backend as ninja
+#10 22.50 INFO: calculating backend command to run: /usr/bin/ninja -C /build/systemd-257/build -j 2 src/boot/systemd-bootx64.efi src/boot/linuxx64.efi.stub
+#10 DONE 22.8s
+
+#11 [check 1/2] COPY systemd-bootx64.efi linuxx64.efi.stub /committed/
+#11 DONE 0.4s
+
+#12 [check 2/2] RUN cd systemd-257/build/src/boot  && echo '--- built'  && sha256sum systemd-bootx64.efi linuxx64.efi.stub  && echo '--- committed'  && sha256sum /committed/systemd-bootx64.efi /committed/linuxx64.efi.stub  && rc=0  && for f in systemd-bootx64.efi linuxx64.efi.stub; do       echo "--- .sbat of the built $f";       objcopy -O binary --only-section=.sbat "$f" /tmp/sbat.txt || exit 1;       tr -d '\000' < /tmp/sbat.txt;       objdump -p "$f" | grep DllCharacteristics || exit 1;       if [ "$(sha256sum < "$f")" = "$(sha256sum < "/committed/$f")" ]; then            echo "$f: the build matches the committed binary";          else            echo "$f: the build DIFFERS from the committed binary"; rc=1;          fi;     done  && exit "$rc"
+#12 0.719 --- built
+#12 0.725 3e2856e13a6d72fbac0eba9bc85ced4636d5bbdd09a8c5a0945b7a047b97dd51  systemd-bootx64.efi
+#12 0.725 bf881753d23730cffd54fb71b299340c26c9dbedd6e2da9bdf842ebc107c6a40  linuxx64.efi.stub
+#12 0.729 --- committed
+#12 0.733 3e2856e13a6d72fbac0eba9bc85ced4636d5bbdd09a8c5a0945b7a047b97dd51  /committed/systemd-bootx64.efi
+#12 0.734 bf881753d23730cffd54fb71b299340c26c9dbedd6e2da9bdf842ebc107c6a40  /committed/linuxx64.efi.stub
+#12 0.736 --- .sbat of the built systemd-bootx64.efi
+#12 0.754 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
+#12 0.754 systemd-boot,1,The systemd Developers,systemd,257,https://systemd.io/
+#12 0.754 systemd-boot.zeroday,1,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,mailto:security@zer0day.ro
+#12 0.774 DllCharacteristics	00000160
+#12 0.794 systemd-bootx64.efi: the build matches the committed binary
+#12 0.794 --- .sbat of the built linuxx64.efi.stub
+#12 0.805 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
+#12 0.805 systemd-stub,1,The systemd Developers,systemd,257,https://systemd.io/
+#12 0.805 systemd-stub.zeroday,1,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,mailto:security@zer0day.ro
+#12 0.820 DllCharacteristics	00000160
+#12 0.840 linuxx64.efi.stub: the build matches the committed binary
+#12 DONE 0.9s
+
+#13 exporting to image
+#13 exporting layers
+#13 exporting layers 18.8s done
+#13 exporting manifest sha256:026be3702e7250c5e076b6946b93e0bbced32ae897e14a0fd0b7d5c42289f35c 0.1s done
+#13 exporting config sha256:5b5263dcd26679f17613c094ce9da29f61bb63c4b71b5c483078b464758c1059
+#13 exporting config sha256:5b5263dcd26679f17613c094ce9da29f61bb63c4b71b5c483078b464758c1059 0.1s done
+#13 exporting attestation manifest sha256:e3d7348c36f827c781ef1e9abf2a634f94e442c8c213655422383c7146529002
+#13 exporting attestation manifest sha256:e3d7348c36f827c781ef1e9abf2a634f94e442c8c213655422383c7146529002 0.2s done
+#13 exporting manifest list sha256:65af0bb84ede9702fb639418066d803b05233b09040be967a92d711619b9303e
+#13 exporting manifest list sha256:65af0bb84ede9702fb639418066d803b05233b09040be967a92d711619b9303e 0.1s done
+#13 naming to docker.io/library/zeroday-systemd-boot:final 0.0s done
+#13 unpacking to docker.io/library/zeroday-systemd-boot:final
+#13 unpacking to docker.io/library/zeroday-systemd-boot:final 25.6s done
+#13 DONE 45.1s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/w51fzhqgkvipswmxac6nmr47d

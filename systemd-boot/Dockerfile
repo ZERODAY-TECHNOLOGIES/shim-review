@@ -1,0 +1,124 @@
+# Reproduces the ZERODAY build of systemd-boot and systemd-stub (x86_64), the binaries our shim
+# loads (systemd-bootx64.efi) and the stub our unified kernel images are built with
+# (linuxx64.efi.stub).
+#
+#   docker build --no-cache --progress=plain systemd-boot
+#
+# It prints the SHA256 of the built and of the committed binaries and fails if they differ.
+# The built binaries alone: docker build --target artifacts --output out systemd-boot
+#
+# Source: AlmaLinux's systemd-257-33.el10.alma.2.src.rpm from the AlmaLinux 10.3 source
+# repository, checked by SHA256 and by its AlmaLinux signature. Its 900 patches are applied in
+# the spec's order, as the spec's %autosetup -S git applies them. Nothing else is changed: the
+# only ZERODAY settings are the meson options for the version tag and the SBAT entries.
+# Toolchain: AlmaLinux 10.3 packages at fixed versions.
+
+FROM almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375 AS build
+
+# Only the AlmaLinux 10.3 repositories, so the versions below stay installable after 10.4
+# is released (10.3 then moves to vault.almalinux.org). meson, ninja-build and
+# python3-pyelftools are in CRB.
+RUN rm -f /etc/yum.repos.d/*.repo \
+ && for r in BaseOS AppStream CRB; do \
+      printf '[alma-10.3-%s]\nname=AlmaLinux 10.3 %s\nbaseurl=https://repo.almalinux.org/almalinux/10.3/%s/x86_64/os/,https://vault.almalinux.org/10.3/%s/x86_64/os/\ngpgcheck=1\ngpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10\n' \
+        "$r" "$r" "$r" "$r" > "/etc/yum.repos.d/alma-10.3-$r.repo"; \
+    done \
+ && dnf -y install --setopt=install_weak_deps=False \
+      gcc-14.4.1-5.el10_3.alma.3 \
+      cpp-14.4.1-5.el10_3.alma.3 \
+      libgcc-14.4.1-5.el10_3.alma.3 \
+      binutils-2.41-66.el10_3.alma.1 \
+      glibc-devel-2.39-147.el10_3.alma.1 \
+      kernel-headers-6.12.0-264.25.1.el10_3 \
+      python3-3.12.16-3.el10_3 \
+      python3-libs-3.12.16-3.el10_3 \
+      python3-jinja2-3.1.6-1.el10_0 \
+      python3-pyelftools-0.30-7.el10 \
+      meson-1.7.2-1.el10.alma.1 \
+      ninja-build-1.11.1-9.el10 \
+      gperf-3.1-21.el10 \
+      pkgconf-pkg-config-2.1.0-3.el10 \
+      libcap-devel-2.69-7.el10_2.1 \
+      libmount-devel-2.40.2-24.el10_3.24 \
+      libxcrypt-devel-4.4.36-10.el10 \
+      git-core-2.52.1-1.el10_3 \
+      cpio-2.15-3.el10 \
+      diffutils-3.10-8.el10 \
+ && dnf clean all \
+ && rpm -qa --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' | sort > /build-env.txt \
+ && grep -E '^(gcc|binutils|glibc-devel|python3|python3-pyelftools|meson|ninja-build|rpm)-[0-9]' /build-env.txt
+
+# SOURCE_DATE_EPOCH is the SRPM's build time (rpm -qp --qf '%{BUILDTIME}'): elf2efi writes it
+# into the PE header, and the patch commits below carry it as their date.
+ENV SOURCE_DATE_EPOCH=1788787935
+
+WORKDIR /build
+RUN curl -fsSLO https://vault.almalinux.org/10.3/BaseOS/Source/Packages/systemd-257-33.el10.alma.2.src.rpm \
+ && echo '8da506d9ddcdaee7830a3bb8c378da358c179a8549bcf90ac6ff295576675f27  systemd-257-33.el10.alma.2.src.rpm' | sha256sum -c - \
+ && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10 \
+ && rpm -Kv systemd-257-33.el10.alma.2.src.rpm \
+ && rpm -K systemd-257-33.el10.alma.2.src.rpm | grep -q ': digests signatures OK$' \
+ && test "$(rpm -qp --qf '%{BUILDTIME}' systemd-257-33.el10.alma.2.src.rpm)" = "$SOURCE_DATE_EPOCH"
+
+# The SRPM's patches in the spec's order, each applied with git apply --index and committed,
+# as %autosetup -S git does, then the spec's own %prep step that follows %autosetup.
+RUN mkdir srpm && cd srpm \
+ && rpm2cpio ../systemd-257-33.el10.alma.2.src.rpm | cpio -idm --quiet \
+ && cd .. && tar -xzf srpm/systemd-257.tar.gz \
+ && cd systemd-257 \
+ && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
+ && git init -q && git config user.name build && git config user.email build@localhost \
+ && git add -A && git commit -q -m 'systemd 257 (upstream tarball)' \
+ && n=0 \
+ && for p in $(awk '/^Patch[0-9]+:/ {print $2}' ../srpm/systemd.spec); do \
+      git apply --index -p1 "../srpm/$p" && git commit -q -m "$p" || exit 1; \
+      n=$((n + 1)); \
+    done \
+ && echo "applied $n patches from the spec" \
+ && test "$n" = 900 \
+ && sed -r -i 's/^u!/u/' sysusers.d/*.conf* \
+ && git log -1 --format='last patch: %s'
+
+# The EFI targets only. Every optional feature off, the boot loader on, the version tag and
+# the SBAT vendor entries (systemd-boot.zeroday, systemd-stub.zeroday) ours. -Dvcs-tag=false
+# keeps "-g<commit>" of the patch tree out of the version string, so it reads exactly
+# 257-33.el10.alma.2.zeroday.
+RUN cd systemd-257 \
+ && ver=257-33.el10.alma.2.zeroday \
+ && meson setup build \
+      -Dauto_features=disabled -Dmode=release -Dtests=false -Dman=disabled -Dhtml=disabled \
+      -Defi=true -Dbootloader=enabled -Dukify=disabled -Dsplit-bin=true \
+      -Dversion-tag="$ver" -Dvcs-tag=false \
+      -Dsbat-distro=zeroday \
+      -Dsbat-distro-generation=1 \
+      -Dsbat-distro-summary='ZERODAY TECHNOLOGIES' \
+      -Dsbat-distro-pkgname=systemd \
+      -Dsbat-distro-version="$ver" \
+      -Dsbat-distro-url=mailto:security@zer0day.ro \
+ && meson compile -C build -j 2 systemd-bootx64.efi linuxx64.efi.stub
+
+FROM scratch AS artifacts
+COPY --from=build /build/systemd-257/build/src/boot/systemd-bootx64.efi /build/systemd-257/build/src/boot/linuxx64.efi.stub /
+
+FROM build AS check
+COPY systemd-bootx64.efi linuxx64.efi.stub /committed/
+# objcopy writes the .sbat section to a separate file: without an output file it would
+# rewrite the binary in place.
+RUN cd systemd-257/build/src/boot \
+ && echo '--- built' \
+ && sha256sum systemd-bootx64.efi linuxx64.efi.stub \
+ && echo '--- committed' \
+ && sha256sum /committed/systemd-bootx64.efi /committed/linuxx64.efi.stub \
+ && rc=0 \
+ && for f in systemd-bootx64.efi linuxx64.efi.stub; do \
+      echo "--- .sbat of the built $f"; \
+      objcopy -O binary --only-section=.sbat "$f" /tmp/sbat.txt || exit 1; \
+      tr -d '\000' < /tmp/sbat.txt; \
+      objdump -p "$f" | grep DllCharacteristics || exit 1; \
+      if [ "$(sha256sum < "$f")" = "$(sha256sum < "/committed/$f")" ]; then \
+           echo "$f: the build matches the committed binary"; \
+         else \
+           echo "$f: the build DIFFERS from the committed binary"; rc=1; \
+         fi; \
+    done \
+ && exit "$rc"

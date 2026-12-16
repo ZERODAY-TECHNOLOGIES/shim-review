@@ -32,6 +32,7 @@ The build is tested with a throwaway test CA only. Nothing below is in the repos
 - Note: shim 16.1 or later only, never 16.0. Under 16.0 the AlmaLinux stub cannot load its
   kernel; 16.1 caches the sections it verified and loads it. So the systemd PR #174 is optional
   hardening for us, not a requirement.
-- [ ] Our systemd-boot and systemd-stub builds (SBAT `systemd-boot.zeroday`,
-      `systemd-stub.zeroday`) published with their sources and build instructions.
+- [x] Our systemd-boot and systemd-stub builds (SBAT `systemd-boot.zeroday`,
+      `systemd-stub.zeroday`) with their sources and build instructions: `systemd-boot/`
+      (AlmaLinux 257-33 unmodified, no PR #174, unsigned binaries and build.log).
 - [ ] Tag `zeroday-shim-x86_64-YYYYMMDD`, push, open the issue with the tag link.

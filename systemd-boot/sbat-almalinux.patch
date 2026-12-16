@@ -1,0 +1,26 @@
+Keep AlmaLinux's SBAT entry next to ours
+
+systemd's meson takes a single sbat-distro, so the .sbat sections would carry only
+systemd-boot.zeroday and systemd-stub.zeroday. This adds AlmaLinux's own entry, exactly
+as their systemd-boot-unsigned-257-33.el10.alma.2 binaries have it, between the upstream
+entry and ours. Nothing else changes.
+
+--- a/src/fundamental/sbat.h
++++ b/src/fundamental/sbat.h
+@@ -3,12 +3,16 @@
+ #ifdef SBAT_DISTRO
+ #  include "version.h"
+ #  define SBAT_MAGIC "sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md\n"
++/* AlmaLinux's entry, copied from their systemd-boot-unsigned-257-33.el10.alma.2 binaries, kept before ours. */
++#  define SBAT_ALMALINUX_ENTRY ".almalinux,1,AlmaLinux Kitten,systemd,257-33.el10.alma.2-g6a45444,mailto:security@almalinux.org\n"
+ #  define SBAT_BOOT_SECTION_TEXT \
+         SBAT_MAGIC \
+         SBAT_PROJECT "-boot" ",1,The systemd Developers," SBAT_PROJECT "," PROJECT_VERSION "," PROJECT_URL "\n" \
++        SBAT_PROJECT "-boot" SBAT_ALMALINUX_ENTRY \
+         SBAT_PROJECT "-boot" "." SBAT_DISTRO "," STRINGIFY(SBAT_DISTRO_GENERATION) "," SBAT_DISTRO_SUMMARY "," SBAT_DISTRO_PKGNAME "," SBAT_DISTRO_VERSION "," SBAT_DISTRO_URL "\n"
+ #  define SBAT_STUB_SECTION_TEXT \
+         SBAT_MAGIC \
+         SBAT_PROJECT "-stub" ",1,The systemd Developers," SBAT_PROJECT "," PROJECT_VERSION "," PROJECT_URL "\n" \
++        SBAT_PROJECT "-stub" SBAT_ALMALINUX_ENTRY \
+         SBAT_PROJECT "-stub" "." SBAT_DISTRO "," STRINGIFY(SBAT_DISTRO_GENERATION) "," SBAT_DISTRO_SUMMARY "," SBAT_DISTRO_PKGNAME "," SBAT_DISTRO_VERSION "," SBAT_DISTRO_URL "\n"
+ #endif

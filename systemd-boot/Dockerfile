@@ -9,8 +9,10 @@
 #
 # Source: AlmaLinux's systemd-257-33.el10.alma.2.src.rpm from the AlmaLinux 10.3 source
 # repository, checked by SHA256 and by its AlmaLinux signature. Its 900 patches are applied in
-# the spec's order, as the spec's %autosetup -S git applies them. Nothing else is changed: the
-# only ZERODAY settings are the meson options for the version tag and the SBAT entries.
+# the spec's order, as the spec's %autosetup -S git applies them. The only ZERODAY changes are
+# the meson options for the version tag and our SBAT entries, and sbat-almalinux.patch, which
+# keeps AlmaLinux's SBAT entry next to ours. The check stage compares that entry with
+# AlmaLinux's own systemd-boot-unsigned binaries.
 # Toolchain: AlmaLinux 10.3 packages at fixed versions.
 
 FROM almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375 AS build
@@ -79,6 +81,15 @@ RUN mkdir srpm && cd srpm \
  && sed -r -i 's/^u!/u/' sysusers.d/*.conf* \
  && git log -1 --format='last patch: %s'
 
+# systemd's meson takes one sbat-distro only: this patch adds AlmaLinux's entry to the .sbat
+# text in src/fundamental/sbat.h, before ours.
+COPY sbat-almalinux.patch /build/
+RUN cd systemd-257 \
+ && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
+ && git apply --index -p1 ../sbat-almalinux.patch \
+ && git commit -q -m sbat-almalinux.patch \
+ && git show --stat --format='applied %s' HEAD
+
 # The EFI targets only. Every optional feature off, the boot loader on, the version tag and
 # the SBAT vendor entries (systemd-boot.zeroday, systemd-stub.zeroday) ours. -Dvcs-tag=false
 # keeps "-g<commit>" of the patch tree out of the version string, so it reads exactly
@@ -102,6 +113,16 @@ COPY --from=build /build/systemd-257/build/src/boot/systemd-bootx64.efi /build/s
 
 FROM build AS check
 COPY systemd-bootx64.efi linuxx64.efi.stub /committed/
+# AlmaLinux's own binaries, to compare their SBAT entry with the one the patch adds.
+RUN mkdir /alma && cd /alma \
+ && rpm=systemd-boot-unsigned-257-33.el10.alma.2.x86_64.rpm \
+ && { curl -fsSLO "https://repo.almalinux.org/almalinux/10.3/AppStream/x86_64/os/Packages/$rpm" \
+      || curl -fsSLO "https://vault.almalinux.org/10.3/AppStream/x86_64/os/Packages/$rpm"; } \
+ && echo "cc6ada9bff3821d36652f625214a5249e2756d57a682dae94a8cb62a02728d68  $rpm" | sha256sum -c - \
+ && rpm -Kv "$rpm" \
+ && rpm -K "$rpm" | grep -q ': digests signatures OK$' \
+ && rpm2cpio "$rpm" | cpio -idm --quiet \
+ && cp usr/lib/systemd/boot/efi/systemd-bootx64.efi usr/lib/systemd/boot/efi/linuxx64.efi.stub /alma/
 # objcopy writes the .sbat section to a separate file: without an output file it would
 # rewrite the binary in place.
 RUN cd systemd-257/build/src/boot \
@@ -115,6 +136,14 @@ RUN cd systemd-257/build/src/boot \
       objcopy -O binary --only-section=.sbat "$f" /tmp/sbat.txt || exit 1; \
       tr -d '\000' < /tmp/sbat.txt; \
       objdump -p "$f" | grep DllCharacteristics || exit 1; \
+      objcopy -O binary --only-section=.sbat "/alma/$f" /tmp/sbat-alma.txt || exit 1; \
+      ours="$(tr -d '\000' < /tmp/sbat.txt | grep '^systemd-[a-z]*\.almalinux,')"; \
+      theirs="$(tr -d '\000' < /tmp/sbat-alma.txt | grep '^systemd-[a-z]*\.almalinux,')"; \
+      if [ -n "$ours" ] && [ "$ours" = "$theirs" ]; then \
+           echo "$f: the AlmaLinux entry is the one in AlmaLinux's binary"; \
+         else \
+           echo "$f: the AlmaLinux entry DIFFERS from AlmaLinux's binary: $theirs"; rc=1; \
+         fi; \
       if [ "$(sha256sum < "$f")" = "$(sha256sum < "/committed/$f")" ]; then \
            echo "$f: the build matches the committed binary"; \
          else \

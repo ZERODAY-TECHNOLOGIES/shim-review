@@ -34,5 +34,6 @@ The build is tested with a throwaway test CA only. Nothing below is in the repos
   hardening for us, not a requirement.
 - [x] Our systemd-boot and systemd-stub builds (SBAT `systemd-boot.zeroday`,
       `systemd-stub.zeroday`) with their sources and build instructions: `systemd-boot/`
-      (AlmaLinux 257-33 unmodified, no PR #174, unsigned binaries and build.log).
+      (AlmaLinux 257-33, no PR #174, AlmaLinux's SBAT entry kept next to ours, unsigned
+      binaries and build.log).
 - [ ] Tag `zeroday-shim-x86_64-YYYYMMDD`, push, open the issue with the tag link.

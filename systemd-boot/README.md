@@ -2,7 +2,8 @@
 
 Our shim starts `\systemd-bootx64.efi` (its DEFAULT_LOADER). systemd-boot then starts our unified
 kernel images, which are built on the systemd-stub in `linuxx64.efi.stub`. This directory holds
-both binaries, the Dockerfile that builds them and the log of a build that reproduced them.
+both binaries, the Dockerfile and the patch that build them, and the log of a build that
+reproduced them.
 
 ## Source
 
@@ -17,7 +18,26 @@ AlmaLinux's systemd source package, the one the appliance's systemd comes from:
 The package holds the upstream systemd 257 tarball and 900 patches. The Dockerfile applies them
 in the spec's order, each with `git apply --index` and a commit, as the spec's
 `%autosetup -S git` does, then the one command the spec's `%prep` runs after it (`sed` on
-`sysusers.d`). We add no patches of our own.
+`sysusers.d`). We add one patch of our own, for the SBAT data only (below).
+
+## SBAT entries
+
+Our builds are derived from AlmaLinux's sources, so they carry AlmaLinux's SBAT entry as well as
+ours: a revocation of either applies to them. systemd's meson accepts one `sbat-distro` only, so
+the options below produce our entry and `sbat-almalinux.patch` adds AlmaLinux's. The patch
+changes nothing but `src/fundamental/sbat.h`: it puts AlmaLinux's entry between the upstream
+`systemd-boot`/`systemd-stub` line and ours. The entry is copied unchanged from AlmaLinux's own
+binaries:
+
+```
+systemd-boot.almalinux,1,AlmaLinux Kitten,systemd,257-33.el10.alma.2-g6a45444,mailto:security@almalinux.org
+systemd-stub.almalinux,1,AlmaLinux Kitten,systemd,257-33.el10.alma.2-g6a45444,mailto:security@almalinux.org
+```
+
+The check stage downloads `systemd-boot-unsigned-257-33.el10.alma.2.x86_64.rpm` from the 10.3
+AppStream repository (SHA256
+`cc6ada9bff3821d36652f625214a5249e2756d57a682dae94a8cb62a02728d68`, signature checked with
+`rpm -K`) and fails unless the AlmaLinux entry in our binaries is the one in theirs.
 
 ## Build options
 
@@ -34,7 +54,7 @@ meson setup build -Dauto_features=disabled -Dmode=release -Dtests=false -Dman=di
 meson compile -C build systemd-bootx64.efi linuxx64.efi.stub
 ```
 
-The version tag and the SBAT options are the only settings that are ours. `-Dvcs-tag=false` keeps
+The version tag and the SBAT options are the only settings that are ours, besides the patch. `-Dvcs-tag=false` keeps
 the commit of the patched tree (`-g<hash>`) out of the version string, so the binaries report
 `257-33.el10.alma.2.zeroday`. `SOURCE_DATE_EPOCH` is fixed to the source package's build time
 (1788787935), which goes into the PE header and is the date of the patch commits.
@@ -52,7 +72,7 @@ docker build --no-cache --progress=plain systemd-boot
 ```
 
 The last step prints the SHA256 and the `.sbat` section of each built binary and fails unless
-both match the committed files. `build.log` is the output of such a run. To get the built
+both match the committed files and the AlmaLinux entry matches AlmaLinux's binaries. `build.log` is the output of such a run. To get the built
 binaries alone:
 
 ```
@@ -66,14 +86,15 @@ that holds the key, so the hashes below are those of the binaries before signing
 
 | File | SHA256 | DllCharacteristics |
 |---|---|---|
-| `systemd-bootx64.efi` | `3e2856e13a6d72fbac0eba9bc85ced4636d5bbdd09a8c5a0945b7a047b97dd51` | `0x0160` |
-| `linuxx64.efi.stub` | `bf881753d23730cffd54fb71b299340c26c9dbedd6e2da9bdf842ebc107c6a40` | `0x0160` |
+| `systemd-bootx64.efi` | `59f7ce50fd23d44f94c2e488931df03363325cadb6ba6ccf506e6b9d36c5422d` | `0x0160` |
+| `linuxx64.efi.stub` | `7c28d63f73b137f4d742eb4630ee2a10684a29a32f23d1d15aaaca7c90f37d18` | `0x0160` |
 
 `.sbat` of `systemd-bootx64.efi`:
 
 ```
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 systemd-boot,1,The systemd Developers,systemd,257,https://systemd.io/
+systemd-boot.almalinux,1,AlmaLinux Kitten,systemd,257-33.el10.alma.2-g6a45444,mailto:security@almalinux.org
 systemd-boot.zeroday,1,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,mailto:security@zer0day.ro
 ```
 
@@ -82,6 +103,7 @@ systemd-boot.zeroday,1,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,m
 ```
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 systemd-stub,1,The systemd Developers,systemd,257,https://systemd.io/
+systemd-stub.almalinux,1,AlmaLinux Kitten,systemd,257-33.el10.alma.2-g6a45444,mailto:security@almalinux.org
 systemd-stub.zeroday,1,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,mailto:security@zer0day.ro
 ```
 

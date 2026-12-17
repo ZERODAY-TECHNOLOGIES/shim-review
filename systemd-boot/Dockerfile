@@ -10,9 +10,11 @@
 # Source: AlmaLinux's systemd-257-33.el10.alma.2.src.rpm from the AlmaLinux 10.3 source
 # repository, checked by SHA256 and by its AlmaLinux signature. Its 900 patches are applied in
 # the spec's order, as the spec's %autosetup -S git applies them. The only ZERODAY changes are
-# the meson options for the version tag and our SBAT entries, and sbat-almalinux.patch, which
-# keeps AlmaLinux's SBAT entry next to ours. The check stage compares that entry with
-# AlmaLinux's own systemd-boot-unsigned binaries.
+# the meson options for the version tag and our SBAT entries, sbat-almalinux.patch, which
+# keeps AlmaLinux's SBAT entry next to ours, and stub-sbat-padding.patch, upstream systemd's
+# padding of the stub's .sbat section to 1024 bytes (room for the unified kernel image's SBAT
+# entries). The check stage compares the AlmaLinux entry with AlmaLinux's own
+# systemd-boot-unsigned binaries.
 # Toolchain: AlmaLinux 10.3 packages at fixed versions.
 
 FROM almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375 AS build
@@ -88,6 +90,15 @@ RUN cd systemd-257 \
  && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
  && git apply --index -p1 ../sbat-almalinux.patch \
  && git commit -q -m sbat-almalinux.patch \
+ && git show --stat --format='applied %s' HEAD
+
+# ukify writes the unified kernel image's merged SBAT data into the stub's .sbat section: this
+# patch (upstream systemd's padding of the stub's .sbat, backported) gives that section room.
+COPY stub-sbat-padding.patch /build/
+RUN cd systemd-257 \
+ && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
+ && git apply --index -p1 ../stub-sbat-padding.patch \
+ && git commit -q -m stub-sbat-padding.patch \
  && git show --stat --format='applied %s' HEAD
 
 # The EFI targets only. Every optional feature off, the boot loader on, the version tag and

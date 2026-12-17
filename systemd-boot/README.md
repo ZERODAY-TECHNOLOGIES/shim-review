@@ -18,7 +18,7 @@ AlmaLinux's systemd source package, the one the appliance's systemd comes from:
 The package holds the upstream systemd 257 tarball and 900 patches. The Dockerfile applies them
 in the spec's order, each with `git apply --index` and a commit, as the spec's
 `%autosetup -S git` does, then the one command the spec's `%prep` runs after it (`sed` on
-`sysusers.d`). We add one patch of our own, for the SBAT data only (below).
+`sysusers.d`). We add two patches of our own, both for the SBAT data only (below).
 
 ## SBAT entries
 
@@ -38,6 +38,17 @@ The check stage downloads `systemd-boot-unsigned-257-33.el10.alma.2.x86_64.rpm` 
 AppStream repository (SHA256
 `cc6ada9bff3821d36652f625214a5249e2756d57a682dae94a8cb62a02728d68`, signature checked with
 `rpm -K`) and fails unless the AlmaLinux entry in our binaries is the one in theirs.
+
+## Room in the stub's SBAT section
+
+ukify builds a unified kernel image on the stub and writes the image's merged SBAT data (the
+stub's entries, the kernel's and the image's own `uki.zeroday` entry) into the stub's existing
+`.sbat` section; it refuses when the data does not fit. With AlmaLinux's entry and ours the
+stub's text is 360 bytes, in a 512-byte section, and the merged text is over 512 bytes.
+`stub-sbat-padding.patch` backports the stub part of upstream systemd commit
+`b4a1854397e4072f884dd23c5ec2da22bd2cf114` ("sd-boot: pad .sbat section to 1k bytes"): the stub's
+`.sbat` text is followed by NUL bytes up to 1024 bytes. systemd-boot's `.sbat` is not padded, so
+`systemd-bootx64.efi` is the same binary as before the patch.
 
 ## Build options
 
@@ -87,7 +98,7 @@ that holds the key, so the hashes below are those of the binaries before signing
 | File | SHA256 | DllCharacteristics |
 |---|---|---|
 | `systemd-bootx64.efi` | `59f7ce50fd23d44f94c2e488931df03363325cadb6ba6ccf506e6b9d36c5422d` | `0x0160` |
-| `linuxx64.efi.stub` | `7c28d63f73b137f4d742eb4630ee2a10684a29a32f23d1d15aaaca7c90f37d18` | `0x0160` |
+| `linuxx64.efi.stub` | `6552f64c3227bc66b4d5252a6dc8cd6455f0df0ad66de7d034e7de602032051c` | `0x0160` |
 
 `.sbat` of `systemd-bootx64.efi`:
 
@@ -98,7 +109,7 @@ systemd-boot.almalinux,1,AlmaLinux Kitten,systemd,257-33.el10.alma.2-g6a45444,ma
 systemd-boot.zeroday,1,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,mailto:security@zer0day.ro
 ```
 
-`.sbat` of `linuxx64.efi.stub`:
+`.sbat` of `linuxx64.efi.stub` (the text, then NUL bytes up to 1024 bytes):
 
 ```
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md

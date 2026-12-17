@@ -1,0 +1,47 @@
+Reserve room in systemd-stub's .sbat for the unified kernel image's entries
+
+ukify writes the UKI's merged SBAT data (the stub's entries, the kernel's and the
+UKI's own) into the stub's existing .sbat section and refuses when it does not fit.
+With AlmaLinux's entry and ours the stub's text is 360 bytes in a 512-byte section,
+and the merged text is over 512. This backports the stub part of upstream systemd
+commit b4a1854397e4072f884dd23c5ec2da22bd2cf114 ("sd-boot: pad .sbat section to
+1k bytes", 2025-08-19): the stub's .sbat is padded with NUL bytes to 1024 bytes.
+systemd-boot's .sbat is not changed.
+
+--- a/src/fundamental/macro-fundamental.h
++++ b/src/fundamental/macro-fundamental.h
+@@ -544,10 +544,23 @@
+             ".ascii " STRINGIFY(text) "\n\t"  \
+             ".popsection\n")
+
++/* Similar to DECLARE_NOALLOC_SECTION, but pad the section with extra 512 bytes. After taking alignment into
++ * account, the section has up to 1024 bytes minus the size of the original content of padding, and this
++ * extra space can be used to extend the contents. This is intended for the .sbat section. */
++#define DECLARE_NOALLOC_SECTION_PADDED(name, text)    \
++        assert_cc(STRLEN(text) <= 512);               \
++        asm(".pushsection " name ",\"S\"\n\t"         \
++            ".ascii " STRINGIFY(text) "\n\t"          \
++            ".balign 512\n\t"                         \
++            ".fill 512, 1, 0\n\t"                     \
++            ".popsection\n")
++
+ #ifdef SBAT_DISTRO
+         #define DECLARE_SBAT(text) DECLARE_NOALLOC_SECTION(".sbat", text)
++        #define DECLARE_SBAT_PADDED(text) DECLARE_NOALLOC_SECTION_PADDED(".sbat", text)
+ #else
+         #define DECLARE_SBAT(text)
++        #define DECLARE_SBAT_PADDED(text)
+ #endif
+
+ #define sizeof_field(struct_type, member) sizeof(((struct_type *) 0)->member)
+--- a/src/boot/stub.c
++++ b/src/boot/stub.c
+@@ -47,7 +47,7 @@
+ /* magic string to find in the binary image */
+ DECLARE_NOALLOC_SECTION(".sdmagic", "#### LoaderInfo: systemd-stub " GIT_VERSION " ####");
+
+-DECLARE_SBAT(SBAT_STUB_SECTION_TEXT);
++DECLARE_SBAT_PADDED(SBAT_STUB_SECTION_TEXT);
+
+ static char16_t* pe_section_to_str16(
+                 EFI_LOADED_IMAGE_PROTOCOL *loaded_image,

@@ -1,0 +1,144 @@
+# The ZWAF unified kernel image: command line and initrd
+
+Our shim starts systemd-boot, which starts one unified kernel image (UKI) per ZWAF version. This
+file gives the kernel command line and the initrd units of the current release, ZWAF 0.1.149. They
+were read from that version's UKI, `zwaf_0.1.149.efi` (SHA256
+`0d703fd33186c7e10f6de077811c60047126461c6c573c81f7f2f115f1d5f867`, as signed today with our
+field lab key and our firmware db key): the `.cmdline` section, and the archives of the `.initrd` section. mkosi builds the
+UKI from the appliance image's configuration: `mkosi.conf` (`KernelCommandLine=`, `UnifiedKernelImages=`),
+mkosi's default initrd, and `mkosi.finalize`, which adds an initrd archive of our own.
+
+## Kernel command line
+
+One line in the UKI, wrapped here. `<roothash>` and `<version>` change with every build:
+
+```
+roothash=<roothash> root=/dev/mapper/root ro
+systemd.verity_root_data=PARTLABEL=zwaf_<version> systemd.verity_root_hash=PARTLABEL=zwaf_<version>_verity
+console=ttyS0,115200 console=tty0 quiet loglevel=2 nomodeset
+earlyprintk=ttyS0,115200 rootdelay=300
+splash plymouth.ignore-serial-consoles plymouth.use-simpledrm
+systemd.machine_id=firmware systemd.default_device_timeout_sec=300
+systemd.getty_auto=0
+systemd.import_credentials=no
+lockdown=integrity
+intel_iommu=on iommu=pt
+module.sig_enforce=1
+slab_nomerge init_on_alloc=1 init_on_free=1 page_alloc.shuffle=1 randomize_kstack_offset=on
+pti=on vsyscall=none debugfs=off oops=panic panic=10
+systemd.show_status=error
+```
+
+- `roothash=` is the dm-verity root hash of that version's read-only root, which mkosi computes when
+  it builds the image (in 0.1.149:
+  `407a924e0adcb9a86210a02abd68cd23581c8fff0a1a54c3636f2ab1850fc85e`). The kernel and
+  systemd-veritysetup check every block of the root against it.
+- `<version>` is the ZWAF version (`0.1.149`): the root partition and its hash tree are found by
+  their partition labels, which the updater sets to the version it writes.
+- The rest is fixed in `mkosi.conf`. For Secure Boot the parts that matter are `lockdown=integrity`,
+  `module.sig_enforce=1` and `systemd.import_credentials=no` (neither the initrd nor the system
+  imports a credential, from the ESP, SMBIOS, the hypervisor's fw_cfg or this line).
+- Under Secure Boot systemd-stub ignores a command line that systemd-boot passes, because the UKI
+  has its own (`src/boot/stub.c` in systemd 257). The stub of 0.1.149 still appends the SMBIOS
+  string `io.systemd.stub.kernel-cmdline-extra`, which a VM's hypervisor sets, after this line; for
+  a parameter given twice systemd takes the last value, so on 0.1.149 that string could turn
+  `systemd.import_credentials` back on. From 0.1.150, our next release, the UKI is built on our new
+  stub, which ignores the string under Secure Boot (`stub-no-smbios-cmdline.patch`) and carries
+  `systemd-stub.zeroday,2` (`stub-sbat-generation.patch`; both in `systemd-boot/README.md`). Only
+  from then on does `systemd.import_credentials=no` hold whatever the VM's SMBIOS says.
+
+## The installer's UKI
+
+The installation ISO boots a UKI of its own, built on the same stub with its own `uki.zeroday`
+entry and signed with the same keys; the firmware starts it as `EFI/BOOT/BOOTX64.EFI` of the ISO's
+ESP. Its command line, one line in the UKI:
+
+```
+console=tty0 console=ttyS0,115200 quiet loglevel=3 nosoftlockup systemd.show_status=error
+systemd.getty_auto=0 systemd.firstboot=off systemd.gpt_auto=0 systemd.import_credentials=no
+lockdown=integrity module.sig_enforce=1
+```
+
+## Initrd
+
+The `.initrd` section holds three archives, unpacked by the kernel in this order (a later one
+overrides an earlier one):
+
+1. mkosi's default initrd (zstd-compressed cpio), built from AlmaLinux 10.3's packages: systemd 257
+   with its units and generators, udev and systemd-cryptsetup.
+2. Our archive, `50-zwaf.cpio`, made by `mkosi.finalize`.
+3. The kernel modules the initrd needs (storage, device mapper, file systems, TPM, crypto). It holds
+   no unit.
+
+`initrd-units-0.1.149.txt` lists every unit file, unit link and generator of archives 1 and 2.
+
+### What our archive adds and masks
+
+```
+etc/systemd/system/systemd-sysext.service -> /dev/null
+etc/systemd/system/systemd-confext.service -> /dev/null
+usr/lib/systemd/system/zwaf-boot-failed.service
+usr/lib/systemd/system/emergency.target.d/zwaf-boot-failed.conf
+usr/lib/systemd/system/initrd.target.d/zwaf-timeout.conf
+usr/lib/systemd/system.conf.d/zwaf-watchdog.conf
+usr/lib/systemd/journald.conf.d/zwaf-serial.conf
+usr/libexec/zwaf/trial-fallback
+```
+
+- `systemd-sysext.service` and `systemd-confext.service` are masked. mkosi's initrd enables both
+  (`etc/systemd/system/sysinit.target.wants/`); the mask in `/etc` wins over that link and over the
+  units in `/usr/lib`, so the initrd merges no system or configuration extension that systemd-stub
+  finds on the ESP. `systemd-sysext.socket` stays enabled: it answers Varlink requests on a socket
+  that only root can open (`SocketMode=0600`), and nothing in the initrd makes one. These are the only masked units.
+- `zwaf-boot-failed.service` (with `trial-fallback` and the drop-in on `emergency.target`): a start
+  that ends in emergency mode shows what failed on the console and, when the version is on trial and
+  an earlier version confirmed good is on the ESP, restarts after a minute, so that systemd-boot
+  counts the try and, once the tries are spent, starts the earlier version.
+- `initrd.target.d/zwaf-timeout.conf`: an initrd that has not reached the root after 20 minutes
+  restarts the machine.
+- `zwaf-watchdog.conf` and `zwaf-serial.conf`: the hardware watchdog, and the journal's warnings
+  copied to the serial console.
+
+`mkosi.finalize` fails the build if the archive does not hold both masks as links to `/dev/null`,
+and the image build checks the finished UKI again: its command line has
+`systemd.import_credentials=no` and its initrd masks both units.
+
+### Units enabled in the initrd
+
+From mkosi's default initrd, by the links in `etc/systemd/system/*.wants/` and
+`usr/lib/systemd/system/*.wants/` (targets that the initrd never reaches, such as
+`multi-user.target` and `graphical.target`, are left out):
+
+- `initrd.target`: `systemd-battery-check.service`, `systemd-pcrphase-initrd.service`
+- `initrd-root-device.target`: `remote-cryptsetup.target`, `remote-veritysetup.target`
+- `initrd-root-fs.target`: `systemd-repart.service`
+- `sysinit.target`: `cryptsetup.target`, `integritysetup.target`, `veritysetup.target`,
+  `dev-hugepages.mount`, `dev-mqueue.mount`, `proc-sys-fs-binfmt_misc.automount`,
+  `sys-fs-fuse-connections.mount`, `sys-kernel-config.mount`, `sys-kernel-debug.mount`,
+  `sys-kernel-tracing.mount`, `kmod-static-nodes.service`, `ldconfig.service`,
+  `systemd-ask-password-console.path`, `systemd-binfmt.service`, `systemd-boot-random-seed.service`,
+  `systemd-firstboot.service`, `systemd-hibernate-clear.service`, `systemd-hwdb-update.service`,
+  `systemd-journal-catalog-update.service`, `systemd-journal-flush.service`,
+  `systemd-journald.service`, `systemd-machine-id-commit.service`, `systemd-modules-load.service`,
+  `systemd-pcrmachine.service`, `systemd-pcrphase-sysinit.service`, `systemd-pcrphase.service`,
+  `systemd-random-seed.service`, `systemd-repart.service`, `systemd-sysctl.service`,
+  `systemd-sysusers.service`, `systemd-tmpfiles-setup-dev-early.service`,
+  `systemd-tmpfiles-setup-dev.service`, `systemd-tmpfiles-setup.service`,
+  `systemd-tpm2-setup-early.service`, `systemd-tpm2-setup.service`,
+  `systemd-udev-trigger.service`, `systemd-udevd.service`, `systemd-update-done.service`,
+  `systemd-update-utmp.service`, `fips-crypto-policy-overlay.service`,
+  `systemd-network-generator.service`, `systemd-pstore.service`; `systemd-sysext.service` and
+  `systemd-confext.service` are linked here too, and masked by our archive
+- `sockets.target`: `dbus.socket`, `systemd-bootctl.socket`, `systemd-coredump.socket`,
+  `systemd-creds.socket`, `systemd-hostnamed.socket`, `systemd-initctl.socket`,
+  `systemd-journald-dev-log.socket`, `systemd-journald.socket`, `systemd-pcrextend.socket`,
+  `systemd-pcrlock.socket`, `systemd-sysext.socket`, `systemd-udevd-control.socket`,
+  `systemd-udevd-kernel.socket`, `systemd-userdbd.socket`
+- `timers.target`: `fstrim.timer`, `systemd-tmpfiles-clean.timer`
+
+Generators: `systemd-bless-boot-generator`, `systemd-cryptsetup-generator`,
+`systemd-debug-generator`, `systemd-fstab-generator`, `systemd-getty-generator`,
+`systemd-gpt-auto-generator`, `systemd-hibernate-resume-generator`,
+`systemd-integritysetup-generator`, `systemd-rc-local-generator`, `systemd-run-generator`,
+`systemd-ssh-generator`, `systemd-system-update-generator`, `systemd-sysv-generator`,
+`systemd-tpm2-generator`, `systemd-veritysetup-generator`.

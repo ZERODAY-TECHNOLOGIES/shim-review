@@ -2,7 +2,7 @@
 
 Our shim starts `\systemd-bootx64.efi` (its DEFAULT_LOADER). systemd-boot then starts our unified
 kernel images, which are built on the systemd-stub in `linuxx64.efi.stub`. This directory holds
-both binaries, the Dockerfile and the patch that build them, and the log of a build that
+both binaries, the Dockerfile and the patches that build them, and the log of a build that
 reproduced them.
 
 ## Source
@@ -18,7 +18,10 @@ AlmaLinux's systemd source package, the one the appliance's systemd comes from:
 The package holds the upstream systemd 257 tarball and 900 patches. The Dockerfile applies them
 in the spec's order, each with `git apply --index` and a commit, as the spec's
 `%autosetup -S git` does, then the one command the spec's `%prep` runs after it (`sed` on
-`sysusers.d`). We add two patches of our own, both for the SBAT data only (below).
+`sysusers.d`). We add four patches of our own, all below: `sbat-almalinux.patch` and
+`stub-sbat-padding.patch` for the SBAT data, `stub-no-smbios-cmdline.patch`, which makes the stub
+ignore an SMBIOS addition to the kernel command line under Secure Boot, and
+`stub-sbat-generation.patch`, which raises the stub's SBAT generation for that fix.
 
 ## SBAT entries
 
@@ -50,6 +53,28 @@ stub's text is 360 bytes, in a 512-byte section, and the merged text is over 512
 `.sbat` text is followed by NUL bytes up to 1024 bytes. systemd-boot's `.sbat` is not padded, so
 `systemd-bootx64.efi` is the same binary as before the patch.
 
+## The stub and SMBIOS
+
+Upstream systemd 257's stub appends the SMBIOS Type 11 OEM string
+`io.systemd.stub.kernel-cmdline-extra` to the kernel command line, except in a confidential VM
+(`cmdline_append_and_measure_smbios()` in `src/boot/stub.c`). It does so under Secure Boot too,
+while it ignores a command line passed by the boot loader whenever the image has its own. On a
+VM the SMBIOS strings are set by whoever controls the hypervisor, so they could add to the signed
+command line of our images. `stub-no-smbios-cmdline.patch` makes the stub skip that string when
+Secure Boot is on, with the same `secure_boot_enabled()` check it uses to drop the boot loader's
+command line.
+
+## The stub's SBAT generation
+
+The SMBIOS fix is a security fix, so the stub's ZERODAY entry goes to generation 2: an SbatLevel
+with `systemd-stub.zeroday,2` then revokes every UKI built on our earlier stub. meson's
+`-Dsbat-distro-generation` sets the generation of both ZERODAY entries, so
+`stub-sbat-generation.patch` gives the stub's entry a generation of its own in
+`src/fundamental/sbat.h`: `systemd-stub.zeroday,2`, while `systemd-boot.zeroday` stays at meson's 1.
+`sbat-generations` records the current generation of each of our SBAT entries (`systemd-boot.zeroday`,
+`systemd-stub.zeroday`, `uki.zeroday`) and the security version of the ZWAF image from which it holds.
+The two patches change only the stub: `systemd-bootx64.efi` is the same binary as before them.
+
 ## Build options
 
 Only the EFI targets are built, with every optional feature off:
@@ -65,7 +90,7 @@ meson setup build -Dauto_features=disabled -Dmode=release -Dtests=false -Dman=di
 meson compile -C build systemd-bootx64.efi linuxx64.efi.stub
 ```
 
-The version tag and the SBAT options are the only settings that are ours, besides the patch. `-Dvcs-tag=false` keeps
+The version tag and the SBAT options are the only settings that are ours, besides the patches. `-Dvcs-tag=false` keeps
 the commit of the patched tree (`-g<hash>`) out of the version string, so the binaries report
 `257-33.el10.alma.2.zeroday`. `SOURCE_DATE_EPOCH` is fixed to the source package's build time
 (1788787935), which goes into the PE header and is the date of the patch commits.
@@ -83,8 +108,9 @@ docker build --no-cache --progress=plain systemd-boot
 ```
 
 The last step prints the SHA256 and the `.sbat` section of each built binary and fails unless
-both match the committed files and the AlmaLinux entry matches AlmaLinux's binaries. `build.log` is the output of such a run. To get the built
-binaries alone:
+both match the committed files and the AlmaLinux entry matches AlmaLinux's binaries. `build.log` is the output of such a run. For
+`podman build`, the Dockerfile refreshes git's index before each of our patches, since podman
+rewrites the files' metadata between layers and `git apply --index` would otherwise refuse them. To get the built binaries alone:
 
 ```
 docker build --target artifacts --output out systemd-boot
@@ -92,13 +118,17 @@ docker build --target artifacts --output out systemd-boot
 
 ## Binaries
 
-Both are unsigned. We sign them with the ZERODAY vendor key in a separate step, in the key vault
-that holds the key, so the hashes below are those of the binaries before signing.
+Both are unsigned here. Once Microsoft has signed our shim, we sign `systemd-bootx64.efi` with the
+ZERODAY vendor signing key in a separate step, in the key vault that holds the key (until then our
+images boot it signed with our firmware db keys). `linuxx64.efi.stub` is never signed on its own:
+each unified kernel image is built on it, and we sign the image. With MokManager (`mmx64.efi`),
+these are all the binaries the vendor key signs; fallback (`fbx64.efi`) is built but neither
+installed nor signed. The hashes below are those of the binaries before signing.
 
 | File | SHA256 | DllCharacteristics |
 |---|---|---|
 | `systemd-bootx64.efi` | `59f7ce50fd23d44f94c2e488931df03363325cadb6ba6ccf506e6b9d36c5422d` | `0x0160` |
-| `linuxx64.efi.stub` | `6552f64c3227bc66b4d5252a6dc8cd6455f0df0ad66de7d034e7de602032051c` | `0x0160` |
+| `linuxx64.efi.stub` | `961625c0450a41d076f446bd1a6501c822f402af5ee2799b9801532f3b7409c2` | `0x0160` |
 
 `.sbat` of `systemd-bootx64.efi`:
 
@@ -115,9 +145,11 @@ systemd-boot.zeroday,1,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,m
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 systemd-stub,1,The systemd Developers,systemd,257,https://systemd.io/
 systemd-stub.almalinux,1,AlmaLinux Kitten,systemd,257-33.el10.alma.2-g6a45444,mailto:security@almalinux.org
-systemd-stub.zeroday,1,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,mailto:security@zer0day.ro
+systemd-stub.zeroday,2,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,mailto:security@zer0day.ro
 ```
 
 DllCharacteristics `0x0160` is DYNAMIC_BASE, HIGH_ENTROPY_VA and NX_COMPAT. Both binaries are
-built with `SOURCE_DATE_EPOCH` as their PE timestamp, and two builds from nothing
-(`--no-cache`) gave the same hashes.
+built with `SOURCE_DATE_EPOCH` as their PE timestamp. ZWAF's own repository built this recipe twice
+from nothing on 2026-12-18 (`docker build --target artifacts`, then its `reproduce.sh`, which
+checks the committed files), with byte-identical results, and this repository's
+`docker build --no-cache` (`build.log`) gave the same two hashes.

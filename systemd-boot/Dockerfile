@@ -11,10 +11,12 @@
 # repository, checked by SHA256 and by its AlmaLinux signature. Its 900 patches are applied in
 # the spec's order, as the spec's %autosetup -S git applies them. The only ZERODAY changes are
 # the meson options for the version tag and our SBAT entries, sbat-almalinux.patch, which
-# keeps AlmaLinux's SBAT entry next to ours, and stub-sbat-padding.patch, upstream systemd's
+# keeps AlmaLinux's SBAT entry next to ours, stub-sbat-padding.patch, upstream systemd's
 # padding of the stub's .sbat section to 1024 bytes (room for the unified kernel image's SBAT
-# entries). The check stage compares the AlmaLinux entry with AlmaLinux's own
-# systemd-boot-unsigned binaries.
+# entries), stub-no-smbios-cmdline.patch, which makes the stub ignore the SMBIOS string
+# io.systemd.stub.kernel-cmdline-extra when Secure Boot is enabled, and
+# stub-sbat-generation.patch, which raises the stub's own SBAT generation for that fix. The check stage compares
+# the AlmaLinux entry with AlmaLinux's own systemd-boot-unsigned binaries.
 # Toolchain: AlmaLinux 10.3 packages at fixed versions.
 
 FROM almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375 AS build
@@ -84,10 +86,13 @@ RUN mkdir srpm && cd srpm \
  && git log -1 --format='last patch: %s'
 
 # systemd's meson takes one sbat-distro only: this patch adds AlmaLinux's entry to the .sbat
-# text in src/fundamental/sbat.h, before ours.
+# text in src/fundamental/sbat.h, before ours. git update-index --refresh before each of our patches:
+# podman rewrites the files' metadata between layers, and git apply --index would then find every
+# file changed against the index.
 COPY sbat-almalinux.patch /build/
 RUN cd systemd-257 \
  && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
+ && git update-index -q --refresh \
  && git apply --index -p1 ../sbat-almalinux.patch \
  && git commit -q -m sbat-almalinux.patch \
  && git show --stat --format='applied %s' HEAD
@@ -97,8 +102,31 @@ RUN cd systemd-257 \
 COPY stub-sbat-padding.patch /build/
 RUN cd systemd-257 \
  && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
+ && git update-index -q --refresh \
  && git apply --index -p1 ../stub-sbat-padding.patch \
  && git commit -q -m stub-sbat-padding.patch \
+ && git show --stat --format='applied %s' HEAD
+
+# The stub appends the SMBIOS type 11 string io.systemd.stub.kernel-cmdline-extra to the UKI's
+# signed command line. No signature covers SMBIOS data, so this patch makes the stub ignore the
+# string when Secure Boot is enabled, as it already does in a confidential VM.
+COPY stub-no-smbios-cmdline.patch /build/
+RUN cd systemd-257 \
+ && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
+ && git update-index -q --refresh \
+ && git apply --index -p1 ../stub-no-smbios-cmdline.patch \
+ && git commit -q -m stub-no-smbios-cmdline.patch \
+ && git show --stat --format='applied %s' HEAD
+
+# A security fix in the stub raises systemd-stub.zeroday's generation (ZERODAY's record:
+# sbat-generations). meson's sbat-distro-generation sets both ZERODAY entries: this patch
+# gives the stub's its own generation, 2, and systemd-boot keeps meson's, 1, and its binary.
+COPY stub-sbat-generation.patch /build/
+RUN cd systemd-257 \
+ && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
+ && git update-index -q --refresh \
+ && git apply --index -p1 ../stub-sbat-generation.patch \
+ && git commit -q -m stub-sbat-generation.patch \
  && git show --stat --format='applied %s' HEAD
 
 # The EFI targets only. Every optional feature off, the boot loader on, the version tag and

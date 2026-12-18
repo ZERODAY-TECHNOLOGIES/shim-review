@@ -1,0 +1,17 @@
+# The SBAT generations of ZERODAY's boot components, as ZWAF's build records them. A generation is raised when a
+# security flaw is fixed in that component, so that shim and the appliances refuse the files that carry the one
+# before. An appliance that confirms a version whose generation is higher removes the older versions' boot files
+# from its ESP.
+#
+# Each line: the component, its generation, and the security version of the ZWAF image from which that generation
+# holds. A raise writes the new generation with a security version above the previous release's; once a version is
+# confirmed, the appliance's TPM floor refuses to stage the versions before it.
+#
+# systemd-boot.zeroday is meson's -Dsbat-distro-generation in the Dockerfile; systemd-stub.zeroday is set apart
+# from it in stub-sbat-generation.patch; uki.zeroday is the unified kernel image's own entry, written when the
+# image is built.
+#
+# component            generation  security-version
+systemd-boot.zeroday   1           1
+systemd-stub.zeroday   2           3
+uki.zeroday            1           1

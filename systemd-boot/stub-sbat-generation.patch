@@ -1,0 +1,25 @@
+Give systemd-stub.zeroday a generation of its own
+
+meson's sbat-distro-generation sets the generation of both ZERODAY entries,
+systemd-boot.zeroday and systemd-stub.zeroday. ZERODAY raises a generation when a
+security flaw is fixed in that component, and stub-no-smbios-cmdline.patch fixes one
+in the stub alone. This gives the stub's entry a generation of its own, 2, in
+src/fundamental/sbat.h; systemd-boot's entry stays meson's (-Dsbat-distro-generation=1)
+and its binary does not change.
+
+--- a/src/fundamental/sbat.h
++++ b/src/fundamental/sbat.h
+@@ -10,9 +10,12 @@
+         SBAT_PROJECT "-boot" ",1,The systemd Developers," SBAT_PROJECT "," PROJECT_VERSION "," PROJECT_URL "\n" \
+         SBAT_PROJECT "-boot" SBAT_ALMALINUX_ENTRY \
+         SBAT_PROJECT "-boot" "." SBAT_DISTRO "," STRINGIFY(SBAT_DISTRO_GENERATION) "," SBAT_DISTRO_SUMMARY "," SBAT_DISTRO_PKGNAME "," SBAT_DISTRO_VERSION "," SBAT_DISTRO_URL "\n"
++/* systemd-stub.zeroday's generation, set apart from systemd-boot.zeroday's (meson's sbat-distro-generation,
++ * which sets both): raised alone when a flaw is fixed in the stub. */
++#  define SBAT_STUB_DISTRO_GENERATION 2
+ #  define SBAT_STUB_SECTION_TEXT \
+         SBAT_MAGIC \
+         SBAT_PROJECT "-stub" ",1,The systemd Developers," SBAT_PROJECT "," PROJECT_VERSION "," PROJECT_URL "\n" \
+         SBAT_PROJECT "-stub" SBAT_ALMALINUX_ENTRY \
+-        SBAT_PROJECT "-stub" "." SBAT_DISTRO "," STRINGIFY(SBAT_DISTRO_GENERATION) "," SBAT_DISTRO_SUMMARY "," SBAT_DISTRO_PKGNAME "," SBAT_DISTRO_VERSION "," SBAT_DISTRO_URL "\n"
++        SBAT_PROJECT "-stub" "." SBAT_DISTRO "," STRINGIFY(SBAT_STUB_DISTRO_GENERATION) "," SBAT_DISTRO_SUMMARY "," SBAT_DISTRO_PKGNAME "," SBAT_DISTRO_VERSION "," SBAT_DISTRO_URL "\n"
+ #endif

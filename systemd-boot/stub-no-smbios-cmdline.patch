@@ -1,0 +1,30 @@
+Ignore the SMBIOS kernel command line extension under Secure Boot
+
+systemd-stub appends the SMBIOS type 11 string io.systemd.stub.kernel-cmdline-extra to
+the kernel command line, after the UKI's signed .cmdline, unless it runs in a
+confidential VM. SMBIOS data comes from the firmware or the hypervisor and no signature
+covers it, so under Secure Boot whoever controls the VM's SMBIOS could add
+systemd.import_credentials=, rd.systemd.unit=, init= and the like to a signed UKI. The
+stub already drops a command line passed by the boot loader under Secure Boot when the
+UKI carries its own .cmdline (settle_command_line()); this applies the same rule to the
+SMBIOS string, with the same secure_boot_enabled() check: under Secure Boot the stub
+does not read the string at all. Upstream systemd (main as of 2026-12) still honours
+the string under Secure Boot and skips it only in confidential VMs.
+
+--- a/src/boot/stub.c
++++ b/src/boot/stub.c
+@@ -771,11 +771,12 @@
+ static void cmdline_append_and_measure_smbios(char16_t **cmdline, int *parameters_measured) {
+         assert(cmdline);
+         assert(parameters_measured);
+
+         /* SMBIOS OEM Strings data is controlled by the host admin and not covered by the VM attestation, so
+-         * MUST NOT be trusted when in a confidential VM */
+-        if (is_confidential_vm())
++         * MUST NOT be trusted when in a confidential VM. No signature covers it either, so with Secure Boot
++         * enabled it MUST NOT extend the signed command line of the UKI. */
++        if (secure_boot_enabled() || is_confidential_vm())
+                 return;
+
+         const char *extra = smbios_find_oem_string("io.systemd.stub.kernel-cmdline-extra");
+         if (!extra)

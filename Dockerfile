@@ -2,7 +2,8 @@
 #
 #   docker build --no-cache --progress=plain .
 #
-# It prints the SHA256 of the built and of the committed shimx64.efi and fails if they differ.
+# It prints the SHA256 of the built and of the committed shimx64.efi, mmx64.efi and fbx64.efi and
+# fails if any of them differ.
 # The built binaries alone: docker build --target artifacts --output out .
 #
 # Source: the shim 16.1 release tarball, checked against the SHA256 and SHA512 sums in
@@ -74,17 +75,19 @@ RUN cd shim-16.1 \
  && echo '--- built' \
  && sha256sum shimx64.efi mmx64.efi fbx64.efi \
  && echo '--- committed' \
- && sha256sum /shim-review/shimx64.efi \
+ && sha256sum /shim-review/shimx64.efi /shim-review/mmx64.efi /shim-review/fbx64.efi \
  && echo '--- vendor certificate' \
  && sha256sum /shim-review/zeroday-sb-ca-2026.der \
  && echo '--- .sbat of the built shimx64.efi' \
  && objcopy -O binary --only-section=.sbat shimx64.efi /tmp/sbat.txt \
  && tr -d '\000' < /tmp/sbat.txt \
  && objdump -p shimx64.efi | grep DllCharacteristics \
- && built="$(sha256sum < shimx64.efi)" \
- && committed="$(sha256sum < /shim-review/shimx64.efi)" \
- && if [ "$built" = "$committed" ]; then \
-      echo 'shimx64.efi: the build matches the committed binary'; \
-    else \
-      echo 'shimx64.efi: the build DIFFERS from the committed binary'; exit 1; \
-    fi
+ && rc=0 \
+ && for f in shimx64.efi mmx64.efi fbx64.efi; do \
+      if [ "$(sha256sum < "$f")" = "$(sha256sum < "/shim-review/$f")" ]; then \
+        echo "$f: the build matches the committed binary"; \
+      else \
+        echo "$f: the build DIFFERS from the committed binary"; rc=1; \
+      fi; \
+    done \
+ && exit "$rc"

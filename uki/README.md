@@ -124,7 +124,7 @@ not run. The unit starts only if one of these directories exists and is not empt
 (`ConditionDirectoryNotEmpty=`): `/usr/lib/repart.d`, `/usr/local/lib/repart.d`, `/etc/repart.d`,
 `/run/repart.d`, `/sysusr/usr/lib/repart.d`, `/sysusr/usr/local/lib/repart.d`. The initrd has none of
 them, and neither does the appliance's root. In a boot of this initrd with systemd's debug log
-(started by QEMU directly, `tests/logs/repart-initrd.log`) the unit was not started, and the partition table at the switch to the
+(started by QEMU directly; `tests/logs/repart-initrd.log` and the `.gpt` files beside it) the unit was not started, and the partition table at the switch to the
 root was the one the disk had before.
 
 The appliance makes its `/var` partition once, after the switch to the root, not in the initrd.
@@ -195,7 +195,7 @@ Its initrd differs from the appliance's:
 
 - It is one zstd-compressed cpio, and it is the installer's whole system. It has no
   `/etc/initrd-release` and no `root=`, so systemd runs from it as the main system: there is no switch
-  to another root, and no other file system or program follows. `installer-units-0.1.152.txt` lists its
+  to another root, and no other root file system follows. `installer-units-0.1.152.txt` lists its
   unit files, unit links and generators.
 - `systemd-sysext.service` and `systemd-confext.service` are masked here too, by the same links to
   `/dev/null` in `/etc/systemd/system`. They are the only masked units.
@@ -203,5 +203,5 @@ Its initrd differs from the appliance's:
   `/usr/libexec/zwaf-installer`: the wizard mounts the ISO read-only, checks the appliance image on it
   against the SHA256 in the signed initrd, and after a typed confirmation writes it to the disk the
   administrator chose. That is the only thing in it meant to change a disk.
-- `systemd-repart.service` is present and enabled, and does not run for the same reason: there is no
-  `repart.d` directory.
+- `systemd-repart.service` is present and enabled, and does not run for the same reason: none of the
+  directories its condition names exists.

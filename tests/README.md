@@ -1,6 +1,6 @@
 # Boot tests of the submitted binaries
 
-QEMU boots on 2026-12-24, one line per boot in `results.txt`. `logs/` has the serial console of each boot, with the
+QEMU boots on 2026-12-24, one line per boot in `results.txt` (but for `repart-initrd`, below). `logs/` has the serial console of each boot, with the
 SHA256 of every file it started (the `F` and `P` cases name the files); `pcr7/` the PCR 7 events of the boots that
 reached Linux and the value they replay to;
 `scripts/` what built and ran them. The README's NX answer gives the summary.
@@ -15,7 +15,7 @@ reached Linux and the value they replay to;
 
 ## What signed what
 
-No private key of ours was used. All signatures are from test keys made for this purpose:
+No private key of ours was used. All signatures added for these tests are from test keys made for this purpose:
 
 | Name in `results.txt` | What it is |
 |---|---|
@@ -45,10 +45,13 @@ dbx with the test db certificate.
 - `mm-*`, `fb-*`: MokManager and fallback started directly on `qemu64`. The new ones return to the firmware or reset, as
   they do with nothing to enrol or restore; the old ones stop with `#UD`.
 - `splash-*`: the stub's splash code on `qemu64`.
-- `nx-*`: a program that calls code in its own data section, started by shim: runs on `secboot`, page fault on `strictnx`.
+- `nx-shim-*`: a program that calls code in its own data section, started by shim: runs on `secboot`, page fault on
+  `strictnx`. `nx-control-*`: a first version, started without shim, that calls code in pool memory. We expected a page
+  fault on `strictnx`, but it ran: that firmware enforces the permissions set on loaded images, not NX on all data.
 - `V1`: R1 again with shim's verbose log.
 - `P*`: the 0.1.152 disk again, stopped after the kernel starts, for its PCR 7: today's chain with the db 2026
   certificate in db (P1), with the field lab certificate alone (P2), and P1 with the test vendor signature added (P3).
 - `M*`: the matrix of the earlier probe. `E*`, `R*`: signatures without the Code Signing EKU, and the release. `D*`: a
   certificate in dbx. `F*`: full boots of the 0.1.152 disk.
-- `logs/repart-initrd.log`: the release's kernel and initrd with systemd's debug log, up to the switch to the root.
+- `logs/repart-initrd.log`: the release's kernel and initrd with systemd's debug log, up to the switch to the root, and
+  the partition table before and after.

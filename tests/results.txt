@@ -65,3 +65,5 @@ P2-pcr7-release-lab              | PASS | strictnx, max       | kernel started  
 V1-release-boot-verbose          | PASS | strictnx, max       | refused                      | refused: Verification failed             | 40 s   | tca-shim.efi rel-boot.efi rel-asis.efi db=zeroday-db,pub:secure-boot/db.crt,pub:lab/secure-boot-lab-2026.crt
 D4-dbx-cert-shim-ms              | INFO | strictnx, max       | observe                      | runs                                     | 44 s   | tca-shim-ms.efi boot.efi probe-dual.efi db=ms-ca-2023 dbx=dbx-zd
 P3-pcr7-release-three-signatures | PASS | strictnx, max       | kernel started               | kernel started                           | 62 s   | rel-boot3.efi rel-boot3.efi rel-vendor.efi db=zeroday-db,pub:secure-boot/db.crt
+nx-control-secboot               | PASS | secboot, max        | runs                         | runs                                     | -      | nxtest.efi - - db=ms-ca-2023,vendor-ca
+nx-control-strictnx              | FAIL | strictnx, max       | #PF                          | runs                                     | -      | nxtest.efi - - db=ms-ca-2023,vendor-ca

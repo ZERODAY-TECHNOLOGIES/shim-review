@@ -205,8 +205,8 @@ the AlmaLinux kernel has NX_COMPAT.
 The build runs shim's own NX checks as errors (post-process-pe -x). On 2026-12-24 we tested the submitted binaries
 in QEMU 10.0.13 (TCG) with a swtpm TPM and Debian's OVMF 2025.02-8+deb13u1, Secure Boot on, with its normal firmware
 (OVMF_CODE_4M.secboot.fd) and its strict NX one (OVMF_CODE_4M.secboot.strictnx.fd). Test keys stand in for
-Microsoft's signature, our vendor key and our db key: the vendor key signed nothing for these tests. Every case, with
-its console log, PCR 7 events and the scripts, is in tests/.
+Microsoft's signature, our vendor key and our db key: the vendor key signed nothing for these tests. Every case is in
+tests/ with its console log, the PCR 7 events where they were read, and the scripts.
 
 CPU models, shim, systemd-boot and a UKI on our stub, to userspace. This UKI holds a small initrd that reports the
 boot, and Debian's kernel, because AlmaLinux 10's kernel itself needs x86-64-v3:
@@ -225,10 +225,12 @@ run, and then the kernel's own EFI code stops with #UD (shrx). ZWAF is built fro
 an x86-64-v3 CPU, whatever the shim does.
 
 NX: a test program that calls code in its own data section, started by this shim, runs on the normal firmware and
-stops with a page fault on the strict NX one. So that firmware does enforce NX on what shim loads.
+stops with a page fault on the strict NX one, so there the section permissions that shim sets are enforced. This
+firmware does not enforce NX everywhere: a control program, started without shim, ran code from pool memory on it.
 
 The probe's matrix of 2026-12-15, repeated on the strict NX firmware (-cpu max) with this repository's systemd-boot,
-stub and MokManager. The shim in it is built by the same Dockerfile with a test CA in place of ours, since only our
+stub and MokManager. Its UKI is a probe: the kernel of ZWAF 0.1.152 with the small initrd that reports the boot; the
+release's own UKI is in the tests after the matrix. The shim in it is built by the same Dockerfile with a test CA in place of ours, since only our
 vendor key could sign for the submitted one:
 - booted as expected: M01 to M03 (db with our key, Microsoft's or both), M05 (db with UEFI CA 2011 only, shim signed
   2011 first), M14 (a newer SbatLevel with nothing of ours), M15 (AlmaLinux's systemd-boot and stub signed with the db
@@ -432,11 +434,12 @@ reach the CA key. Issuing certificates and routine signing are therefore separat
 although both keys are in one vault.
 
 Two more keys sign our binaries today, on firmware where ZERODAY sets the keys. Neither is in the vault and neither
-is embedded in the shim. Neither certificate has an Extended Key Usage extension (their only extension is
-basicConstraints CA:TRUE), and this shim is built with ENABLE_CODESIGN_EKU=1, so it refuses a binary that carries only
-their signatures, even where the firmware db holds the certificates: in our tests shim refused the systemd-boot and
-the UKI of ZWAF 0.1.152 as released, with both certificates in db (tests/, cases R1 and R2). An earlier version of this answer said
-that shim accepts such a binary; that was wrong. Under shim only the vendor key's signature counts.
+is embedded in the shim. Neither certificate has an Extended Key Usage extension (they have basicConstraints
+CA:TRUE and the two key identifiers, no key usage), and this shim is built with ENABLE_CODESIGN_EKU=1, so it refuses a binary that carries only
+their signatures, even where the firmware db holds the certificates: in our tests shim refused the
+systemd-boot and the UKI of ZWAF 0.1.152 as released, with both certificates in db (tests/, cases R1 and R2). An
+earlier version of this answer said that shim accepts such a binary; that was wrong. Of our three signatures only the
+vendor key's counts under shim.
 - The firmware db key "ZWAF Secure Boot db 2026" (RSA 2048). Its certificate is in the db of appliances that run with
   our own PK, KEK and db: the ZWAF R28 hardware appliance (key enrolment at the factory prepared; the first units
   ship with the first order), the AWS images we publish with our production keys, and appliances installed from our
@@ -452,8 +455,8 @@ with the production keys; the PK and KEK also have an offline copy. The PK and K
 never an image, and no build step mounts them. Builds use the db key and the field lab key read-only, only in
 signing and check steps that have no network: the db key alone in its directory, the field lab key's volume in four
 such steps. The build works this way since 2026-12-18, and 0.1.150 was the first image built so. Until then the image
-build step (mkosi, with network) mounted the field lab key's volume writable, and the update bundle's signing steps (without network) mounted the whole directory of our release key, which also holds the
-PK, KEK, db key and the copy of the field lab key; they now mount the release key file alone.
+build step (mkosi, with network) mounted the field lab key's volume writable, and the update bundle's signing steps
+(without network) mounted the whole directory of our release key, which also holds the PK, KEK, db key and the copy of the field lab key; they now mount the release key file alone.
 
 Who manages the vault. Teodor-Cristian Radoi owns the subscription that holds it and so holds its management-plane
 rights; role changes there are recorded in the subscription's Activity log, and changes to the PIM groups in Entra's
@@ -685,22 +688,25 @@ EFI/BOOT/BOOTX64.EFI with systemd-boot and MokManager beside it. We plan to appe
 systemd-boot and the UKIs after the two they carry, so that the firmware of the appliances that start them directly
 today keeps taking, and measuring into PCR 7, the same signature; MokManager carries the vendor key's alone.
 Appliances that run with our own PK, KEK and db do not trust the Microsoft UEFI CA 2023, so we append a signature of
-our own to the Microsoft-signed shim (cases M01 and M03, described in the NX answer), first the db 2026 key's. Shim
-16.1 is required: in the probe of 2026-12-15, shim 16.0 refused the UKI's embedded kernel and 16.1 booted it.
+our own to the Microsoft-signed shim (cases M01 and M03, described in the NX answer), first the db 2026 key's. What
+signs shim there once the db 2026 key is retired is not decided yet; if it is to be the vendor key, we will add shim to
+the list of what that key signs. Shim 16.1 is required: in the probe of 2026-12-15, shim 16.0 refused the UKI's embedded kernel and 16.1 booted it.
 
 **PCR 7.** On an appliance with our own keys the shim adds two events to PCR 7. Read from the TCG event logs of the
 0.1.152 disk (tests/pcr7/, cases P1, P3 and F2), after the unchanged SecureBoot, PK, KEK, db, dbx and separator events:
 
 | | EV_EFI_VARIABLE_AUTHORITY events | PCR 7 (SHA256) in the test |
 |---|---|---|
-| Today, without shim | db (the certificate that allowed systemd-boot) | 05283e0ac95669ee... |
-| Through shim | db (the certificate that allowed shim), SbatLevel, MokListRT (our CA) | bc7135093ae16e49... |
+| Today, without shim | db (the certificate that allowed systemd-boot) | `05283e0ac95669ee63c2400b1b5922915eac336a100e8a09bcee79b01dad840b` |
+| Through shim | db (the certificate that allowed shim), SbatLevel, MokListRT (our CA) | `bc7135093ae16e494ebd0fd488438d467c0af6599c226191eb1687f2e76a3aaf` |
 
 Adding the vendor signature as the third to the files changes nothing by itself: the firmware still takes the signature
 it took before, and PCR 7 stays the same (case P3). The step to shim does change PCR 7, so an update that brings shim to an existing appliance must first
 reseal what its TPM holds (the key of /var among them) to the new value. That is planned, not built yet; new
 installations are sealed with shim in place, as in case F2, where the appliance sealed /var under shim at its first
-start. The values above are of the test machine: PK, KEK and part of db are test certificates there.
+start. The values above are of the test machine, where PK, KEK and part of db are test certificates. The db event also
+differs between the two rows there, because a test key stands in for the db 2026 key on the shim; with the real key it
+is the same certificate in both, and only the two new events are added.
 
 **Firmware keys and dbx, per appliance generation.** This concerns only appliances whose firmware holds our own keys.
 On machines with Microsoft's keys we change neither db nor dbx. Nothing below is built yet, except where it says

@@ -1,0 +1,10 @@
+# nx-control-secboot: fw=secboot cpu=max first=nxtest.efi expect=text:NXTEST it ran 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# BOOTX64.EFI = nxtest.efi sha256 db192083ee09ada859c62f46e1e9688b3c24e2e8e715ae41e0e13dfccd94ed4d
+# firmware db: ms-ca-2023,vendor-ca
+# result: text: NXTEST it ran: this firmware does not enforce NX
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+NXTEST calling code in data memory
+NXTEST it ran: this firmware does not enforce NX

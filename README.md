@@ -666,7 +666,8 @@ We have reviewed these open submissions, each with a rebuild of the binaries:
 ### Add any additional information you think we may need to validate this shim signing application.
 *******************************************************************************
 **What the vendor key signs.** systemd-boot, our UKIs (each holds our systemd-stub, the AlmaLinux kernel, our initrd
-and the command line), the UKI of our installation ISO, and MokManager (mmx64.efi). Nothing else: systemd-stub is
+and the command line), the UKI of our installation ISO, and MokManager (mmx64.efi). Later also
+the Microsoft-signed shim on the appliances that hold our own firmware keys (below). Nothing else: systemd-stub is
 never signed on its own, and fallback (fbx64.efi) is built but neither installed nor signed.
 
 The installation ISO boots a UKI of its own: AlmaLinux's kernel and the installer's initrd on our stub, with the
@@ -689,8 +690,9 @@ systemd-boot and the UKIs after the two they carry, so that the firmware of the 
 today keeps taking, and measuring into PCR 7, the same signature; MokManager carries the vendor key's alone.
 Appliances that run with our own PK, KEK and db do not trust the Microsoft UEFI CA 2023, so we append a signature of
 our own to the Microsoft-signed shim (cases M01 and M03, described in the NX answer), first the db 2026 key's. What
-signs shim there once the db 2026 key is retired is not decided yet; if it is to be the vendor key, we will add shim to
-the list of what that key signs. Shim 16.1 is required: in the probe of 2026-12-15, shim 16.0 refused the UKI's embedded kernel and 16.1 booted it.
+signs shim there once the db 2026 key is retired is the vendor key: on those appliances alone, its signature is
+appended after Microsoft's. Shim 16.1 is required: in the probe of 2026-12-15, shim 16.0 refused the UKI's embedded
+kernel and 16.1 booted it.
 
 **PCR 7.** On an appliance with our own keys the shim adds two events to PCR 7. Read from the TCG event logs of the
 0.1.152 disk (tests/pcr7/, cases P1, P3 and F2), after the unchanged SecureBoot, PK, KEK, db, dbx and separator events:
@@ -725,10 +727,10 @@ through shim, that UKI still ran on its vendor signature, case D4). So our image
 on these appliances earlier, dbx takes the SHA256 Authenticode hashes of its systemd-boot or UKI instead.
 
 Status on 2026-12-24:
-- the KEK-signed db and dbx updates: planned, not built, no date set. A change to db or dbx changes PCR 7, so the
-  appliance must first reseal what its TPM holds to the new value;
-- the migration from the field lab key: planned, not built, no date set. Until then that key keeps signing every image
-  for customers, as the first signature. Up to 2026-12-18 our image build, a step with network, mounted the volume that
+- the KEK-signed db and dbx updates: not built yet, next on our list, no date set. A change to db or dbx changes PCR 7,
+  so the appliance must first reseal what its TPM holds to the new value;
+- the migration from the field lab key: not built yet, next on our list, no date set. Until then that key keeps signing
+  every image for customers, as the first signature. Up to 2026-12-18 our image build, a step with network, mounted the volume that
   holds it writable (see the key custody answer); the migration is what ends the trust in it;
 - neither is part of the trust in this shim: it embeds our CA only, and refuses what those two keys sign.
 

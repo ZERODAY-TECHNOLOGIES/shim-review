@@ -1,5 +1,5 @@
-# Unit files, unit links and generators in the initrd of the ZWAF 0.1.149 UKI
-# (zwaf_0.1.149.efi, SHA256 0d703fd33186c7e10f6de077811c60047126461c6c573c81f7f2f115f1d5f867),
+# Unit files, unit links and generators in the initrd of the ZWAF 0.1.152 UKI
+# (zwaf_0.1.152.efi, SHA256 86a02136611e2f291195889a377f78f68646ede2b536d4f7c83ee450973eb6cf),
 # read from its .initrd section. The kernel unpacks the archives in this order; a later one
 # overrides an earlier one. The third archive (kernel modules) holds no unit. See README.md.
 

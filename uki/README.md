@@ -1,9 +1,9 @@
 # The ZWAF unified kernel image: command line and initrd
 
 Our shim starts systemd-boot, which starts one unified kernel image (UKI) per ZWAF version. This
-file gives the kernel command line and the initrd units of the current release, ZWAF 0.1.149. They
-were read from that version's UKI, `zwaf_0.1.149.efi` (SHA256
-`0d703fd33186c7e10f6de077811c60047126461c6c573c81f7f2f115f1d5f867`, as signed today with our
+file gives the kernel command line and the initrd units of the current release, ZWAF 0.1.152, and of
+its installer. They were read from that version's UKI, `zwaf_0.1.152.efi` (SHA256
+`86a02136611e2f291195889a377f78f68646ede2b536d4f7c83ee450973eb6cf`, as signed today with our
 field lab key and our firmware db key): the `.cmdline` section, and the archives of the `.initrd` section. mkosi builds the
 UKI from the appliance image's configuration: `mkosi.conf` (`KernelCommandLine=`, `UnifiedKernelImages=`),
 mkosi's default initrd, and `mkosi.finalize`, which adds an initrd archive of our own.
@@ -30,36 +30,23 @@ systemd.show_status=error
 ```
 
 - `roothash=` is the dm-verity root hash of that version's read-only root, which mkosi computes when
-  it builds the image (in 0.1.149:
-  `407a924e0adcb9a86210a02abd68cd23581c8fff0a1a54c3636f2ab1850fc85e`). The kernel and
+  it builds the image (in 0.1.152:
+  `871edce665dddefed82a08c0737dc921636f089e8675c319784ef2f5ed723077`). The kernel and
   systemd-veritysetup check every block of the root against it.
-- `<version>` is the ZWAF version (`0.1.149`): the root partition and its hash tree are found by
+- `<version>` is the ZWAF version (`0.1.152`): the root partition and its hash tree are found by
   their partition labels, which the updater sets to the version it writes.
 - The rest is fixed in `mkosi.conf`. For Secure Boot the parts that matter are `lockdown=integrity`,
   `module.sig_enforce=1` and `systemd.import_credentials=no` (neither the initrd nor the system
   imports a credential, from the ESP, SMBIOS, the hypervisor's fw_cfg or this line).
 - Under Secure Boot systemd-stub ignores a command line that systemd-boot passes, because the UKI
-  has its own (`src/boot/stub.c` in systemd 257). The stub of 0.1.149 still appends the SMBIOS
-  string `io.systemd.stub.kernel-cmdline-extra`, which a VM's hypervisor sets, after this line; for
-  a parameter given twice systemd takes the last value, so on 0.1.149 that string could turn
-  `systemd.import_credentials` back on. From 0.1.150, our next release, the UKI is built on our new
-  stub, which ignores the string under Secure Boot (`stub-no-smbios-cmdline.patch`) and carries
-  `systemd-stub.zeroday,2` (`stub-sbat-generation.patch`; both in `systemd-boot/README.md`). Only
-  from then on does `systemd.import_credentials=no` hold whatever the VM's SMBIOS says.
+  has its own (`src/boot/stub.c` in systemd 257). Since 0.1.150 the UKI is built on our stub at
+  `systemd-stub.zeroday,2`, which also ignores the SMBIOS string
+  `io.systemd.stub.kernel-cmdline-extra` under Secure Boot (`stub-no-smbios-cmdline.patch`,
+  `stub-sbat-generation.patch`; both in `systemd-boot/README.md`). Up to 0.1.149 the stub appended
+  that string, which a VM's hypervisor sets, after this line; for a parameter given twice systemd
+  takes the last value, so it could turn `systemd.import_credentials` back on.
 
-## The installer's UKI
-
-The installation ISO boots a UKI of its own, built on the same stub with its own `uki.zeroday`
-entry and signed with the same keys; the firmware starts it as `EFI/BOOT/BOOTX64.EFI` of the ISO's
-ESP. Its command line, one line in the UKI:
-
-```
-console=tty0 console=ttyS0,115200 quiet loglevel=3 nosoftlockup systemd.show_status=error
-systemd.getty_auto=0 systemd.firstboot=off systemd.gpt_auto=0 systemd.import_credentials=no
-lockdown=integrity module.sig_enforce=1
-```
-
-## Initrd
+## The appliance's initrd
 
 The `.initrd` section holds three archives, unpacked by the kernel in this order (a later one
 overrides an earlier one):
@@ -70,7 +57,7 @@ overrides an earlier one):
 3. The kernel modules the initrd needs (storage, device mapper, file systems, TPM, crypto). It holds
    no unit.
 
-`initrd-units-0.1.149.txt` lists every unit file, unit link and generator of archives 1 and 2.
+`initrd-units-0.1.152.txt` lists every unit file, unit link and generator of archives 1 and 2.
 
 ### What our archive adds and masks
 
@@ -89,11 +76,12 @@ usr/libexec/zwaf/trial-fallback
   (`etc/systemd/system/sysinit.target.wants/`); the mask in `/etc` wins over that link and over the
   units in `/usr/lib`, so the initrd merges no system or configuration extension that systemd-stub
   finds on the ESP. `systemd-sysext.socket` stays enabled: it answers Varlink requests on a socket
-  that only root can open (`SocketMode=0600`), and nothing in the initrd makes one. These are the only masked units.
+  that only root can open (`SocketMode=0600`), and nothing in the initrd makes one. These are the
+  only masked units.
 - `zwaf-boot-failed.service` (with `trial-fallback` and the drop-in on `emergency.target`): a start
   that ends in emergency mode shows what failed on the console and, when the version is on trial and
   an earlier version confirmed good is on the ESP, restarts after a minute, so that systemd-boot
-  counts the try and, once the tries are spent, starts the earlier version.
+  counts the try and, once the tries are spent, starts the earlier version. Both files are below.
 - `initrd.target.d/zwaf-timeout.conf`: an initrd that has not reached the root after 20 minutes
   restarts the machine.
 - `zwaf-watchdog.conf` and `zwaf-serial.conf`: the hardware watchdog, and the journal's warnings
@@ -102,6 +90,53 @@ usr/libexec/zwaf/trial-fallback
 `mkosi.finalize` fails the build if the archive does not hold both masks as links to `/dev/null`,
 and the image build checks the finished UKI again: its command line has
 `systemd.import_credentials=no` and its initrd masks both units.
+
+### The emergency target's drop-in and `zwaf-boot-failed.service`
+
+Without their comments, `emergency.target.d/zwaf-boot-failed.conf`:
+
+```
+[Unit]
+Wants=zwaf-boot-failed.service
+```
+
+and `zwaf-boot-failed.service`:
+
+```
+[Unit]
+Description=ZWAF: a start failed, restarting when that helps
+DefaultDependencies=no
+
+[Service]
+Type=oneshot
+StandardOutput=journal+console
+SyslogLevel=warning
+ExecStart=/usr/bin/bash /usr/libexec/zwaf/trial-fallback emergency
+TimeoutStartSec=120
+```
+
+The root account is locked, so emergency mode gives no shell.
+
+### systemd-repart
+
+`systemd-repart.service` is in this initrd and enabled, as mkosi's default initrd has it, but it does
+not run. The unit starts only if one of these directories exists and is not empty
+(`ConditionDirectoryNotEmpty=`): `/usr/lib/repart.d`, `/usr/local/lib/repart.d`, `/etc/repart.d`,
+`/run/repart.d`, `/sysusr/usr/lib/repart.d`, `/sysusr/usr/local/lib/repart.d`. The initrd has none of
+them, and neither does the appliance's root. In a boot of this initrd with systemd's debug log
+(started by QEMU directly, `tests/logs/repart-initrd.log`) the unit was not started, and the partition table at the switch to the
+root was the one the disk had before.
+
+The appliance makes its `/var` partition once, after the switch to the root, not in the initrd.
+`zwaf-var-repart.service` in the verified root runs `systemd-repart` with definitions of its own,
+`/usr/lib/zwaf/repart.d/50-var.conf` (one partition: LUKS2 bound to the TPM, ext4, label `zwaf-var`, in the
+free space after the root slots). `ConditionPathExists=!/dev/disk/by-partlabel/zwaf-var` skips it
+once the partition exists.
+
+### What starts after the initrd
+
+The root is an EROFS image on dm-verity (`/dev/mapper/root`), read-only and checked against the
+`roothash=` of the signed command line. The initrd switches to it and starts its `/usr/lib/systemd/systemd`.
 
 ### Units enabled in the initrd
 
@@ -142,3 +177,31 @@ Generators: `systemd-bless-boot-generator`, `systemd-cryptsetup-generator`,
 `systemd-integritysetup-generator`, `systemd-rc-local-generator`, `systemd-run-generator`,
 `systemd-ssh-generator`, `systemd-system-update-generator`, `systemd-sysv-generator`,
 `systemd-tpm2-generator`, `systemd-veritysetup-generator`.
+
+## The installer's UKI
+
+The installation ISO boots a UKI of its own (in 0.1.152: SHA256
+`4357a7f1c0f1346c3b77800b73fe6e7b4f3416fc7682299deb46c14a27e761a8`), built on the same stub and
+kernel, with its own `uki.zeroday` entry, and signed with the same keys. Today the firmware starts it
+as `EFI/BOOT/BOOTX64.EFI` of the ISO's ESP. Its command line, one line in the UKI:
+
+```
+console=tty0 console=ttyS0,115200 quiet loglevel=3 nosoftlockup systemd.show_status=error
+systemd.getty_auto=0 systemd.firstboot=off systemd.gpt_auto=0 systemd.import_credentials=no
+lockdown=integrity module.sig_enforce=1
+```
+
+Its initrd differs from the appliance's:
+
+- It is one zstd-compressed cpio, and it is the installer's whole system. It has no
+  `/etc/initrd-release` and no `root=`, so systemd runs from it as the main system: there is no switch
+  to another root, and no other file system or program follows. `installer-units-0.1.152.txt` lists its
+  unit files, unit links and generators.
+- `systemd-sysext.service` and `systemd-confext.service` are masked here too, by the same links to
+  `/dev/null` in `/etc/systemd/system`. They are the only masked units.
+- `multi-user.target` starts `zwaf-installer@tty1.service` and `zwaf-installer@ttyS0.service`, which run
+  `/usr/libexec/zwaf-installer`: the wizard mounts the ISO read-only, checks the appliance image on it
+  against the SHA256 in the signed initrd, and after a typed confirmation writes it to the disk the
+  administrator chose. That is the only thing in it meant to change a disk.
+- `systemd-repart.service` is present and enabled, and does not run for the same reason: there is no
+  `repart.d` directory.

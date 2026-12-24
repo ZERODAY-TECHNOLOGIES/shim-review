@@ -3,7 +3,8 @@
 #   docker build --no-cache --progress=plain .
 #
 # It prints the SHA256 of the built and of the committed shimx64.efi, mmx64.efi and fbx64.efi and
-# fails if any of them differ.
+# fails if any of them differ. It also fails if any of them holds an instruction that baseline
+# x86-64 does not have.
 # The built binaries alone: docker build --target artifacts --output out .
 #
 # Source: the shim 16.1 release tarball, checked against the SHA256 and SHA512 sums in
@@ -43,10 +44,14 @@ RUN echo '46319cd228d8f2c06c744241c0f342412329a7c630436fce7f82cf6936b1d603  shim
 
 COPY . /shim-review
 
-RUN export GNUPGHOME="$(mktemp -d)" \
+# gpg writes its status to a file, not into a pipe, so a failure of gpg itself stops the build too.
+RUN set -o pipefail \
+ && export GNUPGHOME="$(mktemp -d)" \
  && gpg --batch --quiet --import /shim-review/pjones.asc \
- && gpg --batch --status-fd 1 --verify shim-16.1.tar.bz2.asc shim-16.1.tar.bz2 \
-      | grep 'VALIDSIG 02093E0D19DDE0F7DFFBB53C1FD3F540256A1372 ' \
+ && gpg --batch --status-fd 1 --verify shim-16.1.tar.bz2.asc shim-16.1.tar.bz2 > /tmp/gpg.status \
+ && cat /tmp/gpg.status \
+ && grep -q '^\[GNUPG:\] GOODSIG ' /tmp/gpg.status \
+ && grep -q '^\[GNUPG:\] VALIDSIG 02093E0D19DDE0F7DFFBB53C1FD3F540256A1372 ' /tmp/gpg.status \
  && rm -rf "$GNUPGHOME"
 
 RUN test -s /shim-review/zeroday-sb-ca-2026.der \
@@ -56,22 +61,43 @@ RUN test -s /shim-review/zeroday-sb-ca-2026.der \
 
 # SOURCE_DATE_EPOCH is the 16.1 release date. DEFAULT_LOADER gets four backslashes here, the
 # same escaping as shim's own default (\\\\grub$(ARCH_SUFFIX).efi in Make.defaults).
-# POST_PROCESS_PE_FLAGS=-n sets NX_COMPAT.
+# CC: AlmaLinux 10's gcc is configured with --with-arch_64=x86-64-v3, so without -march it uses
+# BMI1, BMI2 and MOVBE, which processors before Haswell do not have. make passes CC on to
+# gnu-efi, Cryptlib and lib as well.
+# POST_PROCESS_PE_FLAGS: -n sets NX_COMPAT, -x makes post-process-pe's NX checks fatal.
 RUN cd shim-16.1 \
  && SOURCE_DATE_EPOCH=1755116379 make -j2 ARCH=x86_64 \
+      CC='gcc -march=x86-64 -mtune=generic' \
       VENDOR_CERT_FILE=/shim-review/zeroday-sb-ca-2026.der \
       DEFAULT_LOADER='\\\\systemd-bootx64.efi' \
       ENABLE_CODESIGN_EKU=1 \
-      POST_PROCESS_PE_FLAGS=-n \
+      POST_PROCESS_PE_FLAGS='-n -x' \
       shimx64.efi mmx64.efi fbx64.efi
 
 FROM scratch AS artifacts
 COPY --from=build /build/shim-16.1/shimx64.efi /build/shim-16.1/mmx64.efi /build/shim-16.1/fbx64.efi /
 
 FROM build AS check
+# Baseline x86-64 only: no instruction of x86-64-v2 or later (int: general purpose ones, sse: SSE3 to
+# SSE4.2, AES and SHA, and everything VEX or EVEX coded). A failed or empty disassembly counts as a
+# failure, not as "none found".
+RUN cd shim-16.1 \
+ && int='andn|bextr|blsi|blsmsk|blsr|bzhi|lzcnt|movbe|mulx|pdep|pext|rorx|sarx|shlx|shrx|tzcnt|popcnt|crc32|cmpxchg16b|adcx|adox' \
+ && sse='addsub|p?h(add|sub)|lddqu|mov(ddup|shdup|sldup|ntdqa)|pshufb|palignr|pabs|psign|pmulhrsw|pmaddubsw|p?blend|dpp[sd]|extractps|insertps|mpsadbw|packusdw|pcmp(eqq|gtq|[ei]str)|p(extr|insr)[bdq]|phminpos|pm(ax|in)(sb|sd|uw|ud)|pmov[sz]x|pmul(dq|ld)|ptest|round[ps]|aes|pclmul|sha(1|256)' \
+ && newer="[[:space:]](($int)[bwlq]?([[:space:]]|\$)|($sse)[a-z0-9]*[[:space:]]|v[a-z0-9]+[[:space:]].*%[xyz]mm)" \
+ && for f in shimx64.efi mmx64.efi fbx64.efi; do \
+      objdump -d --no-show-raw-insn "$f" > /tmp/dis.txt || { echo "$f: objdump failed"; exit 1; }; \
+      all="$(grep -cE '^ *[0-9a-f]+:[[:space:]]+[a-z]' /tmp/dis.txt)"; \
+      [ "${all:-0}" -ge 1000 ] || { echo "$f: only ${all:-0} instructions disassembled"; exit 1; }; \
+      n="$(grep -cE "$newer" /tmp/dis.txt)"; \
+      echo "$f: $all instructions, $n beyond baseline x86-64"; \
+      [ "$n" = 0 ] || { grep -m 20 -E "$newer" /tmp/dis.txt; \
+                        echo "$f is not baseline x86-64"; exit 1; }; \
+    done
+
 # objcopy writes the .sbat section to a separate file: without an output file it would
 # rewrite shimx64.efi in place.
-RUN cd shim-16.1 \
+RUN set -o pipefail && cd shim-16.1 \
  && echo '--- built' \
  && sha256sum shimx64.efi mmx64.efi fbx64.efi \
  && echo '--- committed' \

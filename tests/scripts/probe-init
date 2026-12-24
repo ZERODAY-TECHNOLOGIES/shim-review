@@ -1,0 +1,22 @@
+#!/bin/sh
+export PATH=/bin
+mount -t proc proc /proc; mount -t sysfs sysfs /sys; mount -t devtmpfs dev /dev
+mount -t securityfs s /sys/kernel/security; mount -t efivarfs e /sys/firmware/efi/efivars
+exec </dev/console >/dev/console 2>&1
+G=8be4df61-93ca-11d2-aa0d-00e098032b8c; L=4a67b082-0a4c-41cf-b6c7-440b29bb8c4f; M=605dab50-e046-4300-abb6-3dd810dd8b23
+V=/sys/firmware/efi/efivars
+hex() { [ -e $V/$1 ] && od -An -v -tx1 -j4 $V/$1 | tr -d ' \n' || echo -n absent; }
+str() { [ -e $V/$1 ] && od -An -v -tx1 -j4 $V/$1 | tr -d '\n' | sed 's/ \([0-9a-f][0-9a-f]\)/\\x\1/g' | { read -r x; printf "$x"; } | tr -d '\000' | tr '\n' ' ' || echo -n absent; }
+echo "PROBE BEGIN kernel $(uname -r)"
+echo "PROBE cpu $(grep -m1 'model name' /proc/cpuinfo | sed 's/.*: //')"
+echo "PROBE bmi2 $(grep -m1 -c -w bmi2 /proc/cpuinfo) movbe $(grep -m1 -c -w movbe /proc/cpuinfo) popcnt $(grep -m1 -c -w popcnt /proc/cpuinfo)"
+echo "PROBE SecureBoot $(hex SecureBoot-$G)"
+echo "PROBE lockdown $(cat /sys/kernel/security/lockdown)"
+echo "PROBE LoaderInfo $(str LoaderInfo-$L)"
+echo "PROBE StubInfo $(str StubInfo-$L)"
+echo "PROBE SbatLevelRT $(str SbatLevelRT-$M)"
+echo "PROBE pcr7 $(cat /sys/class/tpm/tpm0/pcr-sha256/7)"
+f=/sys/kernel/security/tpm0/binary_bios_measurements
+[ -r $f ] && cat $f | base64 | sed 's/^/PROBE-EL /'
+echo "PROBE END"
+sync; sleep 1; echo o > /proc/sysrq-trigger; sleep 30

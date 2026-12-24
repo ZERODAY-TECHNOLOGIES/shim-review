@@ -1,0 +1,66 @@
+cpu-qemu64-secboot-base cpu=qemu64 fw=secboot first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-Nehalem-secboot-base cpu=Nehalem fw=secboot first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-IvyBridge-secboot-base cpu=IvyBridge fw=secboot first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-Haswell-secboot-base cpu=Haswell fw=secboot first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-max-secboot-base cpu=max fw=secboot first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-qemu64-strictnx-base cpu=qemu64 fw=strictnx first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-Nehalem-strictnx-base cpu=Nehalem fw=strictnx first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-IvyBridge-strictnx-base cpu=IvyBridge fw=strictnx first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-Haswell-strictnx-base cpu=Haswell fw=strictnx first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+cpu-max-strictnx-base cpu=max fw=strictnx first=sub-shim.efi boot=boot.efi uki=probe-deb.efi
+alma-Haswell-secboot cpu=Haswell fw=secboot first=sub-shim.efi boot=boot.efi uki=probe.efi
+alma-Haswell-strictnx cpu=Haswell fw=strictnx first=sub-shim.efi boot=boot.efi uki=probe.efi
+alma-max-secboot cpu=max fw=secboot first=sub-shim.efi boot=boot.efi uki=probe.efi
+alma-max-strictnx cpu=max fw=strictnx first=sub-shim.efi boot=boot.efi uki=probe.efi
+alma-qemu64-secboot cpu=qemu64 first=sub-shim.efi boot=boot.efi uki=probe.efi expect=ud
+alma-Nehalem-secboot cpu=Nehalem first=sub-shim.efi boot=boot.efi uki=probe.efi expect=ud
+alma-IvyBridge-secboot cpu=IvyBridge first=sub-shim.efi boot=boot.efi uki=probe.efi expect=ud
+splash-old-stub-qemu64 cpu=qemu64 first=sub-shim.efi boot=boot.efi uki=probe-deb-splash-old.efi expect=ud
+splash-new-stub-qemu64 cpu=qemu64 first=sub-shim.efi boot=boot.efi uki=probe-deb-splash.efi
+splash-old-stub-max cpu=max first=sub-shim.efi boot=boot.efi uki=probe-deb-splash-old.efi
+mm-old-qemu64 cpu=qemu64 first=old-mm.efi expect=ud
+fb-old-qemu64 cpu=qemu64 first=old-fb.efi expect=ud
+old-shim-qemu64 cpu=qemu64 first=old-shim.efi boot=boot.efi uki=probe-deb.efi expect=ud
+old-shim-Nehalem cpu=Nehalem first=old-shim.efi boot=boot.efi uki=probe-deb.efi expect=ud
+old-shim-IvyBridge cpu=IvyBridge first=old-shim.efi boot=boot.efi uki=probe-deb.efi expect=ud
+old-shim-Haswell cpu=Haswell first=old-shim.efi boot=boot.efi uki=probe-deb.efi
+mm-new-qemu64 cpu=qemu64 first=sub-mm.efi expect=observe
+fb-new-qemu64 cpu=qemu64 first=sub-fb.efi expect=observe
+M01 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi
+M02 fw=strictnx db=ms-ca-2011,ms-ca-2023 first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi
+M03 fw=strictnx db=zeroday-db,ms-ca-2011,ms-ca-2023 first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi
+M04 fw=strictnx db=ms-ca-2011 first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi expect=refused
+M05 fw=strictnx db=ms-ca-2011 first=tca-shim-2011.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi
+M06 fw=strictnx db=zeroday-db first=tca-shim-ms.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi expect=refused
+M07 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot-other.efi uki=probe.efi mm=sub-mm.efi expect=refused
+M08 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe-almastub.efi mm=sub-mm.efi expect=observe
+M09 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot-alma.efi uki=probe.efi mm=sub-mm.efi expect=observe
+M10 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe-none.efi mm=sub-mm.efi expect=refused
+M11 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi sbat=boot expect=refused
+M12 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi sbat=stub3 expect=refused
+M12b fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi sbat=stub2
+M12c fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe-gen1.efi mm=sub-mm.efi sbat=stub2 expect=refused
+M13 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi sbat=shim expect=refused
+M14 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi sbat=ok
+M15 fw=strictnx db=zeroday-db first=boot-alma-zd.efi uki=probe-almastub-zd.efi
+M16 fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe-dual.efi mm=sub-mm.efi
+M17 fw=strictnx db=zeroday-db first=boot-zd.efi uki=probe-dual.efi
+E1-boot-noeku fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot-zd.efi uki=probe.efi mm=sub-mm.efi expect=refused
+E2-uki-noeku fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe-zd.efi mm=sub-mm.efi expect=refused
+R1-release-boot-as-signed fw=strictnx db=zeroday-db,pub:secure-boot/db.crt,pub:lab/secure-boot-lab-2026.crt first=tca-shim.efi boot=rel-boot.efi uki=rel-asis.efi mm=sub-mm.efi expect=refused
+R2-release-uki-as-signed fw=strictnx db=zeroday-db,pub:secure-boot/db.crt,pub:lab/secure-boot-lab-2026.crt first=tca-shim.efi boot=rel-boot3.efi uki=rel-asis.efi mm=sub-mm.efi expect=refused
+R3-installer-shim fw=strictnx db=ms-ca-2011,ms-ca-2023 first=tca-shim.efi boot=rel-boot3.efi uki=inst-vendor.efi mm=sub-mm.efi "expect=text:[Ii]nstall" 
+D1-dbx-cert-firmware fw=strictnx db=vendor-ca,zeroday-db dbx=dbx-zd first=boot.efi uki=probe-dual.efi expect=refused
+D2-dbx-cert-control fw=strictnx db=vendor-ca,zeroday-db dbx=dbx-zd first=boot.efi uki=probe.efi
+D3-dbx-cert-shim fw=strictnx db=ms-ca-2023 dbx=dbx-zd first=tca-shim.efi boot=boot.efi uki=probe-dual.efi mm=sub-mm.efi expect=observe
+F1-release-today fw=strictnx cpu=max disk=release db=zeroday-db,pub:secure-boot/db.crt expect=good dump=1
+F2-release-shim fw=strictnx cpu=max disk=release db=zeroday-db,pub:secure-boot/db.crt first=tca-shim.efi boot=rel-boot3.efi mm=sub-mm.efi uki=rel-vendor.efi expect=good dump=1
+F3-release-newstub-ms fw=strictnx cpu=Haswell disk=release db=ms-ca-2011,ms-ca-2023 first=tca-shim-ms.efi boot=boot.efi mm=sub-mm.efi uki=rel-newstub.efi expect=good dump=1
+V1-release-boot-verbose fw=strictnx db=zeroday-db,pub:secure-boot/db.crt,pub:lab/secure-boot-lab-2026.crt first=tca-shim.efi boot=rel-boot.efi uki=rel-asis.efi mm=sub-mm.efi verbose=1 expect=refused
+D4-dbx-cert-shim-ms fw=strictnx db=ms-ca-2023 dbx=dbx-zd first=tca-shim-ms.efi boot=boot.efi uki=probe-dual.efi mm=sub-mm.efi verbose=1 expect=observe
+nx-shim-secboot fw=secboot cpu=max first=sub-shim.efi boot=nxtest2.efi "expect=text:NXTEST it ran"
+nx-shim-strictnx fw=strictnx cpu=max first=sub-shim.efi boot=nxtest2.efi expect=pf
+old-shim-max cpu=max first=old-shim.efi boot=boot.efi uki=probe-deb.efi
+P1-pcr7-release-today fw=strictnx cpu=max disk=release db=zeroday-db,pub:secure-boot/db.crt "expect=text:Poking KASLR" dump=1
+P2-pcr7-release-lab fw=strictnx cpu=max disk=release db=pub:lab/secure-boot-lab-2026.crt "expect=text:Poking KASLR" dump=1
+P3-pcr7-release-three-signatures fw=strictnx cpu=max disk=release first=rel-boot3.efi boot=rel-boot3.efi uki=rel-vendor.efi db=zeroday-db,pub:secure-boot/db.crt "expect=text:Poking KASLR" dump=1

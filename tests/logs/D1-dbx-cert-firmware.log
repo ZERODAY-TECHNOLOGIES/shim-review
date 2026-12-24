@@ -1,0 +1,12 @@
+# D1-dbx-cert-firmware: fw=strictnx db=vendor-ca,zeroday-db dbx=dbx-zd first=boot.efi uki=probe-dual.efi expect=refused 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.strictnx.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# BOOTX64.EFI = boot.efi sha256 b974df4a77f2f4285132b317c944a8cd7cec04447819ab9e0457adc0d31f34c9
+# test.efi = probe-dual.efi sha256 f2846a03fd19439bc348bd55ddc3f72ad275b4a806f5ecf6502d6cf6ad822953
+# firmware db: vendor-ca,zeroday-db, dbx: dbx-zd
+# result: refused:    ../src/boot/boot.c:2560@image_start: Error loading \EFI\Linux\test.efi: Access denied
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+   ../src/boot/boot.c:2560@image_start: Error loading \EFI\Linux\test.efi: Access denied
+   BdsDxe: failed to start Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0): Access Denied
+   ../src/boot/boot.c:2560@image_start: Error loading \EFI\Linux\test.efi: Access denied

@@ -1,0 +1,9 @@
+# P2-pcr7-release-lab: fw=strictnx cpu=max disk=release db=pub:lab/secure-boot-lab-2026.crt expect=text:Poking KASLR dump=1 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.strictnx.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# firmware db: pub:lab/secure-boot-lab-2026.crt
+# result: text: Poking KASLR using RDRAND RDTSC...
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
+Memory KASLR using RDRAND RDTSC...
+Poking KASLR using RDRAND RDTSC...

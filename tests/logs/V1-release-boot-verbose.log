@@ -1,0 +1,1794 @@
+# V1-release-boot-verbose: fw=strictnx db=zeroday-db,pub:secure-boot/db.crt,pub:lab/secure-boot-lab-2026.crt first=tca-shim.efi boot=rel-boot.efi uki=rel-asis.efi mm=sub-mm.efi verbose=1 expect=refused 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.strictnx.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# BOOTX64.EFI = tca-shim.efi sha256 93d2263d0dfff772fc0b7601121b947920468db84631755c05b7b29f6a1feed9
+# systemd-bootx64.efi = rel-boot.efi sha256 7371caf5709164508f22434d51ba425d5dda6891a90e515edccbe20703314c62
+# test.efi = rel-asis.efi sha256 86a02136611e2f291195889a377f78f68646ede2b536d4f7c83ee450973eb6cf
+# mmx64.efi = sub-mm.efi sha256 ae32c4ad7fe2bf410f3e5a560ca3f6cb03ad13c5f4ba8053435bda6ae618c0b6
+# firmware db: zeroday-db,pub:secure-boot/db.crt,pub:lab/secure-boot-lab-2026.crt
+# result: refused: SSL Error: verify.c:664 verify_buffer_authenticode(): Security Policy Violation
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+shim.c:1187:efi_main() vendor_authorized:0x3CFC2010 vendor_authorized_size:1437
+shim.c:1189:efi_main() vendor_deauthorized:0x3CFC25AD vendor_deauthorized_size:0
+pe-relocate.c:654:get_shim_nx_capability() DllCharacteristics:0x100
+pe-relocate.c:656:get_shim_nx_capability() Setting HSI from 0 to NX
+sbat.c:492:set_sbat_uefi_variable() Default sbat policy: automatic
+sbat.c:538:set_sbat_uefi_variable() SBAT read failed Not Found
+sbat.c:609:set_sbat_uefi_variable() SbatLevel variable initialization succeeded
+sbat.c:696:set_ssp_uefi_variable() Default SSP policy: automatic
+sbat.c:731:set_ssp_uefi_variable() No supplied SSP data, not setting variables
+shim.c:1213:efi_main() SkuSiPolicyVersion variable initialization done
+sbat.c:317:parse_sbat_var() sbat_var_candidate is NULL, reading variable
+sbat.c:339:parse_sbat_var() SBAT variable entries:
+sbat.c:344:parse_sbat_var() sbat, 1, 2024040900
+sbat.c:344:parse_sbat_var() shim, 4, (null)
+sbat.c:344:parse_sbat_var() grub, 4, (null)
+sbat.c:344:parse_sbat_var() grub.peimage, 2, (null)
+pe.c:517:verify_sbat_section() SBAT section data
+pe.c:519:verify_sbat_section() sbat, 1, SBAT Version, sbat, 1, https://github.com/rhboot/shim/blob/main/SBAT.md
+pe.c:519:verify_sbat_section() shim, 4, UEFI shim, shim, 1, https://github.com/rhboot/shim
+pe.c:519:verify_sbat_section() shim.zeroday, 1, ZERODAY TECHNOLOGIES, shim, 16.1, mailto:security@zer0day.ro
+sbat.c:138:verify_single_entry() component sbat has a matching SBAT variable entry, verifying
+sbat.c:138:verify_single_entry() component shim has a matching SBAT variable entry, verifying
+sbat.c:204:verify_sbat_helper() finished verifying SBAT data: Success
+shim.c:1235:efi_main() SBAT self-check succeeded
+memattrs.c:455:get_hsi_mem_info() Setting HSI from NX to HASMAP|NX
+memattrs.c:52:get_dxe_services_table() Looking for configuration table 05AD34BA-   6F02   -   4214   -   2E95-4DA0398E2BB9
+memattrs.c:56:get_dxe_services_table() Testing configuration table EE4E5898-3914-4259-6E9D-DC7BD79403CF
+memattrs.c:56:get_dxe_services_table() Testing configuration table 05AD34BA-6F02-4214-2E95-4DA0398E2BB9
+memattrs.c:61:get_dxe_services_table() Looking for DXE Services Signature 0x565245535F455844, found signature 0x565245535F455844
+memattrs.c:74:get_dxe_services_table() Setting dxe_services_table to 0x3EFAFF00
+memattrs.c:463:get_hsi_mem_info() Setting HSI from HASMAP|NX to HASMAP|HASDST|NX
+memattrs.c:468:get_hsi_mem_info() Setting HSI from HASMAP|HASDST|NX to HASMAP|HASDST|HASDSTGMSD|NX
+memattrs.c:474:get_hsi_mem_info() Setting HSI from HASMAP|HASDST|HASDSTGMSD|NX to HASMAP|HASDST|HASDSTGMSD|HASDSTSMSA|NX
+memattrs.c:496:get_hsi_mem_info() get_hsi_mem_info() is on a writable page: HASMAP|HASDST|HASDSTGMSD|HASDSTSMSA|NX->ROW|HASMAP|HASDST|HASDSTGMSD|HASDSTSMSA|NX
+memattrs.c:510:get_hsi_mem_info() Stack variable is on an executable page: ROW|HASMAP|HASDST|HASDSTGMSD|HASDSTSMSA|NX->STACKX|ROW|HASMAP|HASDST|HASDSTGMSD|HASDSTSMSA|NX
+memattrs.c:530:get_hsi_mem_info() Heap variable is on an executable page: STACKX|ROW|HASMAP|HASDST|HASDSTGMSD|HASDSTSMSA|NX->HEAPX|STACKX|ROW|HASMAP|HASDST|HASDSTGMSD|HASDSTSMSA|NX
+mok.c:1373:import_mok_state() importing minimal mok state variables
+mok.c:1248:import_one_mok_state() importing mok state for "MokList"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokList".  original data:
+mok.c:1214:maybe_mirror_one_mok_variable() deleting "MokListRT"
+mok.c:1216:maybe_mirror_one_mok_variable() LibDeleteVariable("MokListRT",...) => Not Found
+variables.c:28:fill_esl() fill_esl: first_sig=0x0, data_len=1453
+mok.c:954:mirror_one_mok_variable() FullDataSize:1481 FullData:0x0
+mok.c:990:mirror_one_mok_variable() v->name:"MokList" v->rtname:"MokListRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:1481 FullData:0x0
+mok.c:1018:mirror_one_mok_variable() FullDataSize:1481 FullData:0x0 allocating FullData
+mok.c:1039:mirror_one_mok_variable() FullDataSize:1481 FullData:0x3D134018 p:0x3D134018 pos:0
+variables.c:28:fill_esl() fill_esl: first_sig=0x3D130018, data_len=1453
+mok.c:1068:mirror_one_mok_variable() FullDataSize:1481 FullData:0x3D134018 p:0x3D1345E1 pos:1481
+mok.c:1081:mirror_one_mok_variable() FullDataSize:1481 FullData:0x3D134018 p:0x3D1345E1 pos:1481
+mok.c:1109:mirror_one_mok_variable() FullDataSize:1481 FullData:0x3D134018 p:0x3D1345E1 pos:1481
+mok.c:1115:mirror_one_mok_variable() FullDataSize:1481 FullData:0x3D134018 p:0x3D1345E1 pos:1481
+mok.c:1138:mirror_one_mok_variable() FullDataSize:1481 FullData:0x3D134018 p:0x3D1345E1 pos:1481
+mok.c:1142:mirror_one_mok_variable() calling mirror_mok_db("MokListRT",  datasz=1481)
+mok.c:44:is_apple_firmware_vendor() FirmwareVendor: "Debian distribution of EDK II"
+mok.c:613:get_max_var_sz() calling RT->QueryVariableInfo() at 0x3EACE158
+mok.c:629:get_max_var_sz() max_var_sz:3FFC4 remaining_sz:7F184 max_storage_sz:7FFE4
+mok.c:707:mirror_mok_db() SetVariable("MokListRT", ... varsz=0x5C9) = Success
+mok.c:1147:mirror_one_mok_variable() mirror_mok_db("MokListRT",  datasz=1481) returned Success
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokListX"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokListX".  original data:
+mok.c:1214:maybe_mirror_one_mok_variable() deleting "MokListXRT"
+mok.c:1216:maybe_mirror_one_mok_variable() LibDeleteVariable("MokListXRT",...) => Not Found
+mok.c:959:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:990:mirror_one_mok_variable() v->name:"MokListX" v->rtname:"MokListXRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1073:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1081:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+variables.c:28:fill_esl() fill_esl: first_sig=0x0, data_len=48
+variables.c:28:fill_esl() fill_esl: first_sig=0x3D136018, data_len=48
+mok.c:1134:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136E18 p:0x3D136E64 pos:76
+mok.c:1138:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136E18 p:0x3D136E64 pos:76
+mok.c:1142:mirror_one_mok_variable() calling mirror_mok_db("MokListXRT",  datasz=76)
+mok.c:44:is_apple_firmware_vendor() FirmwareVendor: "Debian distribution of EDK II"
+mok.c:613:get_max_var_sz() calling RT->QueryVariableInfo() at 0x3EACE158
+mok.c:629:get_max_var_sz() max_var_sz:3FFC4 remaining_sz:7EB68 max_storage_sz:7FFE4
+mok.c:707:mirror_mok_db() SetVariable("MokListXRT", ... varsz=0x4C) = Success
+mok.c:1147:mirror_one_mok_variable() mirror_mok_db("MokListXRT",  datasz=76) returned Success
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokSBState"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokSBState".  original data:
+mok.c:1214:maybe_mirror_one_mok_variable() deleting "MokSBStateRT"
+mok.c:1216:maybe_mirror_one_mok_variable() LibDeleteVariable("MokSBStateRT",...) => Not Found
+mok.c:990:mirror_one_mok_variable() v->name:"MokSBState" v->rtname:"MokSBStateRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokDBState"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokDBState".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"MokDBState" v->rtname:"MokIgnoreDB"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "SbatLevel"
+mok.c:1335:import_one_mok_state() maybe mirroring "SbatLevel".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  73 62 61 74 2c 31 2c 32  XXXXXXXX|sbat,1,2|
+mok.c:1337:import_one_mok_state() 00000008  30 32 34 30 34 30 39 30  30 0a 73 68 69 6d 2c 34  |024040900.shim,4|
+mok.c:1337:import_one_mok_state() 00000018  0a 67 72 75 62 2c 34 0a  67 72 75 62 2e 70 65 69  |.grub,4.grub.pei|
+mok.c:1337:import_one_mok_state() 00000028  6d 61 67 65 2c 32 0a XX  XX XX XX XX XX XX XX XX  |mage,2.|
+mok.c:1214:maybe_mirror_one_mok_variable() deleting "SbatLevelRT"
+mok.c:1216:maybe_mirror_one_mok_variable() LibDeleteVariable("SbatLevelRT",...) => Not Found
+mok.c:990:mirror_one_mok_variable() v->name:"SbatLevel" v->rtname:"SbatLevelRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:47 v->data:0x3D136018
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:47 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:47 FullData:0x3D136018 p:0x3D136047 pos:47
+mok.c:1039:mirror_one_mok_variable() FullDataSize:47 FullData:0x3D136018 p:0x3D136047 pos:47
+mok.c:1138:mirror_one_mok_variable() FullDataSize:47 FullData:0x3D136018 p:0x3D136047 pos:47
+mok.c:1147:mirror_one_mok_variable() SetVariable("SbatLevelRT", ... varsz=0x2F) = Success
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokListTrusted"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokListTrusted".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  01 XX XX XX XX XX XX XX  XXXXXXXX|.|
+mok.c:1214:maybe_mirror_one_mok_variable() deleting "MokListTrustedRT"
+mok.c:1216:maybe_mirror_one_mok_variable() LibDeleteVariable("MokListTrustedRT",...) => Not Found
+mok.c:990:mirror_one_mok_variable() v->name:"MokListTrusted" v->rtname:"MokListTrustedRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:1 v->data:0x3D136E98
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:1 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136E98 p:0x3D136E99 pos:1
+mok.c:1039:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136E98 p:0x3D136E99 pos:1
+mok.c:1138:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136E98 p:0x3D136E99 pos:1
+mok.c:1147:mirror_one_mok_variable() SetVariable("MokListTrustedRT", ... varsz=0x1) = Success
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokPolicy"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokPolicy".  original data:
+mok.c:1214:maybe_mirror_one_mok_variable() deleting "MokPolicyRT"
+mok.c:1216:maybe_mirror_one_mok_variable() LibDeleteVariable("MokPolicyRT",...) => Not Found
+mok.c:990:mirror_one_mok_variable() v->name:"MokPolicy" v->rtname:"MokPolicyRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "HSIStatus"
+mok.c:1335:import_one_mok_state() maybe mirroring "HSIStatus".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  68 65 61 70 2d 69 73 2d  XXXXXXXX|heap-is-|
+mok.c:1337:import_one_mok_state() 00000008  65 78 65 63 75 74 61 62  6c 65 3a 20 31 0a 73 74  |executable: 1.st|
+mok.c:1337:import_one_mok_state() 00000018  61 63 6b 2d 69 73 2d 65  78 65 63 75 74 61 62 6c  |ack-is-executabl|
+mok.c:1337:import_one_mok_state() 00000028  65 3a 20 31 0a 72 6f 2d  73 65 63 74 69 6f 6e 73  |e: 1.ro-sections|
+mok.c:1337:import_one_mok_state() 00000038  2d 61 72 65 2d 77 72 69  74 61 62 6c 65 3a 20 31  |-are-writable: 1|
+mok.c:1337:import_one_mok_state() 00000048  0a 68 61 73 2d 6d 65 6d  6f 72 79 2d 61 74 74 72  |.has-memory-attr|
+mok.c:1337:import_one_mok_state() 00000058  69 62 75 74 65 2d 70 72  6f 74 6f 63 6f 6c 3a 20  |ibute-protocol: |
+mok.c:1337:import_one_mok_state() 00000068  31 0a 68 61 73 2d 64 78  65 2d 73 65 72 76 69 63  |1.has-dxe-servic|
+mok.c:1337:import_one_mok_state() 00000078  65 73 2d 74 61 62 6c 65  3a 20 31 0a 68 61 73 2d  |es-table: 1.has-|
+mok.c:1337:import_one_mok_state() 00000088  67 65 74 2d 6d 65 6d 6f  72 79 2d 73 70 61 63 65  |get-memory-space|
+mok.c:1337:import_one_mok_state() 00000098  2d 64 65 73 63 72 69 70  74 6f 72 3a 20 31 0a 68  |-descriptor: 1.h|
+mok.c:1337:import_one_mok_state() 000000A8  61 73 2d 73 65 74 2d 6d  65 6d 6f 72 79 2d 73 70  |as-set-memory-sp|
+mok.c:1337:import_one_mok_state() 000000B8  61 63 65 2d 61 74 74 72  69 62 75 74 65 73 3a 20  |ace-attributes: |
+mok.c:1337:import_one_mok_state() 000000C8  31 0a 73 68 69 6d 2d 68  61 73 2d 6e 78 2d 63 6f  |1.shim-has-nx-co|
+mok.c:1337:import_one_mok_state() 000000D8  6d 70 61 74 2d 73 65 74  3a 20 31 0a 00 XX XX XX  |mpat-set: 1..|
+mok.c:990:mirror_one_mok_variable() v->name:"HSIStatus" v->rtname:"HSIStatus"
+mok.c:991:mirror_one_mok_variable() v->data_size:229 v->data:0x3D136098
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:229 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:229 FullData:0x3D136098 p:0x3D13617D pos:229
+mok.c:1039:mirror_one_mok_variable() FullDataSize:229 FullData:0x3D136098 p:0x3D13617D pos:229
+mok.c:1138:mirror_one_mok_variable() FullDataSize:229 FullData:0x3D136098 p:0x3D13617D pos:229
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "AuditMode"
+mok.c:1314:import_one_mok_state() Couldn't get variable "AuditMode" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "AuditMode".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"AuditMode" v->rtname:"AuditMode"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "BootOrder"
+mok.c:1335:import_one_mok_state() maybe mirroring "BootOrder".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  00 00 01 00 XX XX XX XX  XXXXXXXX|....|
+mok.c:990:mirror_one_mok_variable() v->name:"BootOrder" v->rtname:"BootOrder"
+mok.c:991:mirror_one_mok_variable() v->data_size:4 v->data:0x3D136D18
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:4 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:4 FullData:0x3D136D18 p:0x3D136D1C pos:4
+mok.c:1039:mirror_one_mok_variable() FullDataSize:4 FullData:0x3D136D18 p:0x3D136D1C pos:4
+mok.c:1138:mirror_one_mok_variable() FullDataSize:4 FullData:0x3D136D18 p:0x3D136D1C pos:4
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "BootCurrent"
+mok.c:1335:import_one_mok_state() maybe mirroring "BootCurrent".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  01 00 XX XX XX XX XX XX  XXXXXXXX|..|
+mok.c:990:mirror_one_mok_variable() v->name:"BootCurrent" v->rtname:"BootCurrent"
+mok.c:991:mirror_one_mok_variable() v->data_size:2 v->data:0x3D136D98
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:2 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136D98 p:0x3D136D9A pos:2
+mok.c:1039:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136D98 p:0x3D136D9A pos:2
+mok.c:1138:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136D98 p:0x3D136D9A pos:2
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "BootNext"
+mok.c:1314:import_one_mok_state() Couldn't get variable "BootNext" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "BootNext".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"BootNext" v->rtname:"BootNext"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0000"
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0000".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  09 01 00 00 2c 00 55 00  XXXXXXXX|....,.U.|
+mok.c:1337:import_one_mok_state() 00000008  69 00 41 00 70 00 70 00  00 00 04 07 14 00 c9 bd  |i.A.p.p.........|
+mok.c:1337:import_one_mok_state() 00000018  b8 7c eb f8 34 4f aa ea  3e e4 af 65 16 a1 04 06  |.|..4O..>..e....|
+mok.c:1337:import_one_mok_state() 00000028  14 00 21 aa 2c 46 14 76  03 45 83 6e 8a b6 f4 66  |..!.,F.v.E.n...f|
+mok.c:1337:import_one_mok_state() 00000038  23 31 7f ff 04 00 XX XX  XX XX XX XX XX XX XX XX  |#1....|
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0000" v->rtname:"Boot0000"
+mok.c:991:mirror_one_mok_variable() v->data_size:62 v->data:0x3D136218
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:62 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:62 FullData:0x3D136218 p:0x3D136256 pos:62
+mok.c:1039:mirror_one_mok_variable() FullDataSize:62 FullData:0x3D136218 p:0x3D136256 pos:62
+mok.c:1138:mirror_one_mok_variable() FullDataSize:62 FullData:0x3D136218 p:0x3D136256 pos:62
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0001"
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0001".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  01 00 00 00 16 00 55 00  XXXXXXXX|......U.|
+mok.c:1337:import_one_mok_state() 00000008  45 00 46 00 49 00 20 00  4e 00 6f 00 6e 00 2d 00  |E.F.I. .N.o.n.-.|
+mok.c:1337:import_one_mok_state() 00000018  42 00 6c 00 6f 00 63 00  6b 00 20 00 42 00 6f 00  |B.l.o.c.k. .B.o.|
+mok.c:1337:import_one_mok_state() 00000028  6f 00 74 00 20 00 44 00  65 00 76 00 69 00 63 00  |o.t. .D.e.v.i.c.|
+mok.c:1337:import_one_mok_state() 00000038  65 00 00 00 02 01 0c 00  d0 41 03 0a 00 00 00 00  |e........A......|
+mok.c:1337:import_one_mok_state() 00000048  01 01 06 00 00 02 7f ff  04 00 4e ac 08 81 11 9f  |..........N.....|
+mok.c:1337:import_one_mok_state() 00000058  59 4d 85 0e e2 1a 52 2c  59 b2 XX XX XX XX XX XX  |YM....R,Y.|
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0001" v->rtname:"Boot0001"
+mok.c:991:mirror_one_mok_variable() v->data_size:98 v->data:0x3D136998
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:98 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:98 FullData:0x3D136998 p:0x3D1369FA pos:98
+mok.c:1039:mirror_one_mok_variable() FullDataSize:98 FullData:0x3D136998 p:0x3D1369FA pos:98
+mok.c:1138:mirror_one_mok_variable() FullDataSize:98 FullData:0x3D136998 p:0x3D1369FA pos:98
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0002"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0002" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0002".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0002" v->rtname:"Boot0002"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0003"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0003" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0003".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0003" v->rtname:"Boot0003"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0004"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0004" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0004".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0004" v->rtname:"Boot0004"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0005"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0005" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0005".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0005" v->rtname:"Boot0005"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0006"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0006" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0006".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0006" v->rtname:"Boot0006"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "DeployedMode"
+mok.c:1314:import_one_mok_state() Couldn't get variable "DeployedMode" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "DeployedMode".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"DeployedMode" v->rtname:"DeployedMode"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "SecureBoot"
+mok.c:1335:import_one_mok_state() maybe mirroring "SecureBoot".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  01 XX XX XX XX XX XX XX  XXXXXXXX|.|
+mok.c:990:mirror_one_mok_variable() v->name:"SecureBoot" v->rtname:"SecureBoot"
+mok.c:991:mirror_one_mok_variable() v->data_size:1 v->data:0x3D136298
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:1 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136298 p:0x3D136299 pos:1
+mok.c:1039:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136298 p:0x3D136299 pos:1
+mok.c:1138:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136298 p:0x3D136299 pos:1
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "SetupMode"
+mok.c:1335:import_one_mok_state() maybe mirroring "SetupMode".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  00 XX XX XX XX XX XX XX  XXXXXXXX|.|
+mok.c:990:mirror_one_mok_variable() v->name:"SetupMode" v->rtname:"SetupMode"
+mok.c:991:mirror_one_mok_variable() v->data_size:1 v->data:0x3D136318
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:1 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136318 p:0x3D136319 pos:1
+mok.c:1039:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136318 p:0x3D136319 pos:1
+mok.c:1138:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136318 p:0x3D136319 pos:1
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "SignatureSupport"
+mok.c:1335:import_one_mok_state() maybe mirroring "SignatureSupport".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  12 a5 6c 82 10 cf c9 4a  XXXXXXXX|..l....J|
+mok.c:1337:import_one_mok_state() 00000008  b1 87 be 01 49 66 31 bd  26 16 c4 c1 4c 50 92 40  |....If1.&...LP.@|
+mok.c:1337:import_one_mok_state() 00000018  ac a9 41 f9 36 93 43 28  07 53 3e ff d0 9f c9 48  |..A.6.C(.S>....H|
+mok.c:1337:import_one_mok_state() 00000028  85 f1 8a d5 6c 70 1e 01  ae 0f 3e 09 c4 a6 50 4f  |....lp....>...PO|
+mok.c:1337:import_one_mok_state() 00000038  9f 1b d4 1e 2b 89 c1 9a  e8 66 57 3c 9c 26 34 4e  |....+....fW<.&4N|
+mok.c:1337:import_one_mok_state() 00000048  aa 14 ed 77 6e 85 b3 b6  a1 59 c0 a5 e4 94 a7 4a  |...wn....Y.....J|
+mok.c:1337:import_one_mok_state() 00000058  87 b5 ab 15 5c 2b f0 72  XX XX XX XX XX XX XX XX  |....\+.r|
+mok.c:990:mirror_one_mok_variable() v->name:"SignatureSupport" v->rtname:"SignatureSupport"
+mok.c:991:mirror_one_mok_variable() v->data_size:96 v->data:0x3D136818
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:96 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:96 FullData:0x3D136818 p:0x3D136878 pos:96
+mok.c:1039:mirror_one_mok_variable() FullDataSize:96 FullData:0x3D136818 p:0x3D136878 pos:96
+mok.c:1138:mirror_one_mok_variable() FullDataSize:96 FullData:0x3D136818 p:0x3D136878 pos:96
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Timeout"
+mok.c:1335:import_one_mok_state() maybe mirroring "Timeout".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  00 00 XX XX XX XX XX XX  XXXXXXXX|..|
+mok.c:990:mirror_one_mok_variable() v->name:"Timeout" v->rtname:"Timeout"
+mok.c:991:mirror_one_mok_variable() v->data_size:2 v->data:0x3D136918
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:2 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136918 p:0x3D13691A pos:2
+mok.c:1039:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136918 p:0x3D13691A pos:2
+mok.c:1138:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136918 p:0x3D13691A pos:2
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "PK"
+mok.c:1335:import_one_mok_state() maybe mirroring "PK".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  a1 59 c0 a5 e4 94 a7 4a  XXXXXXXX|.Y.....J|
+mok.c:1337:import_one_mok_state() 00000008  87 b5 ab 15 5c 2b f0 72  93 03 00 00 00 00 00 00  |....\+.r........|
+mok.c:1337:import_one_mok_state() 00000018  77 03 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |w...............|
+mok.c:1337:import_one_mok_state() 00000028  00 00 00 00 30 82 03 63  30 82 02 4b a0 03 02 01  |....0..c0..K....|
+mok.c:1337:import_one_mok_state() 00000038  02 02 14 4a ca 9a 65 af  11 f2 a6 43 52 af 8a 5c  |...J..e....CR..\|
+mok.c:1337:import_one_mok_state() 00000048  f3 d6 d1 03 80 51 42 30  0d 06 09 2a 86 48 86 f7  |.....QB0...*.H..|
+mok.c:1337:import_one_mok_state() 00000058  0d 01 01 0b 05 00 30 39  31 11 30 0f 06 03 55 04  |......091.0...U.|
+mok.c:1337:import_one_mok_state() 00000068  03 0c 08 50 52 4f 42 45  20 50 4b 31 24 30 22 06  |...PROBE PK1$0".|
+mok.c:1337:import_one_mok_state() 00000078  03 55 04 0a 0c 1b 50 52  4f 42 45 20 4f 4e 4c 59  |.U....PROBE ONLY|
+mok.c:1337:import_one_mok_state() 00000088  20 6e 6f 74 20 66 6f 72  20 70 72 6f 64 75 63 74  | not for product|
+mok.c:1337:import_one_mok_state() 00000098  73 30 1e 17 0d 32 36 31  32 31 35 30 37 35 39 35  |s0...26121507595|
+mok.c:1337:import_one_mok_state() 000000A8  38 5a 17 0d 33 36 31 32  31 32 30 37 35 39 35 38  |8Z..361212075958|
+mok.c:1337:import_one_mok_state() 000000B8  5a 30 39 31 11 30 0f 06  03 55 04 03 0c 08 50 52  |Z091.0...U....PR|
+mok.c:1337:import_one_mok_state() 000000C8  4f 42 45 20 50 4b 31 24  30 22 06 03 55 04 0a 0c  |OBE PK1$0"..U...|
+mok.c:1337:import_one_mok_state() 000000D8  1b 50 52 4f 42 45 20 4f  4e 4c 59 20 6e 6f 74 20  |.PROBE ONLY not |
+mok.c:1337:import_one_mok_state() 000000E8  66 6f 72 20 70 72 6f 64  75 63 74 73 30 82 01 22  |for products0.."|
+mok.c:1337:import_one_mok_state() 000000F8  30 0d 06 09 2a 86 48 86  f7 0d 01 01 01 05 00 03  |0...*.H.........|
+mok.c:1337:import_one_mok_state() 00000108  82 01 0f 00 30 82 01 0a  02 82 01 01 00 da 86 29  |....0..........)|
+mok.c:1337:import_one_mok_state() 00000118  b4 00 dc 98 4c 3d d9 d0  d1 66 47 1f bf 64 fb 93  |....L=...fG..d..|
+mok.c:1337:import_one_mok_state() 00000128  43 25 6a 66 56 10 6e c9  9b b6 bd ad 9a e3 f5 3c  |C%jfV.n........<|
+mok.c:1337:import_one_mok_state() 00000138  09 3f 2e 7c 1b 42 c9 5d  6f 86 ca 65 e6 95 e9 dd  |.?.|.B.]o..e....|
+mok.c:1337:import_one_mok_state() 00000148  1a 90 e9 29 b0 8e 63 71  75 c7 ae 39 20 27 20 18  |...)..cqu..9 ' .|
+mok.c:1337:import_one_mok_state() 00000158  9d b1 29 1b 34 4c fe 88  da 17 58 27 9d 9f e3 97  |..).4L....X'....|
+mok.c:1337:import_one_mok_state() 00000168  6e 51 f2 70 34 e3 70 c2  13 20 4b 65 42 db 04 04  |nQ.p4.p.. KeB...|
+mok.c:1337:import_one_mok_state() 00000178  0e 98 8d 19 bf 33 e9 e0  35 2a 81 27 99 73 40 f3  |.....3..5*.'.s@.|
+mok.c:1337:import_one_mok_state() 00000188  b5 f1 dc 8b 56 f1 1c 8f  b6 32 01 39 a0 cc 56 cf  |....V....2.9..V.|
+mok.c:1337:import_one_mok_state() 00000198  78 b3 07 7f 4e 9f ff 26  ea ae ea 82 6e 9f ad ab  |x...N..&....n...|
+mok.c:1337:import_one_mok_state() 000001A8  d3 0c ac db db ee fa e3  45 65 1c 14 07 89 9d e5  |........Ee......|
+mok.c:1337:import_one_mok_state() 000001B8  96 2a d8 40 07 29 6c 3f  ec 7c 83 a1 36 3e 20 f3  |.*.@.)l?.|..6> .|
+mok.c:1337:import_one_mok_state() 000001C8  a5 08 1a 7a 8d 90 22 3e  a7 a8 55 5e 24 22 8e 57  |...z..">..U^$".W|
+mok.c:1337:import_one_mok_state() 000001D8  29 bc 4d f0 97 28 a1 d6  fd 64 1b 4b 51 4c bc f4  |).M..(...d.KQL..|
+mok.c:1337:import_one_mok_state() 000001E8  b8 8e 24 2a fc 0f f8 69  3a 32 0e 60 b3 00 ff 7f  |..$*...i:2.`....|
+mok.c:1337:import_one_mok_state() 000001F8  e0 d9 0a 6e 38 52 98 7c  6f 17 63 72 d2 6f a7 a2  |...n8R.|o.cr.o..|
+mok.c:1337:import_one_mok_state() 00000208  f5 c1 1c 31 31 7e 7a e0  c7 bf dd a7 bf 02 03 01  |...11~z.........|
+mok.c:1337:import_one_mok_state() 00000218  00 01 a3 63 30 61 30 1d  06 03 55 1d 0e 04 16 04  |...c0a0...U.....|
+mok.c:1337:import_one_mok_state() 00000228  14 17 de d4 c1 7f 13 d0  b1 1c 55 7d 59 e1 5b fc  |..........U}Y.[.|
+mok.c:1337:import_one_mok_state() 00000238  0f ff 1d 21 bb 30 1f 06  03 55 1d 23 04 18 30 16  |...!.0...U.#..0.|
+mok.c:1337:import_one_mok_state() 00000248  80 14 17 de d4 c1 7f 13  d0 b1 1c 55 7d 59 e1 5b  |...........U}Y.[|
+mok.c:1337:import_one_mok_state() 00000258  fc 0f ff 1d 21 bb 30 0f  06 03 55 1d 13 01 01 ff  |....!.0...U.....|
+mok.c:1337:import_one_mok_state() 00000268  04 05 30 03 01 01 ff 30  0e 06 03 55 1d 0f 01 01  |..0....0...U....|
+mok.c:1337:import_one_mok_state() 00000278  ff 04 04 03 02 01 86 30  0d 06 09 2a 86 48 86 f7  |.......0...*.H..|
+mok.c:1337:import_one_mok_state() 00000288  0d 01 01 0b 05 00 03 82  01 01 00 7f 5e d5 cf e0  |............^...|
+mok.c:1337:import_one_mok_state() 00000298  31 b8 84 90 82 fb f9 1b  49 41 03 18 8c 0b d5 bb  |1.......IA......|
+mok.c:1337:import_one_mok_state() 000002A8  25 40 19 54 b1 59 17 d2  8c fa bd 0b cc e4 41 31  |%@.T.Y........A1|
+mok.c:1337:import_one_mok_state() 000002B8  8b 29 6c c3 19 67 08 40  76 f9 b7 db 17 f7 3d 70  |.)l..g.@v.....=p|
+mok.c:1337:import_one_mok_state() 000002C8  2e a5 02 82 d9 9d f3 21  ae 9d 9c cb 30 f9 2d e6  |.......!....0.-.|
+mok.c:1337:import_one_mok_state() 000002D8  85 ca 28 49 f1 45 31 75  18 a9 fb 15 05 38 cb 7b  |..(I.E1u.....8.{|
+mok.c:1337:import_one_mok_state() 000002E8  8f 2c dd c0 9f 5a 6b d2  9a d7 33 ce 4c d4 d8 9f  |.,...Zk...3.L...|
+mok.c:1337:import_one_mok_state() 000002F8  85 0c f4 c5 e5 cf 1f af  d1 f6 ef 02 b6 d0 8c 9c  |................|
+mok.c:1337:import_one_mok_state() 00000308  5e 3e 04 3f 86 16 71 50  8d f3 93 3c 9b 65 0b 9a  |^>.?..qP...<.e..|
+mok.c:1337:import_one_mok_state() 00000318  7c be 87 e3 15 64 a4 91  61 41 75 ba aa ca 23 cd  ||....d..aAu...#.|
+mok.c:1337:import_one_mok_state() 00000328  ed 0a cb 32 61 63 2b 49  3c e0 ec 8c 43 95 10 4c  |...2ac+I<...C..L|
+mok.c:1337:import_one_mok_state() 00000338  04 b0 35 14 d0 84 34 68  bb 86 ce fa 48 c2 05 b6  |..5...4h....H...|
+mok.c:1337:import_one_mok_state() 00000348  80 4a eb 61 e5 a1 8a b0  ba 3a 78 83 f2 d3 93 04  |.J.a.....:x.....|
+mok.c:1337:import_one_mok_state() 00000358  13 ea 50 0e de f6 b0 87  e2 bb 19 bd 98 22 dc b0  |..P.........."..|
+mok.c:1337:import_one_mok_state() 00000368  b4 2e cc 39 c5 fa 12 64  7b 7a 47 e0 03 e7 f6 e7  |...9...d{zG.....|
+mok.c:1337:import_one_mok_state() 00000378  b3 ac f1 75 6d af f3 3c  d8 42 5c 5a 5a c6 ac 9a  |...um..<.B\ZZ...|
+mok.c:1337:import_one_mok_state() 00000388  f4 f9 0e 46 72 2d b6 a2  f9 2e f4 XX XX XX XX XX  |...Fr-.....|
+mok.c:990:mirror_one_mok_variable() v->name:"PK" v->rtname:"PK"
+mok.c:991:mirror_one_mok_variable() v->data_size:915 v->data:0x3D133018
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:915 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:915 FullData:0x3D133018 p:0x3D1333AB pos:915
+mok.c:1039:mirror_one_mok_variable() FullDataSize:915 FullData:0x3D133018 p:0x3D1333AB pos:915
+mok.c:1138:mirror_one_mok_variable() FullDataSize:915 FullData:0x3D133018 p:0x3D1333AB pos:915
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "KEK"
+mok.c:1335:import_one_mok_state() maybe mirroring "KEK".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  a1 59 c0 a5 e4 94 a7 4a  XXXXXXXX|.Y.....J|
+mok.c:1337:import_one_mok_state() 00000008  87 b5 ab 15 5c 2b f0 72  95 03 00 00 00 00 00 00  |....\+.r........|
+mok.c:1337:import_one_mok_state() 00000018  79 03 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |y...............|
+mok.c:1337:import_one_mok_state() 00000028  00 00 00 00 30 82 03 65  30 82 02 4d a0 03 02 01  |....0..e0..M....|
+mok.c:1337:import_one_mok_state() 00000038  02 02 14 5c 7c 3c e5 c6  af ca 99 d1 b2 0e 7c 66  |...\|<........|f|
+mok.c:1337:import_one_mok_state() 00000048  e3 94 10 86 a5 52 90 30  0d 06 09 2a 86 48 86 f7  |.....R.0...*.H..|
+mok.c:1337:import_one_mok_state() 00000058  0d 01 01 0b 05 00 30 3a  31 12 30 10 06 03 55 04  |......0:1.0...U.|
+mok.c:1337:import_one_mok_state() 00000068  03 0c 09 50 52 4f 42 45  20 4b 45 4b 31 24 30 22  |...PROBE KEK1$0"|
+mok.c:1337:import_one_mok_state() 00000078  06 03 55 04 0a 0c 1b 50  52 4f 42 45 20 4f 4e 4c  |..U....PROBE ONL|
+mok.c:1337:import_one_mok_state() 00000088  59 20 6e 6f 74 20 66 6f  72 20 70 72 6f 64 75 63  |Y not for produc|
+mok.c:1337:import_one_mok_state() 00000098  74 73 30 1e 17 0d 32 36  31 32 31 35 30 37 35 39  |ts0...2612150759|
+mok.c:1337:import_one_mok_state() 000000A8  35 38 5a 17 0d 33 36 31  32 31 32 30 37 35 39 35  |58Z..36121207595|
+mok.c:1337:import_one_mok_state() 000000B8  38 5a 30 3a 31 12 30 10  06 03 55 04 03 0c 09 50  |8Z0:1.0...U....P|
+mok.c:1337:import_one_mok_state() 000000C8  52 4f 42 45 20 4b 45 4b  31 24 30 22 06 03 55 04  |ROBE KEK1$0"..U.|
+mok.c:1337:import_one_mok_state() 000000D8  0a 0c 1b 50 52 4f 42 45  20 4f 4e 4c 59 20 6e 6f  |...PROBE ONLY no|
+mok.c:1337:import_one_mok_state() 000000E8  74 20 66 6f 72 20 70 72  6f 64 75 63 74 73 30 82  |t for products0.|
+mok.c:1337:import_one_mok_state() 000000F8  01 22 30 0d 06 09 2a 86  48 86 f7 0d 01 01 01 05  |."0...*.H.......|
+mok.c:1337:import_one_mok_state() 00000108  00 03 82 01 0f 00 30 82  01 0a 02 82 01 01 00 9c  |......0.........|
+mok.c:1337:import_one_mok_state() 00000118  d0 d3 d8 db 47 67 59 55  5e f5 8b 21 5c bc 80 7d  |....GgYU^..!\..}|
+mok.c:1337:import_one_mok_state() 00000128  9d 0f a0 f8 3f f9 05 53  74 7b 80 1e 74 cf 34 77  |....?..St{..t.4w|
+mok.c:1337:import_one_mok_state() 00000138  b5 4a b6 67 38 1e 1e 28  c3 62 2a ac 3f 1d b8 da  |.J.g8..(.b*.?...|
+mok.c:1337:import_one_mok_state() 00000148  e1 a7 76 d4 76 52 7d bc  10 09 22 6f cb 17 72 1e  |..v.vR}..."o..r.|
+mok.c:1337:import_one_mok_state() 00000158  d7 7e 28 9d 2c 7e 95 9a  2d 0a d9 e4 fc 01 0a 2a  |.~(.,~..-......*|
+mok.c:1337:import_one_mok_state() 00000168  31 44 11 a4 15 e0 dc d5  4c b3 25 cc c7 59 2f ef  |1D......L.%..Y/.|
+mok.c:1337:import_one_mok_state() 00000178  18 22 95 39 03 ef fd 3a  7c 1e 53 9c 0e b8 fb 08  |.".9...:|.S.....|
+mok.c:1337:import_one_mok_state() 00000188  2c 3b 7d 21 a7 67 28 95  4c 0c ab 00 29 fd 2e 0f  |,;}!.g(.L...)...|
+mok.c:1337:import_one_mok_state() 00000198  54 ab 72 b6 6e 64 7d df  87 e3 6c 34 65 2f 8e d8  |T.r.nd}...l4e/..|
+mok.c:1337:import_one_mok_state() 000001A8  2f 89 59 d9 55 da f0 40  9a 58 a9 0c 4d d6 df 50  |/.Y.U..@.X..M..P|
+mok.c:1337:import_one_mok_state() 000001B8  b2 3e c2 84 3d 33 c4 0a  1e 8d 29 b0 18 d4 2c 19  |.>..=3....)...,.|
+mok.c:1337:import_one_mok_state() 000001C8  90 f8 25 0e d9 be f3 a9  bc f4 2f 9a 3b fa b1 26  |..%......./.;..&|
+mok.c:1337:import_one_mok_state() 000001D8  bd a7 18 f3 5e 5d c3 cf  ee f6 fb f5 d0 96 1d 20  |....^]......... |
+mok.c:1337:import_one_mok_state() 000001E8  f3 03 18 11 d9 a8 2a 01  01 5c 74 1b a5 ab f6 24  |......*..\t....$|
+mok.c:1337:import_one_mok_state() 000001F8  d0 bb d4 3a 0b 7d d7 4b  0b e3 dd 1a 56 35 f5 ff  |...:.}.K....V5..|
+mok.c:1337:import_one_mok_state() 00000208  ab 1c 14 4a c2 df 96 31  2f 91 40 e6 32 8f 63 02  |...J...1/.@.2.c.|
+mok.c:1337:import_one_mok_state() 00000218  03 01 00 01 a3 63 30 61  30 1d 06 03 55 1d 0e 04  |.....c0a0...U...|
+mok.c:1337:import_one_mok_state() 00000228  16 04 14 98 f0 2c 45 ca  bf f2 59 92 14 7a e1 bb  |.....,E...Y..z..|
+mok.c:1337:import_one_mok_state() 00000238  f4 e9 29 84 0d b1 f9 30  1f 06 03 55 1d 23 04 18  |..)....0...U.#..|
+mok.c:1337:import_one_mok_state() 00000248  30 16 80 14 98 f0 2c 45  ca bf f2 59 92 14 7a e1  |0.....,E...Y..z.|
+mok.c:1337:import_one_mok_state() 00000258  bb f4 e9 29 84 0d b1 f9  30 0f 06 03 55 1d 13 01  |...)....0...U...|
+mok.c:1337:import_one_mok_state() 00000268  01 ff 04 05 30 03 01 01  ff 30 0e 06 03 55 1d 0f  |....0....0...U..|
+mok.c:1337:import_one_mok_state() 00000278  01 01 ff 04 04 03 02 01  86 30 0d 06 09 2a 86 48  |.........0...*.H|
+mok.c:1337:import_one_mok_state() 00000288  86 f7 0d 01 01 0b 05 00  03 82 01 01 00 76 2c ce  |.............v,.|
+mok.c:1337:import_one_mok_state() 00000298  49 9f 89 22 fc 73 c5 81  c8 4e b5 d7 8e 78 88 84  |I..".s...N...x..|
+mok.c:1337:import_one_mok_state() 000002A8  55 05 cc 85 21 b3 a5 1e  ce f2 b1 56 81 31 24 b8  |U...!......V.1$.|
+mok.c:1337:import_one_mok_state() 000002B8  3a 1e ea ea 28 9e c5 3a  1b d1 7b a0 94 e3 94 ae  |:...(..:..{.....|
+mok.c:1337:import_one_mok_state() 000002C8  65 13 62 ec 60 b4 84 d1  ac ae 19 b5 8d e5 3a 74  |e.b.`.........:t|
+mok.c:1337:import_one_mok_state() 000002D8  3e f2 20 85 fd 3d 2a 95  9e ce 58 c2 2c 04 f5 02  |>. ..=*...X.,...|
+mok.c:1337:import_one_mok_state() 000002E8  9f bd 9b ff 09 20 54 41  98 51 87 6d 5b 2b 3c 95  |..... TA.Q.m[+<.|
+mok.c:1337:import_one_mok_state() 000002F8  4b 0a d1 a6 15 65 02 a5  31 7a 1f 05 a1 f4 57 2d  |K....e..1z....W-|
+mok.c:1337:import_one_mok_state() 00000308  68 78 78 66 60 56 56 1a  96 fd e0 8e e4 93 19 60  |hxxf`VV........`|
+mok.c:1337:import_one_mok_state() 00000318  2f 92 df 4a a5 36 63 8e  3d d0 27 7e 79 45 80 45  |/..J.6c.=.'~yE.E|
+mok.c:1337:import_one_mok_state() 00000328  f8 f9 a2 a7 10 db a6 51  c5 35 2b 71 41 4d 27 0f  |.......Q.5+qAM'.|
+mok.c:1337:import_one_mok_state() 00000338  17 c2 fe 0e 98 f2 50 50  d1 04 20 b5 14 30 77 9e  |......PP.. ..0w.|
+mok.c:1337:import_one_mok_state() 00000348  7a 83 d0 45 0d 5c cb 91  4f 39 77 bf dd 46 92 f9  |z..E.\..O9w..F..|
+mok.c:1337:import_one_mok_state() 00000358  a7 d9 d8 3e 12 14 b8 e7  9f ae 2e 7a a1 ee b8 e7  |...>.......z....|
+mok.c:1337:import_one_mok_state() 00000368  86 d3 b4 31 48 ea 43 b8  a1 1d 2c e4 0a 69 e9 04  |...1H.C...,..i..|
+mok.c:1337:import_one_mok_state() 00000378  62 fb 01 c1 ad f3 48 8d  ad 27 3f f9 39 17 da 8a  |b.....H..'?.9...|
+mok.c:1337:import_one_mok_state() 00000388  d7 18 44 e0 b3 df ec a4  08 36 2a fe 85 XX XX XX  |..D......6*..|
+mok.c:990:mirror_one_mok_variable() v->name:"KEK" v->rtname:"KEK"
+mok.c:991:mirror_one_mok_variable() v->data_size:917 v->data:0x3D133418
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:917 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:917 FullData:0x3D133418 p:0x3D1337AD pos:917
+mok.c:1039:mirror_one_mok_variable() FullDataSize:917 FullData:0x3D133418 p:0x3D1337AD pos:917
+mok.c:1138:mirror_one_mok_variable() FullDataSize:917 FullData:0x3D133418 p:0x3D1337AD pos:917
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "db"
+mok.c:1335:import_one_mok_state() maybe mirroring "db".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  a1 59 c0 a5 e4 94 a7 4a  XXXXXXXX|.Y.....J|
+mok.c:1337:import_one_mok_state() 00000008  87 b5 ab 15 5c 2b f0 72  d1 03 00 00 00 00 00 00  |....\+.r........|
+mok.c:1337:import_one_mok_state() 00000018  b5 03 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+mok.c:1337:import_one_mok_state() 00000028  00 00 00 00 30 82 03 a1  30 82 02 89 a0 03 02 01  |....0...0.......|
+mok.c:1337:import_one_mok_state() 00000038  02 02 14 2a 01 53 d9 36  ff 5d 22 c5 ed d6 28 3e  |...*.S.6.]"...(>|
+mok.c:1337:import_one_mok_state() 00000048  0e 3f ff c8 e9 95 3f 30  0d 06 09 2a 86 48 86 f7  |.?....?0...*.H..|
+mok.c:1337:import_one_mok_state() 00000058  0d 01 01 0b 05 00 30 58  31 30 30 2e 06 03 55 04  |......0X100...U.|
+mok.c:1337:import_one_mok_state() 00000068  03 0c 27 50 52 4f 42 45  20 73 74 61 6e 64 2d 69  |..'PROBE stand-i|
+mok.c:1337:import_one_mok_state() 00000078  6e 20 5a 57 41 46 20 53  65 63 75 72 65 20 42 6f  |n ZWAF Secure Bo|
+mok.c:1337:import_one_mok_state() 00000088  6f 74 20 64 62 20 32 30  32 36 31 24 30 22 06 03  |ot db 20261$0"..|
+mok.c:1337:import_one_mok_state() 00000098  55 04 0a 0c 1b 50 52 4f  42 45 20 4f 4e 4c 59 20  |U....PROBE ONLY |
+mok.c:1337:import_one_mok_state() 000000A8  6e 6f 74 20 66 6f 72 20  70 72 6f 64 75 63 74 73  |not for products|
+mok.c:1337:import_one_mok_state() 000000B8  30 1e 17 0d 32 36 31 32  31 35 30 37 35 39 35 38  |0...261215075958|
+mok.c:1337:import_one_mok_state() 000000C8  5a 17 0d 33 36 31 32 31  32 30 37 35 39 35 38 5a  |Z..361212075958Z|
+mok.c:1337:import_one_mok_state() 000000D8  30 58 31 30 30 2e 06 03  55 04 03 0c 27 50 52 4f  |0X100...U...'PRO|
+mok.c:1337:import_one_mok_state() 000000E8  42 45 20 73 74 61 6e 64  2d 69 6e 20 5a 57 41 46  |BE stand-in ZWAF|
+mok.c:1337:import_one_mok_state() 000000F8  20 53 65 63 75 72 65 20  42 6f 6f 74 20 64 62 20  | Secure Boot db |
+mok.c:1337:import_one_mok_state() 00000108  32 30 32 36 31 24 30 22  06 03 55 04 0a 0c 1b 50  |20261$0"..U....P|
+mok.c:1337:import_one_mok_state() 00000118  52 4f 42 45 20 4f 4e 4c  59 20 6e 6f 74 20 66 6f  |ROBE ONLY not fo|
+mok.c:1337:import_one_mok_state() 00000128  72 20 70 72 6f 64 75 63  74 73 30 82 01 22 30 0d  |r products0.."0.|
+mok.c:1337:import_one_mok_state() 00000138  06 09 2a 86 48 86 f7 0d  01 01 01 05 00 03 82 01  |..*.H...........|
+mok.c:1337:import_one_mok_state() 00000148  0f 00 30 82 01 0a 02 82  01 01 00 aa 19 42 3f bb  |..0..........B?.|
+mok.c:1337:import_one_mok_state() 00000158  4c 60 74 34 dd 6f 53 f8  c9 9a 7d 5d 8b 5c 47 50  |L`t4.oS...}].\GP|
+mok.c:1337:import_one_mok_state() 00000168  63 d5 ea 92 f1 13 b1 43  a9 04 44 6b 86 be c3 42  |c......C..Dk...B|
+mok.c:1337:import_one_mok_state() 00000178  84 31 d4 d5 1c 6c 4e 48  1e 6d 29 69 84 24 d5 c6  |.1...lNH.m)i.$..|
+mok.c:1337:import_one_mok_state() 00000188  f5 c9 bf 59 40 61 dd 1a  39 33 9c 30 10 54 74 be  |...Y@a..93.0.Tt.|
+mok.c:1337:import_one_mok_state() 00000198  f2 58 e9 ef e5 b3 c7 c9  e8 e0 55 d0 75 fe 8a c8  |.X........U.u...|
+mok.c:1337:import_one_mok_state() 000001A8  14 9d 0d 1b 73 a0 e3 ef  27 3b 2d a1 73 b7 be 03  |....s...';-.s...|
+mok.c:1337:import_one_mok_state() 000001B8  ca fe ad 7b 87 09 0c 53  ae 34 ec bd bf 13 39 7b  |...{...S.4....9{|
+mok.c:1337:import_one_mok_state() 000001C8  e7 d7 a7 1e 34 66 4f 81  14 2a ad 47 c3 d6 69 2a  |....4fO..*.G..i*|
+mok.c:1337:import_one_mok_state() 000001D8  86 46 3a 2b 0c c8 fa 56  7f 72 ae 6e 14 ca 4f f4  |.F:+...V.r.n..O.|
+mok.c:1337:import_one_mok_state() 000001E8  17 06 56 96 2a b9 05 07  9d 84 30 a2 1b b1 ef 97  |..V.*.....0.....|
+mok.c:1337:import_one_mok_state() 000001F8  9a 4b c7 36 8c 20 39 af  98 e4 4a 78 48 61 bd db  |.K.6. 9...JxHa..|
+mok.c:1337:import_one_mok_state() 00000208  dd 73 06 8c 2b b3 51 1d  96 5b 23 22 c0 d1 7b a0  |.s..+.Q..[#"..{.|
+mok.c:1337:import_one_mok_state() 00000218  2c b6 b5 a5 a8 e1 7f 11  f9 ca 8c 38 95 7b 9b 34  |,..........8.{.4|
+mok.c:1337:import_one_mok_state() 00000228  b3 60 a7 f1 8d 41 6c b6  eb 35 18 b3 2f 0c 52 9f  |.`...Al..5../.R.|
+mok.c:1337:import_one_mok_state() 00000238  b7 a6 d5 8a 0f a9 3e d5  c8 e7 ff bc 5c 2f 5b 57  |......>.....\/[W|
+mok.c:1337:import_one_mok_state() 00000248  3e 4e dd 9f cb 3b a7 f4  fd 26 6f 02 03 01 00 01  |>N...;...&o.....|
+mok.c:1337:import_one_mok_state() 00000258  a3 63 30 61 30 1d 06 03  55 1d 0e 04 16 04 14 4f  |.c0a0...U......O|
+mok.c:1337:import_one_mok_state() 00000268  c6 fd 05 4f f1 0a 12 21  c4 f1 93 39 5c 84 d9 59  |...O...!...9\..Y|
+mok.c:1337:import_one_mok_state() 00000278  a4 c9 ce 30 1f 06 03 55  1d 23 04 18 30 16 80 14  |...0...U.#..0...|
+mok.c:1337:import_one_mok_state() 00000288  4f c6 fd 05 4f f1 0a 12  21 c4 f1 93 39 5c 84 d9  |O...O...!...9\..|
+mok.c:1337:import_one_mok_state() 00000298  59 a4 c9 ce 30 0f 06 03  55 1d 13 01 01 ff 04 05  |Y...0...U.......|
+mok.c:1337:import_one_mok_state() 000002A8  30 03 01 01 ff 30 0e 06  03 55 1d 0f 01 01 ff 04  |0....0...U......|
+mok.c:1337:import_one_mok_state() 000002B8  04 03 02 01 86 30 0d 06  09 2a 86 48 86 f7 0d 01  |.....0...*.H....|
+mok.c:1337:import_one_mok_state() 000002C8  01 0b 05 00 03 82 01 01  00 8d 98 c6 6e b3 f6 df  |............n...|
+mok.c:1337:import_one_mok_state() 000002D8  67 c8 58 77 28 fd cd d1  2e 61 06 21 6c d3 51 b6  |g.Xw(....a.!l.Q.|
+mok.c:1337:import_one_mok_state() 000002E8  4e 8a 1b 2a 0b b7 3a e4  7c 4a 38 cc fd 8b 57 44  |N..*..:.|J8...WD|
+mok.c:1337:import_one_mok_state() 000002F8  c5 2e 8e c5 23 ac 98 7d  23 6a 30 cd 15 80 0e 0e  |....#..}#j0.....|
+mok.c:1337:import_one_mok_state() 00000308  c7 3a 45 ae 36 b9 08 e4  85 fb bf 90 e3 6a ef a6  |.:E.6........j..|
+mok.c:1337:import_one_mok_state() 00000318  c6 0a 8f a0 6b d0 03 3a  ff 7a 79 22 80 63 f8 99  |....k..:.zy".c..|
+mok.c:1337:import_one_mok_state() 00000328  93 d4 bc 4c 3e 22 a4 e4  f7 87 53 6f 25 3b 88 a4  |...L>"....So%;..|
+mok.c:1337:import_one_mok_state() 00000338  d3 06 9c 90 ed 06 fb eb  4b ea 63 0b 90 23 95 0a  |........K.c..#..|
+mok.c:1337:import_one_mok_state() 00000348  b0 79 b0 79 19 72 01 27  12 29 7f c9 c0 a9 0b 4a  |.y.y.r.'.).....J|
+mok.c:1337:import_one_mok_state() 00000358  73 38 57 3f 72 8e e1 0d  ac 61 50 96 41 00 5d de  |s8W?r....aP.A.].|
+mok.c:1337:import_one_mok_state() 00000368  eb f4 00 ae 55 a4 b1 4e  a6 14 55 c0 de 2b e9 fe  |....U..N..U..+..|
+mok.c:1337:import_one_mok_state() 00000378  72 5c ef bc bb cd f0 e4  7b aa ec 2d 2d 5e dd fc  |r\......{..--^..|
+mok.c:1337:import_one_mok_state() 00000388  b9 6a e5 de 2d 6b 7a 2e  38 d4 16 bc 43 73 4b 1b  |.j..-kz.8...CsK.|
+mok.c:1337:import_one_mok_state() 00000398  0d be 62 f5 ab 5c a2 b9  09 38 4f 5d 9c a1 dd eb  |..b..\...8O]....|
+mok.c:1337:import_one_mok_state() 000003A8  6c df f8 82 e9 f8 5f 67  f0 e5 7f b9 51 2d 38 aa  |l....._g....Q-8.|
+mok.c:1337:import_one_mok_state() 000003B8  82 cf f8 40 3e 8f fe e1  e4 04 d6 4b 61 49 4c bd  |...@>......KaIL.|
+mok.c:1337:import_one_mok_state() 000003C8  94 c0 4a 07 6f 6e 38 fb  f5 a1 59 c0 a5 e4 94 a7  |..J.on8...Y.....|
+mok.c:1337:import_one_mok_state() 000003D8  4a 87 b5 ab 15 5c 2b f0  72 95 03 00 00 00 00 00  |J....\+.r.......|
+mok.c:1337:import_one_mok_state() 000003E8  00 79 03 00 00 00 00 00  00 00 00 00 00 00 00 00  |.y..............|
+mok.c:1337:import_one_mok_state() 000003F8  00 00 00 00 00 30 82 03  65 30 82 02 4d a0 03 02  |.....0..e0..M...|
+mok.c:1337:import_one_mok_state() 00000408  01 02 02 14 7c 01 3a f1  7b 50 00 2d 65 e7 a4 14  |....|.:.{P.-e...|
+mok.c:1337:import_one_mok_state() 00000418  84 8e 4c b8 4e 2c a8 18  30 0d 06 09 2a 86 48 86  |..L.N,..0...*.H.|
+mok.c:1337:import_one_mok_state() 00000428  f7 0d 01 01 0b 05 00 30  42 31 1d 30 1b 06 03 55  |.......0B1.0...U|
+mok.c:1337:import_one_mok_state() 00000438  04 0a 0c 14 5a 45 52 4f  44 41 59 20 54 45 43 48  |....ZERODAY TECH|
+mok.c:1337:import_one_mok_state() 00000448  4e 4f 4c 4f 47 49 45 53  31 21 30 1f 06 03 55 04  |NOLOGIES1!0...U.|
+mok.c:1337:import_one_mok_state() 00000458  03 0c 18 5a 57 41 46 20  53 65 63 75 72 65 20 42  |...ZWAF Secure B|
+mok.c:1337:import_one_mok_state() 00000468  6f 6f 74 20 64 62 20 32  30 32 36 30 1e 17 0d 32  |oot db 20260...2|
+mok.c:1337:import_one_mok_state() 00000478  36 31 31 32 32 31 38 33  30 35 33 5a 17 0d 34 36  |61122183053Z..46|
+mok.c:1337:import_one_mok_state() 00000488  31 31 32 32 31 38 33 30  35 33 5a 30 42 31 1d 30  |1122183053Z0B1.0|
+mok.c:1337:import_one_mok_state() 00000498  1b 06 03 55 04 0a 0c 14  5a 45 52 4f 44 41 59 20  |...U....ZERODAY |
+mok.c:1337:import_one_mok_state() 000004A8  54 45 43 48 4e 4f 4c 4f  47 49 45 53 31 21 30 1f  |TECHNOLOGIES1!0.|
+mok.c:1337:import_one_mok_state() 000004B8  06 03 55 04 03 0c 18 5a  57 41 46 20 53 65 63 75  |..U....ZWAF Secu|
+mok.c:1337:import_one_mok_state() 000004C8  72 65 20 42 6f 6f 74 20  64 62 20 32 30 32 36 30  |re Boot db 20260|
+mok.c:1337:import_one_mok_state() 000004D8  82 01 22 30 0d 06 09 2a  86 48 86 f7 0d 01 01 01  |.."0...*.H......|
+mok.c:1337:import_one_mok_state() 000004E8  05 00 03 82 01 0f 00 30  82 01 0a 02 82 01 01 00  |.......0........|
+mok.c:1337:import_one_mok_state() 000004F8  96 42 4f 69 17 77 68 01  90 56 cf f6 2a 8f 0e 53  |.BOi.wh..V..*..S|
+mok.c:1337:import_one_mok_state() 00000508  79 39 ba e3 56 78 9e cf  42 d8 67 cf 21 f5 d6 71  |y9..Vx..B.g.!..q|
+mok.c:1337:import_one_mok_state() 00000518  1b ff ef ee 7b bc 0a 6a  88 47 d0 8d 4b 6f 74 f2  |....{..j.G..Kot.|
+mok.c:1337:import_one_mok_state() 00000528  58 13 3e 6b 19 d8 ce 25  2a 2e 2c fe 96 7d 13 3f  |X.>k...%*.,..}.?|
+mok.c:1337:import_one_mok_state() 00000538  28 8d 9e 70 5f bb e2 21  8e 85 09 83 c8 9c b0 44  |(..p_..!.......D|
+mok.c:1337:import_one_mok_state() 00000548  e0 a7 70 e5 32 d9 72 68  7b bd c8 88 54 69 7b 65  |..p.2.rh{...Ti{e|
+mok.c:1337:import_one_mok_state() 00000558  fc 54 6a 46 fb 08 94 33  9d 5a 21 19 b7 cf 34 0b  |.TjF...3.Z!...4.|
+mok.c:1337:import_one_mok_state() 00000568  d1 52 fb 18 71 4d 07 c2  02 01 2b cc 01 19 65 64  |.R..qM....+...ed|
+mok.c:1337:import_one_mok_state() 00000578  dd 10 1f e6 1c 09 02 06  d0 e8 b5 58 a0 7b 85 58  |...........X.{.X|
+mok.c:1337:import_one_mok_state() 00000588  9c b7 66 e1 1b 0b 48 56  c6 07 61 4e b1 94 69 a4  |..f...HV..aN..i.|
+mok.c:1337:import_one_mok_state() 00000598  9a 9b 0b 67 92 8c a6 eb  f2 9f f9 c2 f1 7e 84 6a  |...g.........~.j|
+mok.c:1337:import_one_mok_state() 000005A8  ba ed 23 e8 4d 65 32 ad  72 ee 74 86 70 36 5d da  |..#.Me2.r.t.p6].|
+mok.c:1337:import_one_mok_state() 000005B8  d0 1a 79 5d 3f f0 d1 6b  bc e3 1a 72 be 6b ac fb  |..y]?..k...r.k..|
+mok.c:1337:import_one_mok_state() 000005C8  2a 10 5d 3e 02 0e d4 9c  bb 0a 28 f6 3c 83 30 67  |*.]>......(.<.0g|
+mok.c:1337:import_one_mok_state() 000005D8  b8 2d 5c 47 03 a8 2d 25  d8 54 e7 9a 7d 3b 7d 1d  |.-\G..-%.T..};}.|
+mok.c:1337:import_one_mok_state() 000005E8  62 a6 ca ed 1b a5 0d 8f  fb 9b d6 02 ca a1 80 0f  |b...............|
+mok.c:1337:import_one_mok_state() 000005F8  02 03 01 00 01 a3 53 30  51 30 1d 06 03 55 1d 0e  |......S0Q0...U..|
+mok.c:1337:import_one_mok_state() 00000608  04 16 04 14 d5 32 b3 67  b7 da 98 34 ee 96 12 27  |.....2.g...4...'|
+mok.c:1337:import_one_mok_state() 00000618  78 f2 09 03 2c 16 e1 44  30 1f 06 03 55 1d 23 04  |x...,..D0...U.#.|
+mok.c:1337:import_one_mok_state() 00000628  18 30 16 80 14 d5 32 b3  67 b7 da 98 34 ee 96 12  |.0....2.g...4...|
+mok.c:1337:import_one_mok_state() 00000638  27 78 f2 09 03 2c 16 e1  44 30 0f 06 03 55 1d 13  |'x...,..D0...U..|
+mok.c:1337:import_one_mok_state() 00000648  01 01 ff 04 05 30 03 01  01 ff 30 0d 06 09 2a 86  |.....0....0...*.|
+mok.c:1337:import_one_mok_state() 00000658  48 86 f7 0d 01 01 0b 05  00 03 82 01 01 00 81 9a  |H...............|
+mok.c:1337:import_one_mok_state() 00000668  5b da 8e 1e ad ac 47 17  d7 0b 0d 50 c0 d2 e9 c7  |[.....G....P....|
+mok.c:1337:import_one_mok_state() 00000678  f7 82 b1 e7 26 bd 80 33  49 e8 cb 53 e0 ed 59 0b  |....&..3I..S..Y.|
+mok.c:1337:import_one_mok_state() 00000688  f9 8d f4 19 a3 57 a7 63  cf 83 99 89 65 bd 9e 0a  |.....W.c....e...|
+mok.c:1337:import_one_mok_state() 00000698  41 17 28 c6 80 bc 68 eb  ce 19 23 97 3d 0b 05 37  |A.(...h...#.=..7|
+mok.c:1337:import_one_mok_state() 000006A8  ab f7 5c 09 73 6a c0 ff  a2 c4 17 9d f0 92 8d 84  |..\.sj..........|
+mok.c:1337:import_one_mok_state() 000006B8  f4 f5 1c 9d a3 88 04 57  75 75 f5 5c b1 09 0b fa  |.......Wuu.\....|
+mok.c:1337:import_one_mok_state() 000006C8  a4 1d 41 e5 bb 0e 3f fc  74 62 2f 33 93 15 25 38  |..A...?.tb/3..%8|
+mok.c:1337:import_one_mok_state() 000006D8  ce eb d6 ef c4 3f b5 2b  61 59 9a e6 4f 88 db 8f  |.....?.+aY..O...|
+mok.c:1337:import_one_mok_state() 000006E8  64 54 75 aa e1 2e 05 f0  32 80 97 41 24 b2 4e af  |dTu.....2..A$.N.|
+mok.c:1337:import_one_mok_state() 000006F8  57 1e cb f1 98 ae e8 9e  f0 d4 d7 73 ef 91 f5 f2  |W..........s....|
+mok.c:1337:import_one_mok_state() 00000708  cc 42 7b ab 6a 43 b0 82  4f 37 47 7a c7 1b 75 5b  |.B{.jC..O7Gz..u[|
+mok.c:1337:import_one_mok_state() 00000718  b0 50 5f bf a0 57 6f fa  15 27 2f 2f df dd b7 72  |.P_..Wo..'//...r|
+mok.c:1337:import_one_mok_state() 00000728  01 a6 b0 33 3c c1 59 83  82 da 8a 19 05 b4 e4 2a  |...3<.Y........*|
+mok.c:1337:import_one_mok_state() 00000738  f1 b5 86 18 22 2f 62 eb  50 9d 0b c8 49 2e f0 20  |...."/b.P...I.. |
+mok.c:1337:import_one_mok_state() 00000748  ec 0f 83 a3 a3 b1 5d b4  fd 32 00 55 4e 45 5a 51  |......]..2.UNEZQ|
+mok.c:1337:import_one_mok_state() 00000758  5b 38 1e d1 b3 43 42 3d  4e a0 ca 22 5a b0 a1 59  |[8...CB=N.."Z..Y|
+mok.c:1337:import_one_mok_state() 00000768  c0 a5 e4 94 a7 4a 87 b5  ab 15 5c 2b f0 72 b3 03  |.....J....\+.r..|
+mok.c:1337:import_one_mok_state() 00000778  00 00 00 00 00 00 97 03  00 00 00 00 00 00 00 00  |................|
+mok.c:1337:import_one_mok_state() 00000788  00 00 00 00 00 00 00 00  00 00 30 82 03 83 30 82  |..........0...0.|
+mok.c:1337:import_one_mok_state() 00000798  02 6b a0 03 02 01 02 02  14 6a f4 b6 6d 25 0f bc  |.k.......j..m%..|
+mok.c:1337:import_one_mok_state() 000007A8  53 85 bc aa cf b4 f7 10  ef 92 93 47 ff 30 0d 06  |S..........G.0..|
+mok.c:1337:import_one_mok_state() 000007B8  09 2a 86 48 86 f7 0d 01  01 0b 05 00 30 51 31 1d  |.*.H........0Q1.|
+mok.c:1337:import_one_mok_state() 000007C8  30 1b 06 03 55 04 0a 0c  14 5a 45 52 4f 44 41 59  |0...U....ZERODAY|
+mok.c:1337:import_one_mok_state() 000007D8  20 54 45 43 48 4e 4f 4c  4f 47 49 45 53 31 30 30  | TECHNOLOGIES100|
+mok.c:1337:import_one_mok_state() 000007E8  2e 06 03 55 04 03 0c 27  5a 57 41 46 20 4c 41 42  |...U...'ZWAF LAB|
+mok.c:1337:import_one_mok_state() 000007F8  20 53 65 63 75 72 65 20  42 6f 6f 74 20 28 6e 6f  | Secure Boot (no|
+mok.c:1337:import_one_mok_state() 00000808  74 20 66 6f 72 20 70 72  6f 64 75 63 74 73 29 30  |t for products)0|
+mok.c:1337:import_one_mok_state() 00000818  1e 17 0d 32 36 31 31 30  34 30 39 31 38 34 32 5a  |...261104091842Z|
+mok.c:1337:import_one_mok_state() 00000828  17 0d 33 36 31 31 30 31  30 39 31 38 34 32 5a 30  |..361101091842Z0|
+mok.c:1337:import_one_mok_state() 00000838  51 31 1d 30 1b 06 03 55  04 0a 0c 14 5a 45 52 4f  |Q1.0...U....ZERO|
+mok.c:1337:import_one_mok_state() 00000848  44 41 59 20 54 45 43 48  4e 4f 4c 4f 47 49 45 53  |DAY TECHNOLOGIES|
+mok.c:1337:import_one_mok_state() 00000858  31 30 30 2e 06 03 55 04  03 0c 27 5a 57 41 46 20  |100...U...'ZWAF |
+mok.c:1337:import_one_mok_state() 00000868  4c 41 42 20 53 65 63 75  72 65 20 42 6f 6f 74 20  |LAB Secure Boot |
+mok.c:1337:import_one_mok_state() 00000878  28 6e 6f 74 20 66 6f 72  20 70 72 6f 64 75 63 74  |(not for product|
+mok.c:1337:import_one_mok_state() 00000888  73 29 30 82 01 22 30 0d  06 09 2a 86 48 86 f7 0d  |s)0.."0...*.H...|
+mok.c:1337:import_one_mok_state() 00000898  01 01 01 05 00 03 82 01  0f 00 30 82 01 0a 02 82  |..........0.....|
+mok.c:1337:import_one_mok_state() 000008A8  01 01 00 91 34 28 7f fa  13 dd e9 5c d1 91 d8 8f  |....4(.....\....|
+mok.c:1337:import_one_mok_state() 000008B8  1e 8d 53 1f 51 03 5a e0  5b c4 f7 da 6e 2a f8 0a  |..S.Q.Z.[...n*..|
+mok.c:1337:import_one_mok_state() 000008C8  21 8a e8 5e cb c3 1c 4d  a5 d1 f5 24 05 b5 da 37  |!..^...M...$...7|
+mok.c:1337:import_one_mok_state() 000008D8  4c 57 d4 2e 8f 71 7f 25  24 b6 fe 9b c4 b6 2a 4d  |LW...q.%$.....*M|
+mok.c:1337:import_one_mok_state() 000008E8  40 cf 4c 69 ff 7e 32 04  a5 6c 60 21 0c 08 c5 5e  |@.Li.~2..l`!...^|
+mok.c:1337:import_one_mok_state() 000008F8  a0 ca 7a ce 35 bf 9c 3f  a3 39 4f b5 47 39 c1 d5  |..z.5..?.9O.G9..|
+mok.c:1337:import_one_mok_state() 00000908  10 54 57 44 09 ea 57 6e  24 68 80 5d b2 e0 98 af  |.TWD..Wn$h.]....|
+mok.c:1337:import_one_mok_state() 00000918  a0 5d e7 48 59 79 86 0f  09 79 0e 2a 06 3f a3 4d  |.].HYy...y.*.?.M|
+mok.c:1337:import_one_mok_state() 00000928  2e 7e 88 9f 7d ce 7e e3  77 b9 34 9d 44 e3 ff a0  |.~..}.~.w.4.D...|
+mok.c:1337:import_one_mok_state() 00000938  05 5c 5b 3f 80 5f ee d9  1b 4b 16 08 09 c4 74 e7  |.\[?._...K....t.|
+mok.c:1337:import_one_mok_state() 00000948  49 d7 07 e8 b8 02 48 25  b8 ce 44 88 04 82 d7 da  |I.....H%..D.....|
+mok.c:1337:import_one_mok_state() 00000958  21 e7 77 e9 cd 85 82 54  5d 43 ec a5 6e 7d 82 75  |!.w....T]C..n}.u|
+mok.c:1337:import_one_mok_state() 00000968  5a fe d9 9b 46 b6 00 a5  fd 64 62 3b bb 2c 83 f4  |Z...F....db;.,..|
+mok.c:1337:import_one_mok_state() 00000978  20 4d 70 ae d6 85 cf cb  f1 12 ca 65 30 a1 49 19  | Mp........e0.I.|
+mok.c:1337:import_one_mok_state() 00000988  35 4d 19 48 9d 9c 7a 03  b9 ba 0e ec 00 28 2a 28  |5M.H..z......(*(|
+mok.c:1337:import_one_mok_state() 00000998  bb f2 04 ca 82 25 ae d1  eb 59 53 94 26 ea 1b f6  |.....%...YS.&...|
+mok.c:1337:import_one_mok_state() 000009A8  24 ba f3 02 03 01 00 01  a3 53 30 51 30 1d 06 03  |$........S0Q0...|
+mok.c:1337:import_one_mok_state() 000009B8  55 1d 0e 04 16 04 14 bc  38 f7 46 a9 27 8d 13 d3  |U.......8.F.'...|
+mok.c:1337:import_one_mok_state() 000009C8  9f 18 c4 46 4b 59 eb 5f  3c 7d 04 30 1f 06 03 55  |...FKY._<}.0...U|
+mok.c:1337:import_one_mok_state() 000009D8  1d 23 04 18 30 16 80 14  bc 38 f7 46 a9 27 8d 13  |.#..0....8.F.'..|
+mok.c:1337:import_one_mok_state() 000009E8  d3 9f 18 c4 46 4b 59 eb  5f 3c 7d 04 30 0f 06 03  |....FKY._<}.0...|
+mok.c:1337:import_one_mok_state() 000009F8  55 1d 13 01 01 ff 04 05  30 03 01 01 ff 30 0d 06  |U.......0....0..|
+mok.c:1337:import_one_mok_state() 00000A08  09 2a 86 48 86 f7 0d 01  01 0b 05 00 03 82 01 01  |.*.H............|
+mok.c:1337:import_one_mok_state() 00000A18  00 85 bf 55 8b c8 c7 cf  9b c4 0b e9 12 b2 4c bb  |...U..........L.|
+mok.c:1337:import_one_mok_state() 00000A28  4e c1 07 2c 4a 99 53 11  31 33 22 53 f8 18 c0 77  |N..,J.S.13"S...w|
+mok.c:1337:import_one_mok_state() 00000A38  c6 8d 0d 13 36 d7 a6 b8  c6 f9 ee 14 cb 51 bd 26  |....6........Q.&|
+mok.c:1337:import_one_mok_state() 00000A48  3a 3c 11 66 e6 27 84 42  84 20 36 46 94 43 2a 9a  |:<.f.'.B. 6F.C*.|
+mok.c:1337:import_one_mok_state() 00000A58  23 4c 40 ff c3 0d e5 3a  18 05 d6 83 17 f0 df e9  |#L@....:........|
+mok.c:1337:import_one_mok_state() 00000A68  be 03 4b 8d bf f7 ec a3  b5 6b c5 8a 7d b0 70 f4  |..K......k..}.p.|
+mok.c:1337:import_one_mok_state() 00000A78  4d a6 02 94 66 43 90 58  80 7f 96 3b 68 2b f5 0a  |M...fC.X...;h+..|
+mok.c:1337:import_one_mok_state() 00000A88  a4 1a e0 71 15 32 ff 90  6e 4d d6 92 39 41 6d c8  |...q.2..nM..9Am.|
+mok.c:1337:import_one_mok_state() 00000A98  af 52 32 d1 fd f6 b7 38  a7 bd fb 2e e4 cc ca 75  |.R2....8.......u|
+mok.c:1337:import_one_mok_state() 00000AA8  13 65 4b 8a 89 1e d4 2f  73 57 1a 79 6f 28 29 c1  |.eK..../sW.yo().|
+mok.c:1337:import_one_mok_state() 00000AB8  09 2f 64 1e 6e 7d 5b a5  1f 97 fd a9 b2 93 d2 02  |./d.n}[.........|
+mok.c:1337:import_one_mok_state() 00000AC8  f3 f2 93 28 3b ae 5e 69  ac bf 79 6e 28 07 f6 b1  |...(;.^i..yn(...|
+mok.c:1337:import_one_mok_state() 00000AD8  b9 d3 9d 88 b4 bc f4 2d  cd b0 e7 c6 a2 af 6b 94  |.......-......k.|
+mok.c:1337:import_one_mok_state() 00000AE8  f5 55 bd 4d fb 4e 7c c8  87 b5 33 3f f0 7d 3b a7  |.U.M.N|...3?.};.|
+mok.c:1337:import_one_mok_state() 00000AF8  cc c0 9d e2 cc 85 3f ca  ba 94 de 1d 62 4f db c1  |......?.....bO..|
+mok.c:1337:import_one_mok_state() 00000B08  7f 6e c2 c0 3a 29 7c 98  56 84 ce f3 da e1 45 ed  |.n..:)|.V.....E.|
+mok.c:1337:import_one_mok_state() 00000B18  c3 XX XX XX XX XX XX XX  XX XX XX XX XX XX XX XX  |.|
+mok.c:990:mirror_one_mok_variable() v->name:"db" v->rtname:"db"
+mok.c:991:mirror_one_mok_variable() v->data_size:2841 v->data:0x3D132018
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:2841 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:2841 FullData:0x3D132018 p:0x3D132B31 pos:2841
+mok.c:1039:mirror_one_mok_variable() FullDataSize:2841 FullData:0x3D132018 p:0x3D132B31 pos:2841
+mok.c:1138:mirror_one_mok_variable() FullDataSize:2841 FullData:0x3D132018 p:0x3D132B31 pos:2841
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "dbx"
+mok.c:1335:import_one_mok_state() maybe mirroring "dbx".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  26 16 c4 c1 4c 50 92 40  XXXXXXXX|&...LP.@|
+mok.c:1337:import_one_mok_state() 00000008  ac a9 41 f9 36 93 43 28  4c 00 00 00 00 00 00 00  |..A.6.C(L.......|
+mok.c:1337:import_one_mok_state() 00000018  30 00 00 00 a3 a8 ba a0  1d 04 a8 48 bc 87 c3 6d  |0..........H...m|
+mok.c:1337:import_one_mok_state() 00000028  12 1b 5e 3d e3 b0 c4 42  98 fc 1c 14 9a fb f4 c8  |..^=...B........|
+mok.c:1337:import_one_mok_state() 00000038  99 6f b9 24 27 ae 41 e4  64 9b 93 4c a4 95 99 1b  |.o.$'.A.d..L....|
+mok.c:1337:import_one_mok_state() 00000048  78 52 b8 55 XX XX XX XX  XX XX XX XX XX XX XX XX  |xR.U|
+mok.c:990:mirror_one_mok_variable() v->name:"dbx" v->rtname:"dbx"
+mok.c:991:mirror_one_mok_variable() v->data_size:76 v->data:0x3D136518
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:76 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136518 p:0x3D136564 pos:76
+mok.c:1039:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136518 p:0x3D136564 pos:76
+mok.c:1138:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136518 p:0x3D136564 pos:76
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Kernel_SkuSiStatus"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Kernel_SkuSiStatus" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Kernel_SkuSiStatus".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Kernel_SkuSiStatus" v->rtname:"Kernel_SkuSiStatus"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "VariableInfo"
+mok.c:44:is_apple_firmware_vendor() FirmwareVendor: "Debian distribution of EDK II"
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_rt
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_nv
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_nv_rt
+mok.c:206:format_variable_info() buf:0x0 bufsz:0x0 returning 0x1D5
+mok.c:44:is_apple_firmware_vendor() FirmwareVendor: "Debian distribution of EDK II"
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_rt
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_nv
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_nv_rt
+mok.c:1335:import_one_mok_state() maybe mirroring "VariableInfo".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  62 73 5f 6d 61 78 5f 73  XXXXXXXX|bs_max_s|
+mok.c:1337:import_one_mok_state() 00000008  74 6f 72 61 67 65 5f 73  7a 3a 20 30 78 37 46 46  |torage_sz: 0x7FF|
+mok.c:1337:import_one_mok_state() 00000018  45 34 0d 0d 0a 62 73 5f  72 65 6d 61 69 6e 69 6e  |E4...bs_remainin|
+mok.c:1337:import_one_mok_state() 00000028  67 5f 73 7a 3a 20 30 78  37 45 39 45 34 0d 0d 0a  |g_sz: 0x7E9E4...|
+mok.c:1337:import_one_mok_state() 00000038  62 73 5f 6d 61 78 5f 76  61 72 5f 73 7a 3a 20 30  |bs_max_var_sz: 0|
+mok.c:1337:import_one_mok_state() 00000048  78 33 46 46 43 34 0d 0d  0a 62 73 5f 72 74 5f 6d  |x3FFC4...bs_rt_m|
+mok.c:1337:import_one_mok_state() 00000058  61 78 5f 73 74 6f 72 61  67 65 5f 73 7a 3a 20 30  |ax_storage_sz: 0|
+mok.c:1337:import_one_mok_state() 00000068  78 33 46 46 39 43 0d 0d  0a 62 73 5f 72 74 5f 72  |x3FF9C...bs_rt_r|
+mok.c:1337:import_one_mok_state() 00000078  65 6d 61 69 6e 69 6e 67  5f 73 7a 3a 20 30 78 33  |emaining_sz: 0x3|
+mok.c:1337:import_one_mok_state() 00000088  45 31 30 38 0d 0d 0a 62  73 5f 72 74 5f 6d 61 78  |E108...bs_rt_max|
+mok.c:1337:import_one_mok_state() 00000098  5f 76 61 72 5f 73 7a 3a  20 30 78 38 33 43 34 0d  |_var_sz: 0x83C4.|
+mok.c:1337:import_one_mok_state() 000000A8  0d 0a 62 73 5f 6e 76 5f  6d 61 78 5f 73 74 6f 72  |..bs_nv_max_stor|
+mok.c:1337:import_one_mok_state() 000000B8  61 67 65 5f 73 7a 3a 20  30 78 37 46 46 45 34 0d  |age_sz: 0x7FFE4.|
+mok.c:1337:import_one_mok_state() 000000C8  0d 0a 62 73 5f 6e 76 5f  72 65 6d 61 69 6e 69 6e  |..bs_nv_remainin|
+mok.c:1337:import_one_mok_state() 000000D8  67 5f 73 7a 3a 20 30 78  37 45 39 45 34 0d 0d 0a  |g_sz: 0x7E9E4...|
+mok.c:1337:import_one_mok_state() 000000E8  62 73 5f 6e 76 5f 6d 61  78 5f 76 61 72 5f 73 7a  |bs_nv_max_var_sz|
+mok.c:1337:import_one_mok_state() 000000F8  3a 20 30 78 33 46 46 43  34 0d 0d 0a 62 73 5f 6e  |: 0x3FFC4...bs_n|
+mok.c:1337:import_one_mok_state() 00000108  76 5f 72 74 5f 6d 61 78  5f 73 74 6f 72 61 67 65  |v_rt_max_storage|
+mok.c:1337:import_one_mok_state() 00000118  5f 73 7a 3a 20 30 78 33  46 46 39 43 0d 0d 0a 62  |_sz: 0x3FF9C...b|
+mok.c:1337:import_one_mok_state() 00000128  73 5f 6e 76 5f 72 74 5f  72 65 6d 61 69 6e 69 6e  |s_nv_rt_remainin|
+mok.c:1337:import_one_mok_state() 00000138  67 5f 73 7a 3a 20 30 78  33 45 31 30 38 0d 0d 0a  |g_sz: 0x3E108...|
+mok.c:1337:import_one_mok_state() 00000148  62 73 5f 6e 76 5f 72 74  5f 6d 61 78 5f 76 61 72  |bs_nv_rt_max_var|
+mok.c:1337:import_one_mok_state() 00000158  5f 73 7a 3a 20 30 78 38  33 43 34 0d 0d 0a 00 af  |_sz: 0x83C4.....|
+mok.c:1337:import_one_mok_state() 00000168  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 00000178  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 00000188  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 00000198  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 000001A8  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 000001B8  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 000001C8  af af af af af af af af  af af af af af XX XX XX  |.............|
+mok.c:990:mirror_one_mok_variable() v->name:"VariableInfo" v->rtname:"VariableInfo"
+mok.c:991:mirror_one_mok_variable() v->data_size:469 v->data:0x3D133C18
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:469 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:469 FullData:0x3D133C18 p:0x3D133DED pos:469
+mok.c:1039:mirror_one_mok_variable() FullDataSize:469 FullData:0x3D133C18 p:0x3D133DED pos:469
+mok.c:1138:mirror_one_mok_variable() FullDataSize:469 FullData:0x3D133C18 p:0x3D133DED pos:469
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1450:import_mok_state() importing full mok state variables
+mok.c:1248:import_one_mok_state() importing mok state for "MokList"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokList".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  a1 59 c0 a5 e4 94 a7 4a  XXXXXXXX|.Y.....J|
+mok.c:1337:import_one_mok_state() 00000008  87 b5 ab 15 5c 2b f0 72  c9 05 00 00 00 00 00 00  |....\+.r........|
+mok.c:1337:import_one_mok_state() 00000018  ad 05 00 00 50 ab 5d 60  46 e0 00 43 ab b6 3d d8  |....P.]`F..C..=.|
+mok.c:1337:import_one_mok_state() 00000028  10 dd 8b 23 30 82 05 99  30 82 03 81 a0 03 02 01  |...#0...0.......|
+mok.c:1337:import_one_mok_state() 00000038  02 02 14 42 1b 35 22 fb  8c 60 e5 29 97 89 a6 a7  |...B.5"..`.)....|
+mok.c:1337:import_one_mok_state() 00000048  64 a1 3d b1 5c 03 09 30  0d 06 09 2a 86 48 86 f7  |d.=.\..0...*.H..|
+mok.c:1337:import_one_mok_state() 00000058  0d 01 01 0b 05 00 30 54  31 2c 30 2a 06 03 55 04  |......0T1,0*..U.|
+mok.c:1337:import_one_mok_state() 00000068  03 0c 23 50 52 4f 42 45  20 5a 45 52 4f 44 41 59  |..#PROBE ZERODAY|
+mok.c:1337:import_one_mok_state() 00000078  20 53 65 63 75 72 65 20  42 6f 6f 74 20 43 41 20  | Secure Boot CA |
+mok.c:1337:import_one_mok_state() 00000088  28 74 65 73 74 29 31 24  30 22 06 03 55 04 0a 0c  |(test)1$0"..U...|
+mok.c:1337:import_one_mok_state() 00000098  1b 50 52 4f 42 45 20 4f  4e 4c 59 20 6e 6f 74 20  |.PROBE ONLY not |
+mok.c:1337:import_one_mok_state() 000000A8  66 6f 72 20 70 72 6f 64  75 63 74 73 30 1e 17 0d  |for products0...|
+mok.c:1337:import_one_mok_state() 000000B8  32 36 31 32 31 35 30 37  35 39 35 39 5a 17 0d 33  |261215075959Z..3|
+mok.c:1337:import_one_mok_state() 000000C8  36 31 32 31 32 30 37 35  39 35 39 5a 30 54 31 2c  |61212075959Z0T1,|
+mok.c:1337:import_one_mok_state() 000000D8  30 2a 06 03 55 04 03 0c  23 50 52 4f 42 45 20 5a  |0*..U...#PROBE Z|
+mok.c:1337:import_one_mok_state() 000000E8  45 52 4f 44 41 59 20 53  65 63 75 72 65 20 42 6f  |ERODAY Secure Bo|
+mok.c:1337:import_one_mok_state() 000000F8  6f 74 20 43 41 20 28 74  65 73 74 29 31 24 30 22  |ot CA (test)1$0"|
+mok.c:1337:import_one_mok_state() 00000108  06 03 55 04 0a 0c 1b 50  52 4f 42 45 20 4f 4e 4c  |..U....PROBE ONL|
+mok.c:1337:import_one_mok_state() 00000118  59 20 6e 6f 74 20 66 6f  72 20 70 72 6f 64 75 63  |Y not for produc|
+mok.c:1337:import_one_mok_state() 00000128  74 73 30 82 02 22 30 0d  06 09 2a 86 48 86 f7 0d  |ts0.."0...*.H...|
+mok.c:1337:import_one_mok_state() 00000138  01 01 01 05 00 03 82 02  0f 00 30 82 02 0a 02 82  |..........0.....|
+mok.c:1337:import_one_mok_state() 00000148  02 01 00 b1 4c 83 27 ce  0f bb 95 34 58 02 a0 fb  |....L.'....4X...|
+mok.c:1337:import_one_mok_state() 00000158  cb 51 71 9f d8 06 13 00  3f e6 19 5c 93 35 bf f3  |.Qq.....?..\.5..|
+mok.c:1337:import_one_mok_state() 00000168  f2 12 96 9a cd dc 98 50  ce 23 40 0b e6 20 36 47  |.......P.#@.. 6G|
+mok.c:1337:import_one_mok_state() 00000178  0a 90 01 f6 81 56 1d 77  94 7a e9 52 76 b5 6d 42  |.....V.w.z.Rv.mB|
+mok.c:1337:import_one_mok_state() 00000188  1b 9f 0e cb 2c 1b af 8b  33 00 fc be b1 67 bb 32  |....,...3....g.2|
+mok.c:1337:import_one_mok_state() 00000198  88 7e e2 1e 21 a6 1c 5d  48 9a 48 d7 18 f1 fd 61  |.~..!..]H.H....a|
+mok.c:1337:import_one_mok_state() 000001A8  64 48 3d 98 62 fa 07 17  8f ef 5e 48 69 19 d6 c2  |dH=.b.....^Hi...|
+mok.c:1337:import_one_mok_state() 000001B8  82 66 36 9a 40 f6 48 2a  bd 79 07 6c 8d 47 19 ca  |.f6.@.H*.y.l.G..|
+mok.c:1337:import_one_mok_state() 000001C8  87 67 ee c2 68 5e d4 7a  7a d9 91 11 dd e6 d5 6b  |.g..h^.zz......k|
+mok.c:1337:import_one_mok_state() 000001D8  9e d4 87 29 6b 06 53 20  df 26 22 ee 84 7a 9d 03  |...)k.S .&"..z..|
+mok.c:1337:import_one_mok_state() 000001E8  fb a4 ed 7a 92 8d 1f 34  aa c2 97 55 17 94 5a f7  |...z...4...U..Z.|
+mok.c:1337:import_one_mok_state() 000001F8  40 11 a6 2d 59 69 19 8e  01 d0 54 e1 84 c0 d0 13  |@..-Yi....T.....|
+mok.c:1337:import_one_mok_state() 00000208  0a 2c 75 5f 62 23 2a 15  ee 66 79 11 da 60 59 6f  |.,u_b#*..fy..`Yo|
+mok.c:1337:import_one_mok_state() 00000218  f0 c9 c6 54 8a b0 b3 c7  8d 10 b3 7d 9c 93 0e e9  |...T.......}....|
+mok.c:1337:import_one_mok_state() 00000228  c8 e9 8e a2 a2 b1 03 be  1c d0 4b 7f 16 a5 06 51  |..........K....Q|
+mok.c:1337:import_one_mok_state() 00000238  da 32 b4 fc 25 14 1c 77  f0 f7 57 d4 07 b8 fd e5  |.2..%..w..W.....|
+mok.c:1337:import_one_mok_state() 00000248  2d bd 83 cf 92 d0 a1 1d  02 a1 1a 3b 0b 52 2a 8b  |-..........;.R*.|
+mok.c:1337:import_one_mok_state() 00000258  1c 2d 60 9c 73 d5 42 c6  d7 2c 0c 20 63 25 aa fd  |.-`.s.B..,. c%..|
+mok.c:1337:import_one_mok_state() 00000268  21 55 cb c9 0e 48 23 dd  79 43 41 b6 98 1e eb ea  |!U...H#.yCA.....|
+mok.c:1337:import_one_mok_state() 00000278  db 21 dc 40 1a b6 eb f4  51 2d eb 6b 3f 8a 0f ab  |.!.@....Q-.k?...|
+mok.c:1337:import_one_mok_state() 00000288  40 8a 3a 1e a8 22 46 e5  fa 9d f6 b9 fe aa 2b bd  |@.:.."F.......+.|
+mok.c:1337:import_one_mok_state() 00000298  24 9f 5f 1c ff 44 b0 b6  a8 28 c6 dc 36 ae 20 4f  |$._..D...(..6. O|
+mok.c:1337:import_one_mok_state() 000002A8  30 d1 a6 39 80 7a c6 54  b1 76 6b 19 82 4d 2b 01  |0..9.z.T.vk..M+.|
+mok.c:1337:import_one_mok_state() 000002B8  b5 0e 1f 80 6e 83 7e 8f  8a d5 8f 87 44 e5 45 f6  |....n.~.....D.E.|
+mok.c:1337:import_one_mok_state() 000002C8  b8 82 45 0d 81 ad e1 ce  23 73 e0 d6 7d b6 d2 77  |..E.....#s..}..w|
+mok.c:1337:import_one_mok_state() 000002D8  f3 70 3c 34 85 f7 a3 89  0f ce 03 16 d6 7b f8 5e  |.p<4.........{.^|
+mok.c:1337:import_one_mok_state() 000002E8  5d 61 6a f8 39 27 90 f1  61 7f 70 fe 26 e0 5b 66  |]aj.9'..a.p.&.[f|
+mok.c:1337:import_one_mok_state() 000002F8  05 b0 b2 ee 6e cc 68 46  27 08 97 28 37 63 38 6d  |....n.hF'..(7c8m|
+mok.c:1337:import_one_mok_state() 00000308  01 95 98 24 81 9c 49 d2  ec 3a 89 f3 16 e2 bb 02  |...$..I..:......|
+mok.c:1337:import_one_mok_state() 00000318  b9 a3 8f 19 9b f4 8e 3d  9c 89 a4 54 6b df 18 bd  |.......=...Tk...|
+mok.c:1337:import_one_mok_state() 00000328  f2 d1 f0 d2 c3 ea be 96  63 65 bf 4c 15 4d 8b 49  |........ce.L.M.I|
+mok.c:1337:import_one_mok_state() 00000338  12 d7 25 76 b7 c8 cc ab  37 87 05 b6 94 d6 55 bb  |..%v....7.....U.|
+mok.c:1337:import_one_mok_state() 00000348  f7 c1 a3 02 03 01 00 01  a3 63 30 61 30 1d 06 03  |.........c0a0...|
+mok.c:1337:import_one_mok_state() 00000358  55 1d 0e 04 16 04 14 e8  79 f9 3c 2a 06 e9 8a 07  |U.......y.<*....|
+mok.c:1337:import_one_mok_state() 00000368  59 0c 13 31 22 6a 90 b3  3d 39 8d 30 1f 06 03 55  |Y..1"j..=9.0...U|
+mok.c:1337:import_one_mok_state() 00000378  1d 23 04 18 30 16 80 14  e8 79 f9 3c 2a 06 e9 8a  |.#..0....y.<*...|
+mok.c:1337:import_one_mok_state() 00000388  07 59 0c 13 31 22 6a 90  b3 3d 39 8d 30 0f 06 03  |.Y..1"j..=9.0...|
+mok.c:1337:import_one_mok_state() 00000398  55 1d 13 01 01 ff 04 05  30 03 01 01 ff 30 0e 06  |U.......0....0..|
+mok.c:1337:import_one_mok_state() 000003A8  03 55 1d 0f 01 01 ff 04  04 03 02 01 86 30 0d 06  |.U...........0..|
+mok.c:1337:import_one_mok_state() 000003B8  09 2a 86 48 86 f7 0d 01  01 0b 05 00 03 82 02 01  |.*.H............|
+mok.c:1337:import_one_mok_state() 000003C8  00 01 bd 3f 20 e6 a0 85  1f a4 4f 9b e7 fb 77 4e  |...? .....O...wN|
+mok.c:1337:import_one_mok_state() 000003D8  4e 9e ba f9 7d e0 a0 15  38 3c 2f 44 50 9c 44 ce  |N...}...8</DP.D.|
+mok.c:1337:import_one_mok_state() 000003E8  7d 27 a5 35 eb 81 a3 91  fc 8f 7c d0 d8 6e bd ae  |}'.5......|..n..|
+mok.c:1337:import_one_mok_state() 000003F8  63 af e5 0d 63 8f 2a 54  17 2a 7c 97 17 76 7a e9  |c...c.*T.*|..vz.|
+mok.c:1337:import_one_mok_state() 00000408  dc df 9f e0 0e 5d 10 50  b8 df e1 dd fe 69 86 1a  |.....].P.....i..|
+mok.c:1337:import_one_mok_state() 00000418  50 49 ed a7 b3 6f bd 2c  d2 bc 88 7c d5 23 05 9a  |PI...o.,...|.#..|
+mok.c:1337:import_one_mok_state() 00000428  d7 b1 17 1e c8 bd 8f be  37 98 78 4a 9c 4a 14 76  |........7.xJ.J.v|
+mok.c:1337:import_one_mok_state() 00000438  90 e1 9a 29 f2 37 c8 c7  3f ec dc 00 89 f8 6d 3e  |...).7..?.....m>|
+mok.c:1337:import_one_mok_state() 00000448  47 b8 e8 87 de e6 24 6c  a1 d7 75 06 df 0e 18 cf  |G.....$l..u.....|
+mok.c:1337:import_one_mok_state() 00000458  05 45 10 8c 99 c7 ed 7c  95 23 34 2c 07 15 1a 95  |.E.....|.#4,....|
+mok.c:1337:import_one_mok_state() 00000468  d6 95 2f 6f 9a d6 7c 2d  20 89 b3 d7 02 fe c2 96  |../o..|- .......|
+mok.c:1337:import_one_mok_state() 00000478  d8 15 cb 2b ee 2b fa 3c  09 7f e1 de 70 d8 1f ff  |...+.+.<....p...|
+mok.c:1337:import_one_mok_state() 00000488  1c 07 58 12 64 28 96 d3  2a bb cd 60 86 30 00 ea  |..X.d(..*..`.0..|
+mok.c:1337:import_one_mok_state() 00000498  8c f5 bf 57 94 8d 8d 05  33 f6 4d c5 43 8f 0b 7f  |...W....3.M.C...|
+mok.c:1337:import_one_mok_state() 000004A8  a3 a3 2d 8f 1a d5 b8 4e  54 a0 5b 92 7a 35 6b 65  |..-....NT.[.z5ke|
+mok.c:1337:import_one_mok_state() 000004B8  31 9c 28 13 05 c3 b7 87  7f 57 76 ae af 95 b9 26  |1.(......Wv....&|
+mok.c:1337:import_one_mok_state() 000004C8  61 70 f3 95 ec b0 8a e4  27 cf f7 08 f8 cb 8b 4f  |ap......'......O|
+mok.c:1337:import_one_mok_state() 000004D8  7d 4c 72 b3 ad f0 d8 e7  9d a5 e3 42 09 00 19 82  |}Lr........B....|
+mok.c:1337:import_one_mok_state() 000004E8  f8 89 94 11 9e a6 0d f8  e1 2c 66 85 6f 14 a7 63  |.........,f.o..c|
+mok.c:1337:import_one_mok_state() 000004F8  7d a2 31 89 89 93 4b 2f  7f 72 15 85 2f 7e af f1  |}.1...K/.r../~..|
+mok.c:1337:import_one_mok_state() 00000508  95 f8 7e cc 00 80 68 b3  3f f4 27 3e fd ca f6 7d  |..~...h.?.'>...}|
+mok.c:1337:import_one_mok_state() 00000518  8a 52 b7 7f b3 8e 33 2e  b0 00 4a c5 37 d0 d8 98  |.R....3...J.7...|
+mok.c:1337:import_one_mok_state() 00000528  43 f8 f0 c7 a0 6d da 53  c6 91 79 de 58 99 e8 f6  |C....m.S..y.X...|
+mok.c:1337:import_one_mok_state() 00000538  3a 35 bd fb 15 eb 12 4d  63 b4 ba 87 1f b8 03 a9  |:5.....Mc.......|
+mok.c:1337:import_one_mok_state() 00000548  90 99 e3 e8 34 4c 92 44  4b 0a 47 05 a5 b6 9f 41  |....4L.DK.G....A|
+mok.c:1337:import_one_mok_state() 00000558  ed d2 85 6e ab 7a eb 4a  e5 c9 8b f9 f1 e1 8f 22  |...n.z.J......."|
+mok.c:1337:import_one_mok_state() 00000568  da 7e 52 27 e7 e7 46 6f  dd de e2 d5 83 2d a7 c6  |.~R'..Fo.....-..|
+mok.c:1337:import_one_mok_state() 00000578  0b 2b 0e 01 fd bb bd 28  bd 10 32 4d fc 76 f2 90  |.+.....(..2M.v..|
+mok.c:1337:import_one_mok_state() 00000588  ad 18 bd 23 5d e9 27 b2  7d 01 14 8d c0 3c 32 45  |...#].'.}....<2E|
+mok.c:1337:import_one_mok_state() 00000598  7b a4 7a 97 8b da d3 9b  64 30 31 d9 12 96 22 d6  |{.z.....d01...".|
+mok.c:1337:import_one_mok_state() 000005A8  4d 9a 4e 5e a3 00 5a 95  60 0c ae f1 26 41 a0 92  |M.N^..Z.`...&A..|
+mok.c:1337:import_one_mok_state() 000005B8  fc ca c5 f2 15 fe 4d 62  f0 99 f8 cc 1f b8 23 b3  |......Mb......#.|
+mok.c:1337:import_one_mok_state() 000005C8  31 XX XX XX XX XX XX XX  XX XX XX XX XX XX XX XX  |1|
+variables.c:28:fill_esl() fill_esl: first_sig=0x0, data_len=1453
+mok.c:954:mirror_one_mok_variable() FullDataSize:1481 FullData:0x0
+mok.c:990:mirror_one_mok_variable() v->name:"MokList" v->rtname:"MokListRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:1481 v->data:0x3D134018
+mok.c:992:mirror_one_mok_variable() FullDataSize:1481 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:2962 FullData:0x0
+mok.c:1018:mirror_one_mok_variable() FullDataSize:2962 FullData:0x0 allocating FullData
+mok.c:1039:mirror_one_mok_variable() FullDataSize:2962 FullData:0x3D130018 p:0x3D130018 pos:0
+variables.c:28:fill_esl() fill_esl: first_sig=0x3D12F018, data_len=1453
+mok.c:1068:mirror_one_mok_variable() FullDataSize:2962 FullData:0x3D130018 p:0x3D1305E1 pos:1481
+mok.c:1081:mirror_one_mok_variable() FullDataSize:2962 FullData:0x3D130018 p:0x3D1305E1 pos:1481
+mok.c:1109:mirror_one_mok_variable() FullDataSize:2962 FullData:0x3D130018 p:0x3D1305E1 pos:1481
+mok.c:1115:mirror_one_mok_variable() FullDataSize:2962 FullData:0x3D130018 p:0x3D130BAA pos:2962
+mok.c:1138:mirror_one_mok_variable() FullDataSize:2962 FullData:0x3D130018 p:0x3D130BAA pos:2962
+mok.c:1142:mirror_one_mok_variable() calling mirror_mok_db("MokListRT",  datasz=2962)
+mok.c:44:is_apple_firmware_vendor() FirmwareVendor: "Debian distribution of EDK II"
+mok.c:613:get_max_var_sz() calling RT->QueryVariableInfo() at 0x3EACE158
+mok.c:629:get_max_var_sz() max_var_sz:3FFC4 remaining_sz:7E9E4 max_storage_sz:7FFE4
+mok.c:1147:mirror_one_mok_variable() mirror_mok_db("MokListRT",  datasz=2962) returned Success
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokListX"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokListX".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  26 16 c4 c1 4c 50 92 40  XXXXXXXX|&...LP.@|
+mok.c:1337:import_one_mok_state() 00000008  ac a9 41 f9 36 93 43 28  4c 00 00 00 00 00 00 00  |..A.6.C(L.......|
+mok.c:1337:import_one_mok_state() 00000018  30 00 00 00 50 ab 5d 60  46 e0 00 43 ab b6 3d d8  |0...P.]`F..C..=.|
+mok.c:1337:import_one_mok_state() 00000028  10 dd 8b 23 00 00 00 00  00 00 00 00 00 00 00 00  |...#............|
+mok.c:1337:import_one_mok_state() 00000038  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+mok.c:1337:import_one_mok_state() 00000048  00 00 00 00 XX XX XX XX  XX XX XX XX XX XX XX XX  |....|
+mok.c:959:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:990:mirror_one_mok_variable() v->name:"MokListX" v->rtname:"MokListXRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:76 v->data:0x3D136E18
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:76 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136E18 p:0x3D136E64 pos:76
+mok.c:1039:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136E18 p:0x3D136E64 pos:76
+mok.c:1073:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136E18 p:0x3D136E64 pos:76
+mok.c:1081:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136E18 p:0x3D136E64 pos:76
+mok.c:1138:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136E18 p:0x3D136E64 pos:76
+mok.c:1142:mirror_one_mok_variable() calling mirror_mok_db("MokListXRT",  datasz=76)
+mok.c:44:is_apple_firmware_vendor() FirmwareVendor: "Debian distribution of EDK II"
+mok.c:613:get_max_var_sz() calling RT->QueryVariableInfo() at 0x3EACE158
+mok.c:629:get_max_var_sz() max_var_sz:3FFC4 remaining_sz:7E9E4 max_storage_sz:7FFE4
+mok.c:1147:mirror_one_mok_variable() mirror_mok_db("MokListXRT",  datasz=76) returned Success
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokSBState"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokSBState".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"MokSBState" v->rtname:"MokSBStateRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokDBState"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokDBState".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"MokDBState" v->rtname:"MokIgnoreDB"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "SbatLevel"
+mok.c:1335:import_one_mok_state() maybe mirroring "SbatLevel".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  73 62 61 74 2c 31 2c 32  XXXXXXXX|sbat,1,2|
+mok.c:1337:import_one_mok_state() 00000008  30 32 34 30 34 30 39 30  30 0a 73 68 69 6d 2c 34  |024040900.shim,4|
+mok.c:1337:import_one_mok_state() 00000018  0a 67 72 75 62 2c 34 0a  67 72 75 62 2e 70 65 69  |.grub,4.grub.pei|
+mok.c:1337:import_one_mok_state() 00000028  6d 61 67 65 2c 32 0a XX  XX XX XX XX XX XX XX XX  |mage,2.|
+mok.c:990:mirror_one_mok_variable() v->name:"SbatLevel" v->rtname:"SbatLevelRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:47 v->data:0x3D136018
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:47 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:47 FullData:0x3D136018 p:0x3D136047 pos:47
+mok.c:1039:mirror_one_mok_variable() FullDataSize:47 FullData:0x3D136018 p:0x3D136047 pos:47
+mok.c:1138:mirror_one_mok_variable() FullDataSize:47 FullData:0x3D136018 p:0x3D136047 pos:47
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokListTrusted"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokListTrusted".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  01 XX XX XX XX XX XX XX  XXXXXXXX|.|
+mok.c:990:mirror_one_mok_variable() v->name:"MokListTrusted" v->rtname:"MokListTrustedRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:1 v->data:0x3D136E98
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:1 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136E98 p:0x3D136E99 pos:1
+mok.c:1039:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136E98 p:0x3D136E99 pos:1
+mok.c:1138:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136E98 p:0x3D136E99 pos:1
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "MokPolicy"
+mok.c:1335:import_one_mok_state() maybe mirroring "MokPolicy".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"MokPolicy" v->rtname:"MokPolicyRT"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "HSIStatus"
+mok.c:1335:import_one_mok_state() maybe mirroring "HSIStatus".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  68 65 61 70 2d 69 73 2d  XXXXXXXX|heap-is-|
+mok.c:1337:import_one_mok_state() 00000008  65 78 65 63 75 74 61 62  6c 65 3a 20 31 0a 73 74  |executable: 1.st|
+mok.c:1337:import_one_mok_state() 00000018  61 63 6b 2d 69 73 2d 65  78 65 63 75 74 61 62 6c  |ack-is-executabl|
+mok.c:1337:import_one_mok_state() 00000028  65 3a 20 31 0a 72 6f 2d  73 65 63 74 69 6f 6e 73  |e: 1.ro-sections|
+mok.c:1337:import_one_mok_state() 00000038  2d 61 72 65 2d 77 72 69  74 61 62 6c 65 3a 20 31  |-are-writable: 1|
+mok.c:1337:import_one_mok_state() 00000048  0a 68 61 73 2d 6d 65 6d  6f 72 79 2d 61 74 74 72  |.has-memory-attr|
+mok.c:1337:import_one_mok_state() 00000058  69 62 75 74 65 2d 70 72  6f 74 6f 63 6f 6c 3a 20  |ibute-protocol: |
+mok.c:1337:import_one_mok_state() 00000068  31 0a 68 61 73 2d 64 78  65 2d 73 65 72 76 69 63  |1.has-dxe-servic|
+mok.c:1337:import_one_mok_state() 00000078  65 73 2d 74 61 62 6c 65  3a 20 31 0a 68 61 73 2d  |es-table: 1.has-|
+mok.c:1337:import_one_mok_state() 00000088  67 65 74 2d 6d 65 6d 6f  72 79 2d 73 70 61 63 65  |get-memory-space|
+mok.c:1337:import_one_mok_state() 00000098  2d 64 65 73 63 72 69 70  74 6f 72 3a 20 31 0a 68  |-descriptor: 1.h|
+mok.c:1337:import_one_mok_state() 000000A8  61 73 2d 73 65 74 2d 6d  65 6d 6f 72 79 2d 73 70  |as-set-memory-sp|
+mok.c:1337:import_one_mok_state() 000000B8  61 63 65 2d 61 74 74 72  69 62 75 74 65 73 3a 20  |ace-attributes: |
+mok.c:1337:import_one_mok_state() 000000C8  31 0a 73 68 69 6d 2d 68  61 73 2d 6e 78 2d 63 6f  |1.shim-has-nx-co|
+mok.c:1337:import_one_mok_state() 000000D8  6d 70 61 74 2d 73 65 74  3a 20 31 0a 00 XX XX XX  |mpat-set: 1..|
+mok.c:990:mirror_one_mok_variable() v->name:"HSIStatus" v->rtname:"HSIStatus"
+mok.c:991:mirror_one_mok_variable() v->data_size:229 v->data:0x3D133A98
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:229 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:229 FullData:0x3D133A98 p:0x3D133B7D pos:229
+mok.c:1039:mirror_one_mok_variable() FullDataSize:229 FullData:0x3D133A98 p:0x3D133B7D pos:229
+mok.c:1138:mirror_one_mok_variable() FullDataSize:229 FullData:0x3D133A98 p:0x3D133B7D pos:229
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "AuditMode"
+mok.c:1314:import_one_mok_state() Couldn't get variable "AuditMode" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "AuditMode".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"AuditMode" v->rtname:"AuditMode"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "BootOrder"
+mok.c:1335:import_one_mok_state() maybe mirroring "BootOrder".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  00 00 01 00 XX XX XX XX  XXXXXXXX|....|
+mok.c:990:mirror_one_mok_variable() v->name:"BootOrder" v->rtname:"BootOrder"
+mok.c:991:mirror_one_mok_variable() v->data_size:4 v->data:0x3D136D18
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:4 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:4 FullData:0x3D136D18 p:0x3D136D1C pos:4
+mok.c:1039:mirror_one_mok_variable() FullDataSize:4 FullData:0x3D136D18 p:0x3D136D1C pos:4
+mok.c:1138:mirror_one_mok_variable() FullDataSize:4 FullData:0x3D136D18 p:0x3D136D1C pos:4
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "BootCurrent"
+mok.c:1335:import_one_mok_state() maybe mirroring "BootCurrent".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  01 00 XX XX XX XX XX XX  XXXXXXXX|..|
+mok.c:990:mirror_one_mok_variable() v->name:"BootCurrent" v->rtname:"BootCurrent"
+mok.c:991:mirror_one_mok_variable() v->data_size:2 v->data:0x3D136D98
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:2 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136D98 p:0x3D136D9A pos:2
+mok.c:1039:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136D98 p:0x3D136D9A pos:2
+mok.c:1138:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136D98 p:0x3D136D9A pos:2
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "BootNext"
+mok.c:1314:import_one_mok_state() Couldn't get variable "BootNext" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "BootNext".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"BootNext" v->rtname:"BootNext"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0000"
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0000".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  09 01 00 00 2c 00 55 00  XXXXXXXX|....,.U.|
+mok.c:1337:import_one_mok_state() 00000008  69 00 41 00 70 00 70 00  00 00 04 07 14 00 c9 bd  |i.A.p.p.........|
+mok.c:1337:import_one_mok_state() 00000018  b8 7c eb f8 34 4f aa ea  3e e4 af 65 16 a1 04 06  |.|..4O..>..e....|
+mok.c:1337:import_one_mok_state() 00000028  14 00 21 aa 2c 46 14 76  03 45 83 6e 8a b6 f4 66  |..!.,F.v.E.n...f|
+mok.c:1337:import_one_mok_state() 00000038  23 31 7f ff 04 00 XX XX  XX XX XX XX XX XX XX XX  |#1....|
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0000" v->rtname:"Boot0000"
+mok.c:991:mirror_one_mok_variable() v->data_size:62 v->data:0x3D136218
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:62 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:62 FullData:0x3D136218 p:0x3D136256 pos:62
+mok.c:1039:mirror_one_mok_variable() FullDataSize:62 FullData:0x3D136218 p:0x3D136256 pos:62
+mok.c:1138:mirror_one_mok_variable() FullDataSize:62 FullData:0x3D136218 p:0x3D136256 pos:62
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0001"
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0001".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  01 00 00 00 16 00 55 00  XXXXXXXX|......U.|
+mok.c:1337:import_one_mok_state() 00000008  45 00 46 00 49 00 20 00  4e 00 6f 00 6e 00 2d 00  |E.F.I. .N.o.n.-.|
+mok.c:1337:import_one_mok_state() 00000018  42 00 6c 00 6f 00 63 00  6b 00 20 00 42 00 6f 00  |B.l.o.c.k. .B.o.|
+mok.c:1337:import_one_mok_state() 00000028  6f 00 74 00 20 00 44 00  65 00 76 00 69 00 63 00  |o.t. .D.e.v.i.c.|
+mok.c:1337:import_one_mok_state() 00000038  65 00 00 00 02 01 0c 00  d0 41 03 0a 00 00 00 00  |e........A......|
+mok.c:1337:import_one_mok_state() 00000048  01 01 06 00 00 02 7f ff  04 00 4e ac 08 81 11 9f  |..........N.....|
+mok.c:1337:import_one_mok_state() 00000058  59 4d 85 0e e2 1a 52 2c  59 b2 XX XX XX XX XX XX  |YM....R,Y.|
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0001" v->rtname:"Boot0001"
+mok.c:991:mirror_one_mok_variable() v->data_size:98 v->data:0x3D136998
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:98 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:98 FullData:0x3D136998 p:0x3D1369FA pos:98
+mok.c:1039:mirror_one_mok_variable() FullDataSize:98 FullData:0x3D136998 p:0x3D1369FA pos:98
+mok.c:1138:mirror_one_mok_variable() FullDataSize:98 FullData:0x3D136998 p:0x3D1369FA pos:98
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0002"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0002" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0002".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0002" v->rtname:"Boot0002"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0003"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0003" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0003".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0003" v->rtname:"Boot0003"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0004"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0004" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0004".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0004" v->rtname:"Boot0004"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0005"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0005" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0005".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0005" v->rtname:"Boot0005"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Boot0006"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Boot0006" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Boot0006".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Boot0006" v->rtname:"Boot0006"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "DeployedMode"
+mok.c:1314:import_one_mok_state() Couldn't get variable "DeployedMode" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "DeployedMode".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"DeployedMode" v->rtname:"DeployedMode"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "SecureBoot"
+mok.c:1335:import_one_mok_state() maybe mirroring "SecureBoot".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  01 XX XX XX XX XX XX XX  XXXXXXXX|.|
+mok.c:990:mirror_one_mok_variable() v->name:"SecureBoot" v->rtname:"SecureBoot"
+mok.c:991:mirror_one_mok_variable() v->data_size:1 v->data:0x3D136298
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:1 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136298 p:0x3D136299 pos:1
+mok.c:1039:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136298 p:0x3D136299 pos:1
+mok.c:1138:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136298 p:0x3D136299 pos:1
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "SetupMode"
+mok.c:1335:import_one_mok_state() maybe mirroring "SetupMode".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  00 XX XX XX XX XX XX XX  XXXXXXXX|.|
+mok.c:990:mirror_one_mok_variable() v->name:"SetupMode" v->rtname:"SetupMode"
+mok.c:991:mirror_one_mok_variable() v->data_size:1 v->data:0x3D136318
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:1 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136318 p:0x3D136319 pos:1
+mok.c:1039:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136318 p:0x3D136319 pos:1
+mok.c:1138:mirror_one_mok_variable() FullDataSize:1 FullData:0x3D136318 p:0x3D136319 pos:1
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "SignatureSupport"
+mok.c:1335:import_one_mok_state() maybe mirroring "SignatureSupport".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  12 a5 6c 82 10 cf c9 4a  XXXXXXXX|..l....J|
+mok.c:1337:import_one_mok_state() 00000008  b1 87 be 01 49 66 31 bd  26 16 c4 c1 4c 50 92 40  |....If1.&...LP.@|
+mok.c:1337:import_one_mok_state() 00000018  ac a9 41 f9 36 93 43 28  07 53 3e ff d0 9f c9 48  |..A.6.C(.S>....H|
+mok.c:1337:import_one_mok_state() 00000028  85 f1 8a d5 6c 70 1e 01  ae 0f 3e 09 c4 a6 50 4f  |....lp....>...PO|
+mok.c:1337:import_one_mok_state() 00000038  9f 1b d4 1e 2b 89 c1 9a  e8 66 57 3c 9c 26 34 4e  |....+....fW<.&4N|
+mok.c:1337:import_one_mok_state() 00000048  aa 14 ed 77 6e 85 b3 b6  a1 59 c0 a5 e4 94 a7 4a  |...wn....Y.....J|
+mok.c:1337:import_one_mok_state() 00000058  87 b5 ab 15 5c 2b f0 72  XX XX XX XX XX XX XX XX  |....\+.r|
+mok.c:990:mirror_one_mok_variable() v->name:"SignatureSupport" v->rtname:"SignatureSupport"
+mok.c:991:mirror_one_mok_variable() v->data_size:96 v->data:0x3D136818
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:96 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:96 FullData:0x3D136818 p:0x3D136878 pos:96
+mok.c:1039:mirror_one_mok_variable() FullDataSize:96 FullData:0x3D136818 p:0x3D136878 pos:96
+mok.c:1138:mirror_one_mok_variable() FullDataSize:96 FullData:0x3D136818 p:0x3D136878 pos:96
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Timeout"
+mok.c:1335:import_one_mok_state() maybe mirroring "Timeout".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  00 00 XX XX XX XX XX XX  XXXXXXXX|..|
+mok.c:990:mirror_one_mok_variable() v->name:"Timeout" v->rtname:"Timeout"
+mok.c:991:mirror_one_mok_variable() v->data_size:2 v->data:0x3D136918
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:2 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136918 p:0x3D13691A pos:2
+mok.c:1039:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136918 p:0x3D13691A pos:2
+mok.c:1138:mirror_one_mok_variable() FullDataSize:2 FullData:0x3D136918 p:0x3D13691A pos:2
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "PK"
+mok.c:1335:import_one_mok_state() maybe mirroring "PK".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  a1 59 c0 a5 e4 94 a7 4a  XXXXXXXX|.Y.....J|
+mok.c:1337:import_one_mok_state() 00000008  87 b5 ab 15 5c 2b f0 72  93 03 00 00 00 00 00 00  |....\+.r........|
+mok.c:1337:import_one_mok_state() 00000018  77 03 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |w...............|
+mok.c:1337:import_one_mok_state() 00000028  00 00 00 00 30 82 03 63  30 82 02 4b a0 03 02 01  |....0..c0..K....|
+mok.c:1337:import_one_mok_state() 00000038  02 02 14 4a ca 9a 65 af  11 f2 a6 43 52 af 8a 5c  |...J..e....CR..\|
+mok.c:1337:import_one_mok_state() 00000048  f3 d6 d1 03 80 51 42 30  0d 06 09 2a 86 48 86 f7  |.....QB0...*.H..|
+mok.c:1337:import_one_mok_state() 00000058  0d 01 01 0b 05 00 30 39  31 11 30 0f 06 03 55 04  |......091.0...U.|
+mok.c:1337:import_one_mok_state() 00000068  03 0c 08 50 52 4f 42 45  20 50 4b 31 24 30 22 06  |...PROBE PK1$0".|
+mok.c:1337:import_one_mok_state() 00000078  03 55 04 0a 0c 1b 50 52  4f 42 45 20 4f 4e 4c 59  |.U....PROBE ONLY|
+mok.c:1337:import_one_mok_state() 00000088  20 6e 6f 74 20 66 6f 72  20 70 72 6f 64 75 63 74  | not for product|
+mok.c:1337:import_one_mok_state() 00000098  73 30 1e 17 0d 32 36 31  32 31 35 30 37 35 39 35  |s0...26121507595|
+mok.c:1337:import_one_mok_state() 000000A8  38 5a 17 0d 33 36 31 32  31 32 30 37 35 39 35 38  |8Z..361212075958|
+mok.c:1337:import_one_mok_state() 000000B8  5a 30 39 31 11 30 0f 06  03 55 04 03 0c 08 50 52  |Z091.0...U....PR|
+mok.c:1337:import_one_mok_state() 000000C8  4f 42 45 20 50 4b 31 24  30 22 06 03 55 04 0a 0c  |OBE PK1$0"..U...|
+mok.c:1337:import_one_mok_state() 000000D8  1b 50 52 4f 42 45 20 4f  4e 4c 59 20 6e 6f 74 20  |.PROBE ONLY not |
+mok.c:1337:import_one_mok_state() 000000E8  66 6f 72 20 70 72 6f 64  75 63 74 73 30 82 01 22  |for products0.."|
+mok.c:1337:import_one_mok_state() 000000F8  30 0d 06 09 2a 86 48 86  f7 0d 01 01 01 05 00 03  |0...*.H.........|
+mok.c:1337:import_one_mok_state() 00000108  82 01 0f 00 30 82 01 0a  02 82 01 01 00 da 86 29  |....0..........)|
+mok.c:1337:import_one_mok_state() 00000118  b4 00 dc 98 4c 3d d9 d0  d1 66 47 1f bf 64 fb 93  |....L=...fG..d..|
+mok.c:1337:import_one_mok_state() 00000128  43 25 6a 66 56 10 6e c9  9b b6 bd ad 9a e3 f5 3c  |C%jfV.n........<|
+mok.c:1337:import_one_mok_state() 00000138  09 3f 2e 7c 1b 42 c9 5d  6f 86 ca 65 e6 95 e9 dd  |.?.|.B.]o..e....|
+mok.c:1337:import_one_mok_state() 00000148  1a 90 e9 29 b0 8e 63 71  75 c7 ae 39 20 27 20 18  |...)..cqu..9 ' .|
+mok.c:1337:import_one_mok_state() 00000158  9d b1 29 1b 34 4c fe 88  da 17 58 27 9d 9f e3 97  |..).4L....X'....|
+mok.c:1337:import_one_mok_state() 00000168  6e 51 f2 70 34 e3 70 c2  13 20 4b 65 42 db 04 04  |nQ.p4.p.. KeB...|
+mok.c:1337:import_one_mok_state() 00000178  0e 98 8d 19 bf 33 e9 e0  35 2a 81 27 99 73 40 f3  |.....3..5*.'.s@.|
+mok.c:1337:import_one_mok_state() 00000188  b5 f1 dc 8b 56 f1 1c 8f  b6 32 01 39 a0 cc 56 cf  |....V....2.9..V.|
+mok.c:1337:import_one_mok_state() 00000198  78 b3 07 7f 4e 9f ff 26  ea ae ea 82 6e 9f ad ab  |x...N..&....n...|
+mok.c:1337:import_one_mok_state() 000001A8  d3 0c ac db db ee fa e3  45 65 1c 14 07 89 9d e5  |........Ee......|
+mok.c:1337:import_one_mok_state() 000001B8  96 2a d8 40 07 29 6c 3f  ec 7c 83 a1 36 3e 20 f3  |.*.@.)l?.|..6> .|
+mok.c:1337:import_one_mok_state() 000001C8  a5 08 1a 7a 8d 90 22 3e  a7 a8 55 5e 24 22 8e 57  |...z..">..U^$".W|
+mok.c:1337:import_one_mok_state() 000001D8  29 bc 4d f0 97 28 a1 d6  fd 64 1b 4b 51 4c bc f4  |).M..(...d.KQL..|
+mok.c:1337:import_one_mok_state() 000001E8  b8 8e 24 2a fc 0f f8 69  3a 32 0e 60 b3 00 ff 7f  |..$*...i:2.`....|
+mok.c:1337:import_one_mok_state() 000001F8  e0 d9 0a 6e 38 52 98 7c  6f 17 63 72 d2 6f a7 a2  |...n8R.|o.cr.o..|
+mok.c:1337:import_one_mok_state() 00000208  f5 c1 1c 31 31 7e 7a e0  c7 bf dd a7 bf 02 03 01  |...11~z.........|
+mok.c:1337:import_one_mok_state() 00000218  00 01 a3 63 30 61 30 1d  06 03 55 1d 0e 04 16 04  |...c0a0...U.....|
+mok.c:1337:import_one_mok_state() 00000228  14 17 de d4 c1 7f 13 d0  b1 1c 55 7d 59 e1 5b fc  |..........U}Y.[.|
+mok.c:1337:import_one_mok_state() 00000238  0f ff 1d 21 bb 30 1f 06  03 55 1d 23 04 18 30 16  |...!.0...U.#..0.|
+mok.c:1337:import_one_mok_state() 00000248  80 14 17 de d4 c1 7f 13  d0 b1 1c 55 7d 59 e1 5b  |...........U}Y.[|
+mok.c:1337:import_one_mok_state() 00000258  fc 0f ff 1d 21 bb 30 0f  06 03 55 1d 13 01 01 ff  |....!.0...U.....|
+mok.c:1337:import_one_mok_state() 00000268  04 05 30 03 01 01 ff 30  0e 06 03 55 1d 0f 01 01  |..0....0...U....|
+mok.c:1337:import_one_mok_state() 00000278  ff 04 04 03 02 01 86 30  0d 06 09 2a 86 48 86 f7  |.......0...*.H..|
+mok.c:1337:import_one_mok_state() 00000288  0d 01 01 0b 05 00 03 82  01 01 00 7f 5e d5 cf e0  |............^...|
+mok.c:1337:import_one_mok_state() 00000298  31 b8 84 90 82 fb f9 1b  49 41 03 18 8c 0b d5 bb  |1.......IA......|
+mok.c:1337:import_one_mok_state() 000002A8  25 40 19 54 b1 59 17 d2  8c fa bd 0b cc e4 41 31  |%@.T.Y........A1|
+mok.c:1337:import_one_mok_state() 000002B8  8b 29 6c c3 19 67 08 40  76 f9 b7 db 17 f7 3d 70  |.)l..g.@v.....=p|
+mok.c:1337:import_one_mok_state() 000002C8  2e a5 02 82 d9 9d f3 21  ae 9d 9c cb 30 f9 2d e6  |.......!....0.-.|
+mok.c:1337:import_one_mok_state() 000002D8  85 ca 28 49 f1 45 31 75  18 a9 fb 15 05 38 cb 7b  |..(I.E1u.....8.{|
+mok.c:1337:import_one_mok_state() 000002E8  8f 2c dd c0 9f 5a 6b d2  9a d7 33 ce 4c d4 d8 9f  |.,...Zk...3.L...|
+mok.c:1337:import_one_mok_state() 000002F8  85 0c f4 c5 e5 cf 1f af  d1 f6 ef 02 b6 d0 8c 9c  |................|
+mok.c:1337:import_one_mok_state() 00000308  5e 3e 04 3f 86 16 71 50  8d f3 93 3c 9b 65 0b 9a  |^>.?..qP...<.e..|
+mok.c:1337:import_one_mok_state() 00000318  7c be 87 e3 15 64 a4 91  61 41 75 ba aa ca 23 cd  ||....d..aAu...#.|
+mok.c:1337:import_one_mok_state() 00000328  ed 0a cb 32 61 63 2b 49  3c e0 ec 8c 43 95 10 4c  |...2ac+I<...C..L|
+mok.c:1337:import_one_mok_state() 00000338  04 b0 35 14 d0 84 34 68  bb 86 ce fa 48 c2 05 b6  |..5...4h....H...|
+mok.c:1337:import_one_mok_state() 00000348  80 4a eb 61 e5 a1 8a b0  ba 3a 78 83 f2 d3 93 04  |.J.a.....:x.....|
+mok.c:1337:import_one_mok_state() 00000358  13 ea 50 0e de f6 b0 87  e2 bb 19 bd 98 22 dc b0  |..P.........."..|
+mok.c:1337:import_one_mok_state() 00000368  b4 2e cc 39 c5 fa 12 64  7b 7a 47 e0 03 e7 f6 e7  |...9...d{zG.....|
+mok.c:1337:import_one_mok_state() 00000378  b3 ac f1 75 6d af f3 3c  d8 42 5c 5a 5a c6 ac 9a  |...um..<.B\ZZ...|
+mok.c:1337:import_one_mok_state() 00000388  f4 f9 0e 46 72 2d b6 a2  f9 2e f4 XX XX XX XX XX  |...Fr-.....|
+mok.c:990:mirror_one_mok_variable() v->name:"PK" v->rtname:"PK"
+mok.c:991:mirror_one_mok_variable() v->data_size:915 v->data:0x3D133018
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:915 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:915 FullData:0x3D133018 p:0x3D1333AB pos:915
+mok.c:1039:mirror_one_mok_variable() FullDataSize:915 FullData:0x3D133018 p:0x3D1333AB pos:915
+mok.c:1138:mirror_one_mok_variable() FullDataSize:915 FullData:0x3D133018 p:0x3D1333AB pos:915
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "KEK"
+mok.c:1335:import_one_mok_state() maybe mirroring "KEK".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  a1 59 c0 a5 e4 94 a7 4a  XXXXXXXX|.Y.....J|
+mok.c:1337:import_one_mok_state() 00000008  87 b5 ab 15 5c 2b f0 72  95 03 00 00 00 00 00 00  |....\+.r........|
+mok.c:1337:import_one_mok_state() 00000018  79 03 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |y...............|
+mok.c:1337:import_one_mok_state() 00000028  00 00 00 00 30 82 03 65  30 82 02 4d a0 03 02 01  |....0..e0..M....|
+mok.c:1337:import_one_mok_state() 00000038  02 02 14 5c 7c 3c e5 c6  af ca 99 d1 b2 0e 7c 66  |...\|<........|f|
+mok.c:1337:import_one_mok_state() 00000048  e3 94 10 86 a5 52 90 30  0d 06 09 2a 86 48 86 f7  |.....R.0...*.H..|
+mok.c:1337:import_one_mok_state() 00000058  0d 01 01 0b 05 00 30 3a  31 12 30 10 06 03 55 04  |......0:1.0...U.|
+mok.c:1337:import_one_mok_state() 00000068  03 0c 09 50 52 4f 42 45  20 4b 45 4b 31 24 30 22  |...PROBE KEK1$0"|
+mok.c:1337:import_one_mok_state() 00000078  06 03 55 04 0a 0c 1b 50  52 4f 42 45 20 4f 4e 4c  |..U....PROBE ONL|
+mok.c:1337:import_one_mok_state() 00000088  59 20 6e 6f 74 20 66 6f  72 20 70 72 6f 64 75 63  |Y not for produc|
+mok.c:1337:import_one_mok_state() 00000098  74 73 30 1e 17 0d 32 36  31 32 31 35 30 37 35 39  |ts0...2612150759|
+mok.c:1337:import_one_mok_state() 000000A8  35 38 5a 17 0d 33 36 31  32 31 32 30 37 35 39 35  |58Z..36121207595|
+mok.c:1337:import_one_mok_state() 000000B8  38 5a 30 3a 31 12 30 10  06 03 55 04 03 0c 09 50  |8Z0:1.0...U....P|
+mok.c:1337:import_one_mok_state() 000000C8  52 4f 42 45 20 4b 45 4b  31 24 30 22 06 03 55 04  |ROBE KEK1$0"..U.|
+mok.c:1337:import_one_mok_state() 000000D8  0a 0c 1b 50 52 4f 42 45  20 4f 4e 4c 59 20 6e 6f  |...PROBE ONLY no|
+mok.c:1337:import_one_mok_state() 000000E8  74 20 66 6f 72 20 70 72  6f 64 75 63 74 73 30 82  |t for products0.|
+mok.c:1337:import_one_mok_state() 000000F8  01 22 30 0d 06 09 2a 86  48 86 f7 0d 01 01 01 05  |."0...*.H.......|
+mok.c:1337:import_one_mok_state() 00000108  00 03 82 01 0f 00 30 82  01 0a 02 82 01 01 00 9c  |......0.........|
+mok.c:1337:import_one_mok_state() 00000118  d0 d3 d8 db 47 67 59 55  5e f5 8b 21 5c bc 80 7d  |....GgYU^..!\..}|
+mok.c:1337:import_one_mok_state() 00000128  9d 0f a0 f8 3f f9 05 53  74 7b 80 1e 74 cf 34 77  |....?..St{..t.4w|
+mok.c:1337:import_one_mok_state() 00000138  b5 4a b6 67 38 1e 1e 28  c3 62 2a ac 3f 1d b8 da  |.J.g8..(.b*.?...|
+mok.c:1337:import_one_mok_state() 00000148  e1 a7 76 d4 76 52 7d bc  10 09 22 6f cb 17 72 1e  |..v.vR}..."o..r.|
+mok.c:1337:import_one_mok_state() 00000158  d7 7e 28 9d 2c 7e 95 9a  2d 0a d9 e4 fc 01 0a 2a  |.~(.,~..-......*|
+mok.c:1337:import_one_mok_state() 00000168  31 44 11 a4 15 e0 dc d5  4c b3 25 cc c7 59 2f ef  |1D......L.%..Y/.|
+mok.c:1337:import_one_mok_state() 00000178  18 22 95 39 03 ef fd 3a  7c 1e 53 9c 0e b8 fb 08  |.".9...:|.S.....|
+mok.c:1337:import_one_mok_state() 00000188  2c 3b 7d 21 a7 67 28 95  4c 0c ab 00 29 fd 2e 0f  |,;}!.g(.L...)...|
+mok.c:1337:import_one_mok_state() 00000198  54 ab 72 b6 6e 64 7d df  87 e3 6c 34 65 2f 8e d8  |T.r.nd}...l4e/..|
+mok.c:1337:import_one_mok_state() 000001A8  2f 89 59 d9 55 da f0 40  9a 58 a9 0c 4d d6 df 50  |/.Y.U..@.X..M..P|
+mok.c:1337:import_one_mok_state() 000001B8  b2 3e c2 84 3d 33 c4 0a  1e 8d 29 b0 18 d4 2c 19  |.>..=3....)...,.|
+mok.c:1337:import_one_mok_state() 000001C8  90 f8 25 0e d9 be f3 a9  bc f4 2f 9a 3b fa b1 26  |..%......./.;..&|
+mok.c:1337:import_one_mok_state() 000001D8  bd a7 18 f3 5e 5d c3 cf  ee f6 fb f5 d0 96 1d 20  |....^]......... |
+mok.c:1337:import_one_mok_state() 000001E8  f3 03 18 11 d9 a8 2a 01  01 5c 74 1b a5 ab f6 24  |......*..\t....$|
+mok.c:1337:import_one_mok_state() 000001F8  d0 bb d4 3a 0b 7d d7 4b  0b e3 dd 1a 56 35 f5 ff  |...:.}.K....V5..|
+mok.c:1337:import_one_mok_state() 00000208  ab 1c 14 4a c2 df 96 31  2f 91 40 e6 32 8f 63 02  |...J...1/.@.2.c.|
+mok.c:1337:import_one_mok_state() 00000218  03 01 00 01 a3 63 30 61  30 1d 06 03 55 1d 0e 04  |.....c0a0...U...|
+mok.c:1337:import_one_mok_state() 00000228  16 04 14 98 f0 2c 45 ca  bf f2 59 92 14 7a e1 bb  |.....,E...Y..z..|
+mok.c:1337:import_one_mok_state() 00000238  f4 e9 29 84 0d b1 f9 30  1f 06 03 55 1d 23 04 18  |..)....0...U.#..|
+mok.c:1337:import_one_mok_state() 00000248  30 16 80 14 98 f0 2c 45  ca bf f2 59 92 14 7a e1  |0.....,E...Y..z.|
+mok.c:1337:import_one_mok_state() 00000258  bb f4 e9 29 84 0d b1 f9  30 0f 06 03 55 1d 13 01  |...)....0...U...|
+mok.c:1337:import_one_mok_state() 00000268  01 ff 04 05 30 03 01 01  ff 30 0e 06 03 55 1d 0f  |....0....0...U..|
+mok.c:1337:import_one_mok_state() 00000278  01 01 ff 04 04 03 02 01  86 30 0d 06 09 2a 86 48  |.........0...*.H|
+mok.c:1337:import_one_mok_state() 00000288  86 f7 0d 01 01 0b 05 00  03 82 01 01 00 76 2c ce  |.............v,.|
+mok.c:1337:import_one_mok_state() 00000298  49 9f 89 22 fc 73 c5 81  c8 4e b5 d7 8e 78 88 84  |I..".s...N...x..|
+mok.c:1337:import_one_mok_state() 000002A8  55 05 cc 85 21 b3 a5 1e  ce f2 b1 56 81 31 24 b8  |U...!......V.1$.|
+mok.c:1337:import_one_mok_state() 000002B8  3a 1e ea ea 28 9e c5 3a  1b d1 7b a0 94 e3 94 ae  |:...(..:..{.....|
+mok.c:1337:import_one_mok_state() 000002C8  65 13 62 ec 60 b4 84 d1  ac ae 19 b5 8d e5 3a 74  |e.b.`.........:t|
+mok.c:1337:import_one_mok_state() 000002D8  3e f2 20 85 fd 3d 2a 95  9e ce 58 c2 2c 04 f5 02  |>. ..=*...X.,...|
+mok.c:1337:import_one_mok_state() 000002E8  9f bd 9b ff 09 20 54 41  98 51 87 6d 5b 2b 3c 95  |..... TA.Q.m[+<.|
+mok.c:1337:import_one_mok_state() 000002F8  4b 0a d1 a6 15 65 02 a5  31 7a 1f 05 a1 f4 57 2d  |K....e..1z....W-|
+mok.c:1337:import_one_mok_state() 00000308  68 78 78 66 60 56 56 1a  96 fd e0 8e e4 93 19 60  |hxxf`VV........`|
+mok.c:1337:import_one_mok_state() 00000318  2f 92 df 4a a5 36 63 8e  3d d0 27 7e 79 45 80 45  |/..J.6c.=.'~yE.E|
+mok.c:1337:import_one_mok_state() 00000328  f8 f9 a2 a7 10 db a6 51  c5 35 2b 71 41 4d 27 0f  |.......Q.5+qAM'.|
+mok.c:1337:import_one_mok_state() 00000338  17 c2 fe 0e 98 f2 50 50  d1 04 20 b5 14 30 77 9e  |......PP.. ..0w.|
+mok.c:1337:import_one_mok_state() 00000348  7a 83 d0 45 0d 5c cb 91  4f 39 77 bf dd 46 92 f9  |z..E.\..O9w..F..|
+mok.c:1337:import_one_mok_state() 00000358  a7 d9 d8 3e 12 14 b8 e7  9f ae 2e 7a a1 ee b8 e7  |...>.......z....|
+mok.c:1337:import_one_mok_state() 00000368  86 d3 b4 31 48 ea 43 b8  a1 1d 2c e4 0a 69 e9 04  |...1H.C...,..i..|
+mok.c:1337:import_one_mok_state() 00000378  62 fb 01 c1 ad f3 48 8d  ad 27 3f f9 39 17 da 8a  |b.....H..'?.9...|
+mok.c:1337:import_one_mok_state() 00000388  d7 18 44 e0 b3 df ec a4  08 36 2a fe 85 XX XX XX  |..D......6*..|
+mok.c:990:mirror_one_mok_variable() v->name:"KEK" v->rtname:"KEK"
+mok.c:991:mirror_one_mok_variable() v->data_size:917 v->data:0x3D133418
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:917 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:917 FullData:0x3D133418 p:0x3D1337AD pos:917
+mok.c:1039:mirror_one_mok_variable() FullDataSize:917 FullData:0x3D133418 p:0x3D1337AD pos:917
+mok.c:1138:mirror_one_mok_variable() FullDataSize:917 FullData:0x3D133418 p:0x3D1337AD pos:917
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "db"
+mok.c:1335:import_one_mok_state() maybe mirroring "db".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  a1 59 c0 a5 e4 94 a7 4a  XXXXXXXX|.Y.....J|
+mok.c:1337:import_one_mok_state() 00000008  87 b5 ab 15 5c 2b f0 72  d1 03 00 00 00 00 00 00  |....\+.r........|
+mok.c:1337:import_one_mok_state() 00000018  b5 03 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+mok.c:1337:import_one_mok_state() 00000028  00 00 00 00 30 82 03 a1  30 82 02 89 a0 03 02 01  |....0...0.......|
+mok.c:1337:import_one_mok_state() 00000038  02 02 14 2a 01 53 d9 36  ff 5d 22 c5 ed d6 28 3e  |...*.S.6.]"...(>|
+mok.c:1337:import_one_mok_state() 00000048  0e 3f ff c8 e9 95 3f 30  0d 06 09 2a 86 48 86 f7  |.?....?0...*.H..|
+mok.c:1337:import_one_mok_state() 00000058  0d 01 01 0b 05 00 30 58  31 30 30 2e 06 03 55 04  |......0X100...U.|
+mok.c:1337:import_one_mok_state() 00000068  03 0c 27 50 52 4f 42 45  20 73 74 61 6e 64 2d 69  |..'PROBE stand-i|
+mok.c:1337:import_one_mok_state() 00000078  6e 20 5a 57 41 46 20 53  65 63 75 72 65 20 42 6f  |n ZWAF Secure Bo|
+mok.c:1337:import_one_mok_state() 00000088  6f 74 20 64 62 20 32 30  32 36 31 24 30 22 06 03  |ot db 20261$0"..|
+mok.c:1337:import_one_mok_state() 00000098  55 04 0a 0c 1b 50 52 4f  42 45 20 4f 4e 4c 59 20  |U....PROBE ONLY |
+mok.c:1337:import_one_mok_state() 000000A8  6e 6f 74 20 66 6f 72 20  70 72 6f 64 75 63 74 73  |not for products|
+mok.c:1337:import_one_mok_state() 000000B8  30 1e 17 0d 32 36 31 32  31 35 30 37 35 39 35 38  |0...261215075958|
+mok.c:1337:import_one_mok_state() 000000C8  5a 17 0d 33 36 31 32 31  32 30 37 35 39 35 38 5a  |Z..361212075958Z|
+mok.c:1337:import_one_mok_state() 000000D8  30 58 31 30 30 2e 06 03  55 04 03 0c 27 50 52 4f  |0X100...U...'PRO|
+mok.c:1337:import_one_mok_state() 000000E8  42 45 20 73 74 61 6e 64  2d 69 6e 20 5a 57 41 46  |BE stand-in ZWAF|
+mok.c:1337:import_one_mok_state() 000000F8  20 53 65 63 75 72 65 20  42 6f 6f 74 20 64 62 20  | Secure Boot db |
+mok.c:1337:import_one_mok_state() 00000108  32 30 32 36 31 24 30 22  06 03 55 04 0a 0c 1b 50  |20261$0"..U....P|
+mok.c:1337:import_one_mok_state() 00000118  52 4f 42 45 20 4f 4e 4c  59 20 6e 6f 74 20 66 6f  |ROBE ONLY not fo|
+mok.c:1337:import_one_mok_state() 00000128  72 20 70 72 6f 64 75 63  74 73 30 82 01 22 30 0d  |r products0.."0.|
+mok.c:1337:import_one_mok_state() 00000138  06 09 2a 86 48 86 f7 0d  01 01 01 05 00 03 82 01  |..*.H...........|
+mok.c:1337:import_one_mok_state() 00000148  0f 00 30 82 01 0a 02 82  01 01 00 aa 19 42 3f bb  |..0..........B?.|
+mok.c:1337:import_one_mok_state() 00000158  4c 60 74 34 dd 6f 53 f8  c9 9a 7d 5d 8b 5c 47 50  |L`t4.oS...}].\GP|
+mok.c:1337:import_one_mok_state() 00000168  63 d5 ea 92 f1 13 b1 43  a9 04 44 6b 86 be c3 42  |c......C..Dk...B|
+mok.c:1337:import_one_mok_state() 00000178  84 31 d4 d5 1c 6c 4e 48  1e 6d 29 69 84 24 d5 c6  |.1...lNH.m)i.$..|
+mok.c:1337:import_one_mok_state() 00000188  f5 c9 bf 59 40 61 dd 1a  39 33 9c 30 10 54 74 be  |...Y@a..93.0.Tt.|
+mok.c:1337:import_one_mok_state() 00000198  f2 58 e9 ef e5 b3 c7 c9  e8 e0 55 d0 75 fe 8a c8  |.X........U.u...|
+mok.c:1337:import_one_mok_state() 000001A8  14 9d 0d 1b 73 a0 e3 ef  27 3b 2d a1 73 b7 be 03  |....s...';-.s...|
+mok.c:1337:import_one_mok_state() 000001B8  ca fe ad 7b 87 09 0c 53  ae 34 ec bd bf 13 39 7b  |...{...S.4....9{|
+mok.c:1337:import_one_mok_state() 000001C8  e7 d7 a7 1e 34 66 4f 81  14 2a ad 47 c3 d6 69 2a  |....4fO..*.G..i*|
+mok.c:1337:import_one_mok_state() 000001D8  86 46 3a 2b 0c c8 fa 56  7f 72 ae 6e 14 ca 4f f4  |.F:+...V.r.n..O.|
+mok.c:1337:import_one_mok_state() 000001E8  17 06 56 96 2a b9 05 07  9d 84 30 a2 1b b1 ef 97  |..V.*.....0.....|
+mok.c:1337:import_one_mok_state() 000001F8  9a 4b c7 36 8c 20 39 af  98 e4 4a 78 48 61 bd db  |.K.6. 9...JxHa..|
+mok.c:1337:import_one_mok_state() 00000208  dd 73 06 8c 2b b3 51 1d  96 5b 23 22 c0 d1 7b a0  |.s..+.Q..[#"..{.|
+mok.c:1337:import_one_mok_state() 00000218  2c b6 b5 a5 a8 e1 7f 11  f9 ca 8c 38 95 7b 9b 34  |,..........8.{.4|
+mok.c:1337:import_one_mok_state() 00000228  b3 60 a7 f1 8d 41 6c b6  eb 35 18 b3 2f 0c 52 9f  |.`...Al..5../.R.|
+mok.c:1337:import_one_mok_state() 00000238  b7 a6 d5 8a 0f a9 3e d5  c8 e7 ff bc 5c 2f 5b 57  |......>.....\/[W|
+mok.c:1337:import_one_mok_state() 00000248  3e 4e dd 9f cb 3b a7 f4  fd 26 6f 02 03 01 00 01  |>N...;...&o.....|
+mok.c:1337:import_one_mok_state() 00000258  a3 63 30 61 30 1d 06 03  55 1d 0e 04 16 04 14 4f  |.c0a0...U......O|
+mok.c:1337:import_one_mok_state() 00000268  c6 fd 05 4f f1 0a 12 21  c4 f1 93 39 5c 84 d9 59  |...O...!...9\..Y|
+mok.c:1337:import_one_mok_state() 00000278  a4 c9 ce 30 1f 06 03 55  1d 23 04 18 30 16 80 14  |...0...U.#..0...|
+mok.c:1337:import_one_mok_state() 00000288  4f c6 fd 05 4f f1 0a 12  21 c4 f1 93 39 5c 84 d9  |O...O...!...9\..|
+mok.c:1337:import_one_mok_state() 00000298  59 a4 c9 ce 30 0f 06 03  55 1d 13 01 01 ff 04 05  |Y...0...U.......|
+mok.c:1337:import_one_mok_state() 000002A8  30 03 01 01 ff 30 0e 06  03 55 1d 0f 01 01 ff 04  |0....0...U......|
+mok.c:1337:import_one_mok_state() 000002B8  04 03 02 01 86 30 0d 06  09 2a 86 48 86 f7 0d 01  |.....0...*.H....|
+mok.c:1337:import_one_mok_state() 000002C8  01 0b 05 00 03 82 01 01  00 8d 98 c6 6e b3 f6 df  |............n...|
+mok.c:1337:import_one_mok_state() 000002D8  67 c8 58 77 28 fd cd d1  2e 61 06 21 6c d3 51 b6  |g.Xw(....a.!l.Q.|
+mok.c:1337:import_one_mok_state() 000002E8  4e 8a 1b 2a 0b b7 3a e4  7c 4a 38 cc fd 8b 57 44  |N..*..:.|J8...WD|
+mok.c:1337:import_one_mok_state() 000002F8  c5 2e 8e c5 23 ac 98 7d  23 6a 30 cd 15 80 0e 0e  |....#..}#j0.....|
+mok.c:1337:import_one_mok_state() 00000308  c7 3a 45 ae 36 b9 08 e4  85 fb bf 90 e3 6a ef a6  |.:E.6........j..|
+mok.c:1337:import_one_mok_state() 00000318  c6 0a 8f a0 6b d0 03 3a  ff 7a 79 22 80 63 f8 99  |....k..:.zy".c..|
+mok.c:1337:import_one_mok_state() 00000328  93 d4 bc 4c 3e 22 a4 e4  f7 87 53 6f 25 3b 88 a4  |...L>"....So%;..|
+mok.c:1337:import_one_mok_state() 00000338  d3 06 9c 90 ed 06 fb eb  4b ea 63 0b 90 23 95 0a  |........K.c..#..|
+mok.c:1337:import_one_mok_state() 00000348  b0 79 b0 79 19 72 01 27  12 29 7f c9 c0 a9 0b 4a  |.y.y.r.'.).....J|
+mok.c:1337:import_one_mok_state() 00000358  73 38 57 3f 72 8e e1 0d  ac 61 50 96 41 00 5d de  |s8W?r....aP.A.].|
+mok.c:1337:import_one_mok_state() 00000368  eb f4 00 ae 55 a4 b1 4e  a6 14 55 c0 de 2b e9 fe  |....U..N..U..+..|
+mok.c:1337:import_one_mok_state() 00000378  72 5c ef bc bb cd f0 e4  7b aa ec 2d 2d 5e dd fc  |r\......{..--^..|
+mok.c:1337:import_one_mok_state() 00000388  b9 6a e5 de 2d 6b 7a 2e  38 d4 16 bc 43 73 4b 1b  |.j..-kz.8...CsK.|
+mok.c:1337:import_one_mok_state() 00000398  0d be 62 f5 ab 5c a2 b9  09 38 4f 5d 9c a1 dd eb  |..b..\...8O]....|
+mok.c:1337:import_one_mok_state() 000003A8  6c df f8 82 e9 f8 5f 67  f0 e5 7f b9 51 2d 38 aa  |l....._g....Q-8.|
+mok.c:1337:import_one_mok_state() 000003B8  82 cf f8 40 3e 8f fe e1  e4 04 d6 4b 61 49 4c bd  |...@>......KaIL.|
+mok.c:1337:import_one_mok_state() 000003C8  94 c0 4a 07 6f 6e 38 fb  f5 a1 59 c0 a5 e4 94 a7  |..J.on8...Y.....|
+mok.c:1337:import_one_mok_state() 000003D8  4a 87 b5 ab 15 5c 2b f0  72 95 03 00 00 00 00 00  |J....\+.r.......|
+mok.c:1337:import_one_mok_state() 000003E8  00 79 03 00 00 00 00 00  00 00 00 00 00 00 00 00  |.y..............|
+mok.c:1337:import_one_mok_state() 000003F8  00 00 00 00 00 30 82 03  65 30 82 02 4d a0 03 02  |.....0..e0..M...|
+mok.c:1337:import_one_mok_state() 00000408  01 02 02 14 7c 01 3a f1  7b 50 00 2d 65 e7 a4 14  |....|.:.{P.-e...|
+mok.c:1337:import_one_mok_state() 00000418  84 8e 4c b8 4e 2c a8 18  30 0d 06 09 2a 86 48 86  |..L.N,..0...*.H.|
+mok.c:1337:import_one_mok_state() 00000428  f7 0d 01 01 0b 05 00 30  42 31 1d 30 1b 06 03 55  |.......0B1.0...U|
+mok.c:1337:import_one_mok_state() 00000438  04 0a 0c 14 5a 45 52 4f  44 41 59 20 54 45 43 48  |....ZERODAY TECH|
+mok.c:1337:import_one_mok_state() 00000448  4e 4f 4c 4f 47 49 45 53  31 21 30 1f 06 03 55 04  |NOLOGIES1!0...U.|
+mok.c:1337:import_one_mok_state() 00000458  03 0c 18 5a 57 41 46 20  53 65 63 75 72 65 20 42  |...ZWAF Secure B|
+mok.c:1337:import_one_mok_state() 00000468  6f 6f 74 20 64 62 20 32  30 32 36 30 1e 17 0d 32  |oot db 20260...2|
+mok.c:1337:import_one_mok_state() 00000478  36 31 31 32 32 31 38 33  30 35 33 5a 17 0d 34 36  |61122183053Z..46|
+mok.c:1337:import_one_mok_state() 00000488  31 31 32 32 31 38 33 30  35 33 5a 30 42 31 1d 30  |1122183053Z0B1.0|
+mok.c:1337:import_one_mok_state() 00000498  1b 06 03 55 04 0a 0c 14  5a 45 52 4f 44 41 59 20  |...U....ZERODAY |
+mok.c:1337:import_one_mok_state() 000004A8  54 45 43 48 4e 4f 4c 4f  47 49 45 53 31 21 30 1f  |TECHNOLOGIES1!0.|
+mok.c:1337:import_one_mok_state() 000004B8  06 03 55 04 03 0c 18 5a  57 41 46 20 53 65 63 75  |..U....ZWAF Secu|
+mok.c:1337:import_one_mok_state() 000004C8  72 65 20 42 6f 6f 74 20  64 62 20 32 30 32 36 30  |re Boot db 20260|
+mok.c:1337:import_one_mok_state() 000004D8  82 01 22 30 0d 06 09 2a  86 48 86 f7 0d 01 01 01  |.."0...*.H......|
+mok.c:1337:import_one_mok_state() 000004E8  05 00 03 82 01 0f 00 30  82 01 0a 02 82 01 01 00  |.......0........|
+mok.c:1337:import_one_mok_state() 000004F8  96 42 4f 69 17 77 68 01  90 56 cf f6 2a 8f 0e 53  |.BOi.wh..V..*..S|
+mok.c:1337:import_one_mok_state() 00000508  79 39 ba e3 56 78 9e cf  42 d8 67 cf 21 f5 d6 71  |y9..Vx..B.g.!..q|
+mok.c:1337:import_one_mok_state() 00000518  1b ff ef ee 7b bc 0a 6a  88 47 d0 8d 4b 6f 74 f2  |....{..j.G..Kot.|
+mok.c:1337:import_one_mok_state() 00000528  58 13 3e 6b 19 d8 ce 25  2a 2e 2c fe 96 7d 13 3f  |X.>k...%*.,..}.?|
+mok.c:1337:import_one_mok_state() 00000538  28 8d 9e 70 5f bb e2 21  8e 85 09 83 c8 9c b0 44  |(..p_..!.......D|
+mok.c:1337:import_one_mok_state() 00000548  e0 a7 70 e5 32 d9 72 68  7b bd c8 88 54 69 7b 65  |..p.2.rh{...Ti{e|
+mok.c:1337:import_one_mok_state() 00000558  fc 54 6a 46 fb 08 94 33  9d 5a 21 19 b7 cf 34 0b  |.TjF...3.Z!...4.|
+mok.c:1337:import_one_mok_state() 00000568  d1 52 fb 18 71 4d 07 c2  02 01 2b cc 01 19 65 64  |.R..qM....+...ed|
+mok.c:1337:import_one_mok_state() 00000578  dd 10 1f e6 1c 09 02 06  d0 e8 b5 58 a0 7b 85 58  |...........X.{.X|
+mok.c:1337:import_one_mok_state() 00000588  9c b7 66 e1 1b 0b 48 56  c6 07 61 4e b1 94 69 a4  |..f...HV..aN..i.|
+mok.c:1337:import_one_mok_state() 00000598  9a 9b 0b 67 92 8c a6 eb  f2 9f f9 c2 f1 7e 84 6a  |...g.........~.j|
+mok.c:1337:import_one_mok_state() 000005A8  ba ed 23 e8 4d 65 32 ad  72 ee 74 86 70 36 5d da  |..#.Me2.r.t.p6].|
+mok.c:1337:import_one_mok_state() 000005B8  d0 1a 79 5d 3f f0 d1 6b  bc e3 1a 72 be 6b ac fb  |..y]?..k...r.k..|
+mok.c:1337:import_one_mok_state() 000005C8  2a 10 5d 3e 02 0e d4 9c  bb 0a 28 f6 3c 83 30 67  |*.]>......(.<.0g|
+mok.c:1337:import_one_mok_state() 000005D8  b8 2d 5c 47 03 a8 2d 25  d8 54 e7 9a 7d 3b 7d 1d  |.-\G..-%.T..};}.|
+mok.c:1337:import_one_mok_state() 000005E8  62 a6 ca ed 1b a5 0d 8f  fb 9b d6 02 ca a1 80 0f  |b...............|
+mok.c:1337:import_one_mok_state() 000005F8  02 03 01 00 01 a3 53 30  51 30 1d 06 03 55 1d 0e  |......S0Q0...U..|
+mok.c:1337:import_one_mok_state() 00000608  04 16 04 14 d5 32 b3 67  b7 da 98 34 ee 96 12 27  |.....2.g...4...'|
+mok.c:1337:import_one_mok_state() 00000618  78 f2 09 03 2c 16 e1 44  30 1f 06 03 55 1d 23 04  |x...,..D0...U.#.|
+mok.c:1337:import_one_mok_state() 00000628  18 30 16 80 14 d5 32 b3  67 b7 da 98 34 ee 96 12  |.0....2.g...4...|
+mok.c:1337:import_one_mok_state() 00000638  27 78 f2 09 03 2c 16 e1  44 30 0f 06 03 55 1d 13  |'x...,..D0...U..|
+mok.c:1337:import_one_mok_state() 00000648  01 01 ff 04 05 30 03 01  01 ff 30 0d 06 09 2a 86  |.....0....0...*.|
+mok.c:1337:import_one_mok_state() 00000658  48 86 f7 0d 01 01 0b 05  00 03 82 01 01 00 81 9a  |H...............|
+mok.c:1337:import_one_mok_state() 00000668  5b da 8e 1e ad ac 47 17  d7 0b 0d 50 c0 d2 e9 c7  |[.....G....P....|
+mok.c:1337:import_one_mok_state() 00000678  f7 82 b1 e7 26 bd 80 33  49 e8 cb 53 e0 ed 59 0b  |....&..3I..S..Y.|
+mok.c:1337:import_one_mok_state() 00000688  f9 8d f4 19 a3 57 a7 63  cf 83 99 89 65 bd 9e 0a  |.....W.c....e...|
+mok.c:1337:import_one_mok_state() 00000698  41 17 28 c6 80 bc 68 eb  ce 19 23 97 3d 0b 05 37  |A.(...h...#.=..7|
+mok.c:1337:import_one_mok_state() 000006A8  ab f7 5c 09 73 6a c0 ff  a2 c4 17 9d f0 92 8d 84  |..\.sj..........|
+mok.c:1337:import_one_mok_state() 000006B8  f4 f5 1c 9d a3 88 04 57  75 75 f5 5c b1 09 0b fa  |.......Wuu.\....|
+mok.c:1337:import_one_mok_state() 000006C8  a4 1d 41 e5 bb 0e 3f fc  74 62 2f 33 93 15 25 38  |..A...?.tb/3..%8|
+mok.c:1337:import_one_mok_state() 000006D8  ce eb d6 ef c4 3f b5 2b  61 59 9a e6 4f 88 db 8f  |.....?.+aY..O...|
+mok.c:1337:import_one_mok_state() 000006E8  64 54 75 aa e1 2e 05 f0  32 80 97 41 24 b2 4e af  |dTu.....2..A$.N.|
+mok.c:1337:import_one_mok_state() 000006F8  57 1e cb f1 98 ae e8 9e  f0 d4 d7 73 ef 91 f5 f2  |W..........s....|
+mok.c:1337:import_one_mok_state() 00000708  cc 42 7b ab 6a 43 b0 82  4f 37 47 7a c7 1b 75 5b  |.B{.jC..O7Gz..u[|
+mok.c:1337:import_one_mok_state() 00000718  b0 50 5f bf a0 57 6f fa  15 27 2f 2f df dd b7 72  |.P_..Wo..'//...r|
+mok.c:1337:import_one_mok_state() 00000728  01 a6 b0 33 3c c1 59 83  82 da 8a 19 05 b4 e4 2a  |...3<.Y........*|
+mok.c:1337:import_one_mok_state() 00000738  f1 b5 86 18 22 2f 62 eb  50 9d 0b c8 49 2e f0 20  |...."/b.P...I.. |
+mok.c:1337:import_one_mok_state() 00000748  ec 0f 83 a3 a3 b1 5d b4  fd 32 00 55 4e 45 5a 51  |......]..2.UNEZQ|
+mok.c:1337:import_one_mok_state() 00000758  5b 38 1e d1 b3 43 42 3d  4e a0 ca 22 5a b0 a1 59  |[8...CB=N.."Z..Y|
+mok.c:1337:import_one_mok_state() 00000768  c0 a5 e4 94 a7 4a 87 b5  ab 15 5c 2b f0 72 b3 03  |.....J....\+.r..|
+mok.c:1337:import_one_mok_state() 00000778  00 00 00 00 00 00 97 03  00 00 00 00 00 00 00 00  |................|
+mok.c:1337:import_one_mok_state() 00000788  00 00 00 00 00 00 00 00  00 00 30 82 03 83 30 82  |..........0...0.|
+mok.c:1337:import_one_mok_state() 00000798  02 6b a0 03 02 01 02 02  14 6a f4 b6 6d 25 0f bc  |.k.......j..m%..|
+mok.c:1337:import_one_mok_state() 000007A8  53 85 bc aa cf b4 f7 10  ef 92 93 47 ff 30 0d 06  |S..........G.0..|
+mok.c:1337:import_one_mok_state() 000007B8  09 2a 86 48 86 f7 0d 01  01 0b 05 00 30 51 31 1d  |.*.H........0Q1.|
+mok.c:1337:import_one_mok_state() 000007C8  30 1b 06 03 55 04 0a 0c  14 5a 45 52 4f 44 41 59  |0...U....ZERODAY|
+mok.c:1337:import_one_mok_state() 000007D8  20 54 45 43 48 4e 4f 4c  4f 47 49 45 53 31 30 30  | TECHNOLOGIES100|
+mok.c:1337:import_one_mok_state() 000007E8  2e 06 03 55 04 03 0c 27  5a 57 41 46 20 4c 41 42  |...U...'ZWAF LAB|
+mok.c:1337:import_one_mok_state() 000007F8  20 53 65 63 75 72 65 20  42 6f 6f 74 20 28 6e 6f  | Secure Boot (no|
+mok.c:1337:import_one_mok_state() 00000808  74 20 66 6f 72 20 70 72  6f 64 75 63 74 73 29 30  |t for products)0|
+mok.c:1337:import_one_mok_state() 00000818  1e 17 0d 32 36 31 31 30  34 30 39 31 38 34 32 5a  |...261104091842Z|
+mok.c:1337:import_one_mok_state() 00000828  17 0d 33 36 31 31 30 31  30 39 31 38 34 32 5a 30  |..361101091842Z0|
+mok.c:1337:import_one_mok_state() 00000838  51 31 1d 30 1b 06 03 55  04 0a 0c 14 5a 45 52 4f  |Q1.0...U....ZERO|
+mok.c:1337:import_one_mok_state() 00000848  44 41 59 20 54 45 43 48  4e 4f 4c 4f 47 49 45 53  |DAY TECHNOLOGIES|
+mok.c:1337:import_one_mok_state() 00000858  31 30 30 2e 06 03 55 04  03 0c 27 5a 57 41 46 20  |100...U...'ZWAF |
+mok.c:1337:import_one_mok_state() 00000868  4c 41 42 20 53 65 63 75  72 65 20 42 6f 6f 74 20  |LAB Secure Boot |
+mok.c:1337:import_one_mok_state() 00000878  28 6e 6f 74 20 66 6f 72  20 70 72 6f 64 75 63 74  |(not for product|
+mok.c:1337:import_one_mok_state() 00000888  73 29 30 82 01 22 30 0d  06 09 2a 86 48 86 f7 0d  |s)0.."0...*.H...|
+mok.c:1337:import_one_mok_state() 00000898  01 01 01 05 00 03 82 01  0f 00 30 82 01 0a 02 82  |..........0.....|
+mok.c:1337:import_one_mok_state() 000008A8  01 01 00 91 34 28 7f fa  13 dd e9 5c d1 91 d8 8f  |....4(.....\....|
+mok.c:1337:import_one_mok_state() 000008B8  1e 8d 53 1f 51 03 5a e0  5b c4 f7 da 6e 2a f8 0a  |..S.Q.Z.[...n*..|
+mok.c:1337:import_one_mok_state() 000008C8  21 8a e8 5e cb c3 1c 4d  a5 d1 f5 24 05 b5 da 37  |!..^...M...$...7|
+mok.c:1337:import_one_mok_state() 000008D8  4c 57 d4 2e 8f 71 7f 25  24 b6 fe 9b c4 b6 2a 4d  |LW...q.%$.....*M|
+mok.c:1337:import_one_mok_state() 000008E8  40 cf 4c 69 ff 7e 32 04  a5 6c 60 21 0c 08 c5 5e  |@.Li.~2..l`!...^|
+mok.c:1337:import_one_mok_state() 000008F8  a0 ca 7a ce 35 bf 9c 3f  a3 39 4f b5 47 39 c1 d5  |..z.5..?.9O.G9..|
+mok.c:1337:import_one_mok_state() 00000908  10 54 57 44 09 ea 57 6e  24 68 80 5d b2 e0 98 af  |.TWD..Wn$h.]....|
+mok.c:1337:import_one_mok_state() 00000918  a0 5d e7 48 59 79 86 0f  09 79 0e 2a 06 3f a3 4d  |.].HYy...y.*.?.M|
+mok.c:1337:import_one_mok_state() 00000928  2e 7e 88 9f 7d ce 7e e3  77 b9 34 9d 44 e3 ff a0  |.~..}.~.w.4.D...|
+mok.c:1337:import_one_mok_state() 00000938  05 5c 5b 3f 80 5f ee d9  1b 4b 16 08 09 c4 74 e7  |.\[?._...K....t.|
+mok.c:1337:import_one_mok_state() 00000948  49 d7 07 e8 b8 02 48 25  b8 ce 44 88 04 82 d7 da  |I.....H%..D.....|
+mok.c:1337:import_one_mok_state() 00000958  21 e7 77 e9 cd 85 82 54  5d 43 ec a5 6e 7d 82 75  |!.w....T]C..n}.u|
+mok.c:1337:import_one_mok_state() 00000968  5a fe d9 9b 46 b6 00 a5  fd 64 62 3b bb 2c 83 f4  |Z...F....db;.,..|
+mok.c:1337:import_one_mok_state() 00000978  20 4d 70 ae d6 85 cf cb  f1 12 ca 65 30 a1 49 19  | Mp........e0.I.|
+mok.c:1337:import_one_mok_state() 00000988  35 4d 19 48 9d 9c 7a 03  b9 ba 0e ec 00 28 2a 28  |5M.H..z......(*(|
+mok.c:1337:import_one_mok_state() 00000998  bb f2 04 ca 82 25 ae d1  eb 59 53 94 26 ea 1b f6  |.....%...YS.&...|
+mok.c:1337:import_one_mok_state() 000009A8  24 ba f3 02 03 01 00 01  a3 53 30 51 30 1d 06 03  |$........S0Q0...|
+mok.c:1337:import_one_mok_state() 000009B8  55 1d 0e 04 16 04 14 bc  38 f7 46 a9 27 8d 13 d3  |U.......8.F.'...|
+mok.c:1337:import_one_mok_state() 000009C8  9f 18 c4 46 4b 59 eb 5f  3c 7d 04 30 1f 06 03 55  |...FKY._<}.0...U|
+mok.c:1337:import_one_mok_state() 000009D8  1d 23 04 18 30 16 80 14  bc 38 f7 46 a9 27 8d 13  |.#..0....8.F.'..|
+mok.c:1337:import_one_mok_state() 000009E8  d3 9f 18 c4 46 4b 59 eb  5f 3c 7d 04 30 0f 06 03  |....FKY._<}.0...|
+mok.c:1337:import_one_mok_state() 000009F8  55 1d 13 01 01 ff 04 05  30 03 01 01 ff 30 0d 06  |U.......0....0..|
+mok.c:1337:import_one_mok_state() 00000A08  09 2a 86 48 86 f7 0d 01  01 0b 05 00 03 82 01 01  |.*.H............|
+mok.c:1337:import_one_mok_state() 00000A18  00 85 bf 55 8b c8 c7 cf  9b c4 0b e9 12 b2 4c bb  |...U..........L.|
+mok.c:1337:import_one_mok_state() 00000A28  4e c1 07 2c 4a 99 53 11  31 33 22 53 f8 18 c0 77  |N..,J.S.13"S...w|
+mok.c:1337:import_one_mok_state() 00000A38  c6 8d 0d 13 36 d7 a6 b8  c6 f9 ee 14 cb 51 bd 26  |....6........Q.&|
+mok.c:1337:import_one_mok_state() 00000A48  3a 3c 11 66 e6 27 84 42  84 20 36 46 94 43 2a 9a  |:<.f.'.B. 6F.C*.|
+mok.c:1337:import_one_mok_state() 00000A58  23 4c 40 ff c3 0d e5 3a  18 05 d6 83 17 f0 df e9  |#L@....:........|
+mok.c:1337:import_one_mok_state() 00000A68  be 03 4b 8d bf f7 ec a3  b5 6b c5 8a 7d b0 70 f4  |..K......k..}.p.|
+mok.c:1337:import_one_mok_state() 00000A78  4d a6 02 94 66 43 90 58  80 7f 96 3b 68 2b f5 0a  |M...fC.X...;h+..|
+mok.c:1337:import_one_mok_state() 00000A88  a4 1a e0 71 15 32 ff 90  6e 4d d6 92 39 41 6d c8  |...q.2..nM..9Am.|
+mok.c:1337:import_one_mok_state() 00000A98  af 52 32 d1 fd f6 b7 38  a7 bd fb 2e e4 cc ca 75  |.R2....8.......u|
+mok.c:1337:import_one_mok_state() 00000AA8  13 65 4b 8a 89 1e d4 2f  73 57 1a 79 6f 28 29 c1  |.eK..../sW.yo().|
+mok.c:1337:import_one_mok_state() 00000AB8  09 2f 64 1e 6e 7d 5b a5  1f 97 fd a9 b2 93 d2 02  |./d.n}[.........|
+mok.c:1337:import_one_mok_state() 00000AC8  f3 f2 93 28 3b ae 5e 69  ac bf 79 6e 28 07 f6 b1  |...(;.^i..yn(...|
+mok.c:1337:import_one_mok_state() 00000AD8  b9 d3 9d 88 b4 bc f4 2d  cd b0 e7 c6 a2 af 6b 94  |.......-......k.|
+mok.c:1337:import_one_mok_state() 00000AE8  f5 55 bd 4d fb 4e 7c c8  87 b5 33 3f f0 7d 3b a7  |.U.M.N|...3?.};.|
+mok.c:1337:import_one_mok_state() 00000AF8  cc c0 9d e2 cc 85 3f ca  ba 94 de 1d 62 4f db c1  |......?.....bO..|
+mok.c:1337:import_one_mok_state() 00000B08  7f 6e c2 c0 3a 29 7c 98  56 84 ce f3 da e1 45 ed  |.n..:)|.V.....E.|
+mok.c:1337:import_one_mok_state() 00000B18  c3 XX XX XX XX XX XX XX  XX XX XX XX XX XX XX XX  |.|
+mok.c:990:mirror_one_mok_variable() v->name:"db" v->rtname:"db"
+mok.c:991:mirror_one_mok_variable() v->data_size:2841 v->data:0x3D132018
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:2841 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:2841 FullData:0x3D132018 p:0x3D132B31 pos:2841
+mok.c:1039:mirror_one_mok_variable() FullDataSize:2841 FullData:0x3D132018 p:0x3D132B31 pos:2841
+mok.c:1138:mirror_one_mok_variable() FullDataSize:2841 FullData:0x3D132018 p:0x3D132B31 pos:2841
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "dbx"
+mok.c:1335:import_one_mok_state() maybe mirroring "dbx".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  26 16 c4 c1 4c 50 92 40  XXXXXXXX|&...LP.@|
+mok.c:1337:import_one_mok_state() 00000008  ac a9 41 f9 36 93 43 28  4c 00 00 00 00 00 00 00  |..A.6.C(L.......|
+mok.c:1337:import_one_mok_state() 00000018  30 00 00 00 a3 a8 ba a0  1d 04 a8 48 bc 87 c3 6d  |0..........H...m|
+mok.c:1337:import_one_mok_state() 00000028  12 1b 5e 3d e3 b0 c4 42  98 fc 1c 14 9a fb f4 c8  |..^=...B........|
+mok.c:1337:import_one_mok_state() 00000038  99 6f b9 24 27 ae 41 e4  64 9b 93 4c a4 95 99 1b  |.o.$'.A.d..L....|
+mok.c:1337:import_one_mok_state() 00000048  78 52 b8 55 XX XX XX XX  XX XX XX XX XX XX XX XX  |xR.U|
+mok.c:990:mirror_one_mok_variable() v->name:"dbx" v->rtname:"dbx"
+mok.c:991:mirror_one_mok_variable() v->data_size:76 v->data:0x3D136518
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:76 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136518 p:0x3D136564 pos:76
+mok.c:1039:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136518 p:0x3D136564 pos:76
+mok.c:1138:mirror_one_mok_variable() FullDataSize:76 FullData:0x3D136518 p:0x3D136564 pos:76
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "Kernel_SkuSiStatus"
+mok.c:1314:import_one_mok_state() Couldn't get variable "Kernel_SkuSiStatus" for mirroring: Not Found
+mok.c:1335:import_one_mok_state() maybe mirroring "Kernel_SkuSiStatus".  original data:
+mok.c:990:mirror_one_mok_variable() v->name:"Kernel_SkuSiStatus" v->rtname:"Kernel_SkuSiStatus"
+mok.c:991:mirror_one_mok_variable() v->data_size:0 v->data:0x0
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:1039:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1138:mirror_one_mok_variable() FullDataSize:0 FullData:0x0 p:0x0 pos:0
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1248:import_one_mok_state() importing mok state for "VariableInfo"
+mok.c:44:is_apple_firmware_vendor() FirmwareVendor: "Debian distribution of EDK II"
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_rt
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_nv
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_nv_rt
+mok.c:206:format_variable_info() buf:0x0 bufsz:0x0 returning 0x1D5
+mok.c:44:is_apple_firmware_vendor() FirmwareVendor: "Debian distribution of EDK II"
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_rt
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_nv
+mok.c:177:format_variable_info() calling RT->QueryVariableInfo() for bs_nv_rt
+mok.c:1335:import_one_mok_state() maybe mirroring "VariableInfo".  original data:
+mok.c:1337:import_one_mok_state() 00000000  XX XX XX XX XX XX XX XX  62 73 5f 6d 61 78 5f 73  XXXXXXXX|bs_max_s|
+mok.c:1337:import_one_mok_state() 00000008  74 6f 72 61 67 65 5f 73  7a 3a 20 30 78 37 46 46  |torage_sz: 0x7FF|
+mok.c:1337:import_one_mok_state() 00000018  45 34 0d 0d 0a 62 73 5f  72 65 6d 61 69 6e 69 6e  |E4...bs_remainin|
+mok.c:1337:import_one_mok_state() 00000028  67 5f 73 7a 3a 20 30 78  37 45 39 45 34 0d 0d 0a  |g_sz: 0x7E9E4...|
+mok.c:1337:import_one_mok_state() 00000038  62 73 5f 6d 61 78 5f 76  61 72 5f 73 7a 3a 20 30  |bs_max_var_sz: 0|
+mok.c:1337:import_one_mok_state() 00000048  78 33 46 46 43 34 0d 0d  0a 62 73 5f 72 74 5f 6d  |x3FFC4...bs_rt_m|
+mok.c:1337:import_one_mok_state() 00000058  61 78 5f 73 74 6f 72 61  67 65 5f 73 7a 3a 20 30  |ax_storage_sz: 0|
+mok.c:1337:import_one_mok_state() 00000068  78 33 46 46 39 43 0d 0d  0a 62 73 5f 72 74 5f 72  |x3FF9C...bs_rt_r|
+mok.c:1337:import_one_mok_state() 00000078  65 6d 61 69 6e 69 6e 67  5f 73 7a 3a 20 30 78 33  |emaining_sz: 0x3|
+mok.c:1337:import_one_mok_state() 00000088  45 31 30 38 0d 0d 0a 62  73 5f 72 74 5f 6d 61 78  |E108...bs_rt_max|
+mok.c:1337:import_one_mok_state() 00000098  5f 76 61 72 5f 73 7a 3a  20 30 78 38 33 43 34 0d  |_var_sz: 0x83C4.|
+mok.c:1337:import_one_mok_state() 000000A8  0d 0a 62 73 5f 6e 76 5f  6d 61 78 5f 73 74 6f 72  |..bs_nv_max_stor|
+mok.c:1337:import_one_mok_state() 000000B8  61 67 65 5f 73 7a 3a 20  30 78 37 46 46 45 34 0d  |age_sz: 0x7FFE4.|
+mok.c:1337:import_one_mok_state() 000000C8  0d 0a 62 73 5f 6e 76 5f  72 65 6d 61 69 6e 69 6e  |..bs_nv_remainin|
+mok.c:1337:import_one_mok_state() 000000D8  67 5f 73 7a 3a 20 30 78  37 45 39 45 34 0d 0d 0a  |g_sz: 0x7E9E4...|
+mok.c:1337:import_one_mok_state() 000000E8  62 73 5f 6e 76 5f 6d 61  78 5f 76 61 72 5f 73 7a  |bs_nv_max_var_sz|
+mok.c:1337:import_one_mok_state() 000000F8  3a 20 30 78 33 46 46 43  34 0d 0d 0a 62 73 5f 6e  |: 0x3FFC4...bs_n|
+mok.c:1337:import_one_mok_state() 00000108  76 5f 72 74 5f 6d 61 78  5f 73 74 6f 72 61 67 65  |v_rt_max_storage|
+mok.c:1337:import_one_mok_state() 00000118  5f 73 7a 3a 20 30 78 33  46 46 39 43 0d 0d 0a 62  |_sz: 0x3FF9C...b|
+mok.c:1337:import_one_mok_state() 00000128  73 5f 6e 76 5f 72 74 5f  72 65 6d 61 69 6e 69 6e  |s_nv_rt_remainin|
+mok.c:1337:import_one_mok_state() 00000138  67 5f 73 7a 3a 20 30 78  33 45 31 30 38 0d 0d 0a  |g_sz: 0x3E108...|
+mok.c:1337:import_one_mok_state() 00000148  62 73 5f 6e 76 5f 72 74  5f 6d 61 78 5f 76 61 72  |bs_nv_rt_max_var|
+mok.c:1337:import_one_mok_state() 00000158  5f 73 7a 3a 20 30 78 38  33 43 34 0d 0d 0a 00 af  |_sz: 0x83C4.....|
+mok.c:1337:import_one_mok_state() 00000168  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 00000178  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 00000188  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 00000198  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 000001A8  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 000001B8  af af af af af af af af  af af af af af af af af  |................|
+mok.c:1337:import_one_mok_state() 000001C8  af af af af af af af af  af af af af af XX XX XX  |.............|
+mok.c:990:mirror_one_mok_variable() v->name:"VariableInfo" v->rtname:"VariableInfo"
+mok.c:991:mirror_one_mok_variable() v->data_size:469 v->data:0x3D136598
+mok.c:992:mirror_one_mok_variable() FullDataSize:0 FullData:0x0
+mok.c:995:mirror_one_mok_variable() FullDataSize:469 FullData:0x0
+mok.c:1013:mirror_one_mok_variable() FullDataSize:469 FullData:0x3D136598 p:0x3D13676D pos:469
+mok.c:1039:mirror_one_mok_variable() FullDataSize:469 FullData:0x3D136598 p:0x3D13676D pos:469
+mok.c:1138:mirror_one_mok_variable() FullDataSize:469 FullData:0x3D136598 p:0x3D13676D pos:469
+mok.c:1193:mirror_one_mok_variable() returning Success
+mok.c:1341:import_one_mok_state() returning Success
+mok.c:1462:import_mok_state() checking mok request
+mok.c:1464:import_mok_state() mok returned Success
+mok.c:1474:import_mok_state() returning Success
+shim.c:1002:shim_init() UEFI SHIM
+$Version: 16.1 $
+$BuildMachine: buildhost $
+$Commit: afc49558b34548644c1cd0ad1b6526a9470182ed $
+load-options.c:314:parse_load_options() LoadOptions is empty
+shim.c:152:load_image() attempting to load \EFI\BOOT\systemd-bootx64.efi
+pe.c:459:generate_hash() sha1 authenticode hash:
+pe.c:460:generate_hash() 00000000  XX XX XX XX 11 eb 97 4a  fd 9c c4 df 69 9b be 5b  XXXX|...J....i..[|
+pe.c:460:generate_hash() 0000000C  30 85 19 b3 85 56 2b f0  XX XX XX XX XX XX XX XX  |0....V+.|
+pe.c:461:generate_hash() sha256 authenticode hash:
+pe.c:462:generate_hash() 00000000  XX XX XX XX XX XX XX XX  c3 0c 72 08 81 d6 85 4a  XXXXXXXX|..r....J|
+pe.c:462:generate_hash() 00000008  be c1 e6 ed 79 6a 59 e3  7e f8 a2 9f 67 63 78 17  |....yjY.~...gcx.|
+pe.c:462:generate_hash() 00000018  d8 a8 24 45 52 45 20 9a  XX XX XX XX XX XX XX XX  |..$ERE .|
+verify.c:576:verify_buffer_authenticode() check_allowlist: Not Found
+verify.c:638:verify_buffer_authenticode() Attempting to verify signature 1:
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 3 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 5 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (MokListRT)
+verify.c:493:verify_one_signature() verifying against vendor_cert
+verify.c:508:verify_one_signature() AuthenticodeVerify(vendor_cert) failed
+verify.c:354 check_allowlist() check_db_hash(db, sha256hash) != DATA_FOUND
+verify.c:362 check_allowlist() check_db_hash(db, sha1hash) != DATA_FOUND
+verify.c:406 check_allowlist() check_db_hash(MokListRT, sha256hash) != DATA_FOUND
+verify.c:575 verify_buffer_authenticode() check_allowlist(): Not Found
+verify.c:354 check_allowlist() check_db_hash(db, sha256hash) != DATA_FOUND
+verify.c:362 check_allowlist() check_db_hash(db, sha1hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:370 check_allowlist() check_db_cert(db, sha256hash) != DATA_FOUND
+verify.c:406 check_allowlist() check_db_hash(MokListRT, sha256hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:414 check_allowlist() check_db_cert(MokListRT, sha256hash) != DATA_FOUND
+SSL Error: verify.c:512 verify_one_signature(): Not Found
+verify.c:638:verify_buffer_authenticode() Attempting to verify signature 3:
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 3 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 5 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (MokListRT)
+verify.c:493:verify_one_signature() verifying against vendor_cert
+verify.c:508:verify_one_signature() AuthenticodeVerify(vendor_cert) failed
+verify.c:354 check_allowlist() check_db_hash(db, sha256hash) != DATA_FOUND
+verify.c:362 check_allowlist() check_db_hash(db, sha1hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:370 check_allowlist() check_db_cert(db, sha256hash) != DATA_FOUND
+verify.c:406 check_allowlist() check_db_hash(MokListRT, sha256hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:414 check_allowlist() check_db_cert(MokListRT, sha256hash) != DATA_FOUND
+SSL Error: verify.c:512 verify_one_signature(): Not Found
+verify.c:660:verify_buffer_authenticode() Binary is not authorized
+SSL Error: verify.c:664 verify_buffer_authenticode(): Security Policy Violation
+Verification failed: Security Policy Violation
+Failed to load image: Security Policy Violation
+shim.c:404 start_image() Failed to load image: Security Policy Violation
+shim.c:152:load_image() attempting to load \EFI\BOOT\mmx64.efi
+pe.c:459:generate_hash() sha1 authenticode hash:
+pe.c:460:generate_hash() 00000000  XX XX XX XX 50 91 b0 04  f2 54 ed 61 bf 22 bb 36  XXXX|P....T.a.".6|
+pe.c:460:generate_hash() 0000000C  0a 12 1a 12 7f c4 90 01  XX XX XX XX XX XX XX XX  |........|
+pe.c:461:generate_hash() sha256 authenticode hash:
+pe.c:462:generate_hash() 00000000  XX XX XX XX XX XX XX XX  2a 8d c1 28 3f 6b c2 04  XXXXXXXX|*..(?k..|
+pe.c:462:generate_hash() 00000008  7b 84 e8 a7 bb 86 77 f4  67 ae a7 68 ee da d7 4d  |{.....w.g..h...M|
+pe.c:462:generate_hash() 00000018  d1 23 20 7c 45 f1 d2 8a  XX XX XX XX XX XX XX XX  |.# |E...|
+verify.c:576:verify_buffer_authenticode() check_allowlist: Not Found
+verify.c:638:verify_buffer_authenticode() Attempting to verify signature 1:
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 3 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 5 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (MokListRT)
+verify.c:160:check_db_cert_in_ram() AuthenticodeVerify() succeeded: 1
+verify.c:716:verify_buffer_sbat() sbat section base:0x3CEE4018 size:0x1000
+pe.c:517:verify_sbat_section() SBAT section data
+pe.c:519:verify_sbat_section() sbat, 1, SBAT Version, sbat, 1, https://github.com/rhboot/shim/blob/main/SBAT.md
+pe.c:519:verify_sbat_section() shim, 4, UEFI shim, shim, 1, https://github.com/rhboot/shim
+pe.c:519:verify_sbat_section() shim.zeroday, 1, ZERODAY TECHNOLOGIES, shim, 16.1, mailto:security@zer0day.ro
+sbat.c:138:verify_single_entry() component sbat has a matching SBAT variable entry, verifying
+sbat.c:138:verify_single_entry() component shim has a matching SBAT variable entry, verifying
+sbat.c:204:verify_sbat_helper() finished verifying SBAT data: Success
+Verification succeeded
+pe.c:459:generate_hash() sha1 authenticode hash:
+pe.c:460:generate_hash() 00000000  XX XX XX XX 50 91 b0 04  f2 54 ed 61 bf 22 bb 36  XXXX|P....T.a.".6|
+pe.c:460:generate_hash() 0000000C  0a 12 1a 12 7f c4 90 01  XX XX XX XX XX XX XX XX  |........|
+pe.c:461:generate_hash() sha256 authenticode hash:
+pe.c:462:generate_hash() 00000000  XX XX XX XX XX XX XX XX  2a 8d c1 28 3f 6b c2 04  XXXXXXXX|*..(?k..|
+pe.c:462:generate_hash() 00000008  7b 84 e8 a7 bb 86 77 f4  67 ae a7 68 ee da d7 4d  |{.....w.g..h...M|
+pe.c:462:generate_hash() 00000018  d1 23 20 7c 45 f1 d2 8a  XX XX XX XX XX XX XX XX  |.# |E...|
+pe.c:716:handle_image() Loading 0xBD000 bytes at 0x3CD6F000
+memattrs.c:327:efi_update_mem_attrs() translating set_attrs from 0x6 to 0x4000
+memattrs.c:329:efi_update_mem_attrs() translating clear_attrs from 0x1 to 0x22000
+memattrs.c:353:efi_update_mem_attrs() set +rw -x on 0x3CD6F000-0x3CE2CFFF before:rwx after:rw-
+memattrs.c:327:efi_update_mem_attrs() translating set_attrs from 0x4 to 0x24000
+memattrs.c:329:efi_update_mem_attrs() translating clear_attrs from 0x3 to 0x2000
+memattrs.c:353:efi_update_mem_attrs() set +r -wx on 0x3CD74000-0x3CD8EFFF before:rw- after:r--
+pe.c:944:handle_image() Cached section 0 (/4) at 0x000000003CD74000, size 0x000000000001A730
+memattrs.c:327:efi_update_mem_attrs() translating set_attrs from 0x5 to 0x20000
+memattrs.c:329:efi_update_mem_attrs() translating clear_attrs from 0x2 to 0x6000
+memattrs.c:353:efi_update_mem_attrs() set +rx -w on 0x3CD8F000-0x3CDE2FFF before:rw- after:r-x
+pe.c:944:handle_image() Cached section 1 (.text) at 0x000000003CD8F000, size 0x00000000000534B3
+memattrs.c:327:efi_update_mem_attrs() translating set_attrs from 0x4 to 0x24000
+memattrs.c:329:efi_update_mem_attrs() translating clear_attrs from 0x3 to 0x2000
+memattrs.c:353:efi_update_mem_attrs() set +r -wx on 0x3CDE3000-0x3CDE3FFF before:rw- after:r--
+pe.c:944:handle_image() Cached section 2 (.reloc) at 0x000000003CDE3000, size 0x000000000000000A
+memattrs.c:327:efi_update_mem_attrs() translating set_attrs from 0x6 to 0x4000
+memattrs.c:329:efi_update_mem_attrs() translating clear_attrs from 0x1 to 0x22000
+memattrs.c:353:efi_update_mem_attrs() set +rw -x on 0x3CDE5000-0x3CE0EFFF before:rw- after:rw-
+pe.c:944:handle_image() Cached section 3 (.data) at 0x000000003CDE5000, size 0x0000000000029054
+memattrs.c:327:efi_update_mem_attrs() translating set_attrs from 0x6 to 0x4000
+memattrs.c:329:efi_update_mem_attrs() translating clear_attrs from 0x1 to 0x22000
+memattrs.c:353:efi_update_mem_attrs() set +rw -x on 0x3CE0F000-0x3CE0FFFF before:rw- after:rw-
+pe.c:944:handle_image() Cached section 4 (.dynamic￰) at 0x000000003CE0F000, size 0x00000000000000F0
+memattrs.c:327:efi_update_mem_attrs() translating set_attrs from 0x4 to 0x24000
+memattrs.c:329:efi_update_mem_attrs() translating clear_attrs from 0x3 to 0x2000
+memattrs.c:353:efi_update_mem_attrs() set +r -wx on 0x3CE10000-0x3CE2AFFF before:rw- after:r--
+pe.c:944:handle_image() Cached section 5 (.rela) at 0x000000003CE10000, size 0x000000000001AF88
+memattrs.c:327:efi_update_mem_attrs() translating set_attrs from 0x4 to 0x24000
+memattrs.c:329:efi_update_mem_attrs() translating clear_attrs from 0x3 to 0x2000
+memattrs.c:353:efi_update_mem_attrs() set +r -wx on 0x3CE2B000-0x3CE2BFFF before:rw- after:r--
+pe.c:944:handle_image() Cached section 6 (.sbat) at 0x000000003CE2B000, size 0x00000000000000CC
+    ┘ ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐ │                                     Shim UEFI key management                                     │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ │                                                                                                  │ └──────────────────────────────────────────────────────────────────────────────────────────────────┘ Press any key to perform MOK management Booting in 10 seconds   Booting in 9 seconds   Booting in 8 seconds   Booting in 7 seconds   Booting in 6 seconds   Booting in 5 seconds   Booting in 4 seconds   Booting in 3 seconds   Booting in 2 seconds   Booting in 1 second         [=3h      shim.c:152:load_image() attempting to load \EFI\BOOT\systemd-bootx64.efi
+pe.c:459:generate_hash() sha1 authenticode hash:
+pe.c:460:generate_hash() 00000000  XX XX XX XX 11 eb 97 4a  fd 9c c4 df 69 9b be 5b  XXXX|...J....i..[|
+pe.c:460:generate_hash() 0000000C  30 85 19 b3 85 56 2b f0  XX XX XX XX XX XX XX XX  |0....V+.|
+pe.c:461:generate_hash() sha256 authenticode hash:
+pe.c:462:generate_hash() 00000000  XX XX XX XX XX XX XX XX  c3 0c 72 08 81 d6 85 4a  XXXXXXXX|..r....J|
+pe.c:462:generate_hash() 00000008  be c1 e6 ed 79 6a 59 e3  7e f8 a2 9f 67 63 78 17  |....yjY.~...gcx.|
+pe.c:462:generate_hash() 00000018  d8 a8 24 45 52 45 20 9a  XX XX XX XX XX XX XX XX  |..$ERE .|
+verify.c:576:verify_buffer_authenticode() check_allowlist: Not Found
+verify.c:638:verify_buffer_authenticode() Attempting to verify signature 1:
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 3 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 5 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (MokListRT)
+verify.c:493:verify_one_signature() verifying against vendor_cert
+verify.c:508:verify_one_signature() AuthenticodeVerify(vendor_cert) failed
+verify.c:354 check_allowlist() check_db_hash(db, sha256hash) != DATA_FOUND
+verify.c:362 check_allowlist() check_db_hash(db, sha1hash) != DATA_FOUND
+verify.c:406 check_allowlist() check_db_hash(MokListRT, sha256hash) != DATA_FOUND
+verify.c:575 verify_buffer_authenticode() check_allowlist(): Not Found
+verify.c:354 check_allowlist() check_db_hash(db, sha256hash) != DATA_FOUND
+verify.c:362 check_allowlist() check_db_hash(db, sha1hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:370 check_allowlist() check_db_cert(db, sha256hash) != DATA_FOUND
+verify.c:406 check_allowlist() check_db_hash(MokListRT, sha256hash) != DATA_FOUND
+verify.c:354 check_allowlist() check_db_hash(db, sha256hash) != DATA_FOUND
+verify.c:362 check_allowlist() check_db_hash(db, sha1hash) != DATA_FOUND
+verify.c:406 check_allowlist() check_db_hash(MokListRT, sha256hash) != DATA_FOUND
+verify.c:575 verify_buffer_authenticode() check_allowlist(): Not Found
+verify.c:354 check_allowlist() check_db_hash(db, sha256hash) != DATA_FOUND
+verify.c:362 check_allowlist() check_db_hash(db, sha1hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:370 check_allowlist() check_db_cert(db, sha256hash) != DATA_FOUND
+verify.c:406 check_allowlist() check_db_hash(MokListRT, sha256hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:414 check_allowlist() check_db_cert(MokListRT, sha256hash) != DATA_FOUND
+SSL Error: verify.c:512 verify_one_signature(): Not Found
+verify.c:638:verify_buffer_authenticode() Attempting to verify signature 3:
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 3 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 5 (db)
+verify.c:150:check_db_cert_in_ram() trying to verify cert 1 (MokListRT)
+verify.c:493:verify_one_signature() verifying against vendor_cert
+verify.c:508:verify_one_signature() AuthenticodeVerify(vendor_cert) failed
+verify.c:354 check_allowlist() check_db_hash(db, sha256hash) != DATA_FOUND
+verify.c:362 check_allowlist() check_db_hash(db, sha1hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:370 check_allowlist() check_db_cert(db, sha256hash) != DATA_FOUND
+verify.c:406 check_allowlist() check_db_hash(MokListRT, sha256hash) != DATA_FOUND
+verify.c:165 check_db_cert_in_ram() AuthenticodeVerify(): 0
+verify.c:414 check_allowlist() check_db_cert(MokListRT, sha256hash) != DATA_FOUND
+SSL Error: verify.c:512 verify_one_signature(): Not Found
+verify.c:660:verify_buffer_authenticode() Binary is not authorized
+SSL Error: verify.c:664 verify_buffer_authenticode(): Security Policy Violation
+Verification failed: Security Policy Violation
+Failed to load image: Security Policy Violation
+shim.c:404 start_image() Failed to load image: Security Policy Violation
+start_image() returned Security Policy Violation

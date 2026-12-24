@@ -1,0 +1,21 @@
+# M17: fw=strictnx db=zeroday-db first=boot-zd.efi uki=probe-dual.efi 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.strictnx.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# BOOTX64.EFI = boot-zd.efi sha256 e13365fa67f36e0401e19741489d7bcc2bd80c6711ceaa1fa902b6863524b57a
+# test.efi = probe-dual.efi sha256 f2846a03fd19439bc348bd55ddc3f72ad275b4a806f5ecf6502d6cf6ad822953
+# firmware db: zeroday-db
+# result: runs
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+PROBE BEGIN kernel 6.12.0-264.28.1.el10_3.x86_64
+PROBE cpu QEMU TCG CPU version 2.5+
+PROBE bmi2 1 movbe 1 popcnt 1
+PROBE SecureBoot 0600000001
+PROBE lockdown none [integrity] confidentiality
+PROBE LoaderInfo systemd-boot 257-33.el10.alma.2.zeroday
+PROBE StubInfo systemd-stub 257-33.el10.alma.2.zeroday
+PROBE SbatLevelRT absent
+PROBE pcr7 83DCDEB4DF52B49D68E9A9F66C1A6EB6C58BF6EF3657938F003E579FE8391019
+PROBE END
+[    3.558250] sysrq: Power Off
+[    3.560490] reboot: Power down

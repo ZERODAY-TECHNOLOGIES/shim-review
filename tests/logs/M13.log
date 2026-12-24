@@ -1,0 +1,13 @@
+# M13: fw=strictnx db=zeroday-db first=tca-shim.efi boot=boot.efi uki=probe.efi mm=sub-mm.efi sbat=shim expect=refused 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.strictnx.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# BOOTX64.EFI = tca-shim.efi sha256 93d2263d0dfff772fc0b7601121b947920468db84631755c05b7b29f6a1feed9
+# systemd-bootx64.efi = boot.efi sha256 b974df4a77f2f4285132b317c944a8cd7cec04447819ab9e0457adc0d31f34c9
+# test.efi = probe.efi sha256 6e9882df9386e2f0824f5e356bb6cddffe7e80670b2fde32525ed1d4d1aaa676
+# mmx64.efi = sub-mm.efi sha256 ae32c4ad7fe2bf410f3e5a560ca3f6cb03ad13c5f4ba8053435bda6ae618c0b6
+# firmware db: zeroday-db, SbatLevel: sbat,1,2099010100 shim,4 grub,5 grub.proxmox,2 shim.zeroday,2 
+# result: refused: Verifying shim SBAT data failed: Security Policy Violation
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+Verifying shim SBAT data failed: Security Policy Violation
+Something has gone seriously wrong: SBAT self-check failed: Security Policy Violation

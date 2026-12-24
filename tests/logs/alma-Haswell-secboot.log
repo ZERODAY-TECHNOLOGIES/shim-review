@@ -1,0 +1,20 @@
+# alma-Haswell-secboot: cpu=Haswell fw=secboot first=sub-shim.efi boot=boot.efi uki=probe.efi 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# BOOTX64.EFI = sub-shim.efi sha256 671dbdcd40a0dffbd5fcef3841d866ae1cb63e06e2494fc3a98704c9747212bb
+# systemd-bootx64.efi = boot.efi sha256 b974df4a77f2f4285132b317c944a8cd7cec04447819ab9e0457adc0d31f34c9
+# test.efi = probe.efi sha256 6e9882df9386e2f0824f5e356bb6cddffe7e80670b2fde32525ed1d4d1aaa676
+# firmware db: ms-ca-2023,vendor-ca
+# result: runs
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+PROBE BEGIN kernel 6.12.0-264.28.1.el10_3.x86_64
+PROBE cpu Intel Core Processor (Haswell)
+PROBE bmi2 1 movbe 1 popcnt 1
+PROBE SecureBoot 0600000001
+PROBE lockdown none [integrity] confidentiality
+PROBE LoaderInfo systemd-boot 257-33.el10.alma.2.zeroday
+PROBE StubInfo systemd-stub 257-33.el10.alma.2.zeroday
+PROBE SbatLevelRT sbat,1,2024040900 shim,4 grub,4 grub.peimage,2
+PROBE pcr7 F5E9F81D3046A559FDBF97CDCDF32EEF043DC16008693D855FF1F499D726708F
+PROBE END

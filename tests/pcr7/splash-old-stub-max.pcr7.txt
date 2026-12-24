@@ -1,0 +1,11 @@
+52 events, PCR 7:
+  EV_EFI_VARIABLE_DRIVER_CONFIG  ccfc4bb32888a345  SecureBoot (1 bytes) 
+  EV_EFI_VARIABLE_DRIVER_CONFIG  09ea8b39edb7bb9d  PK (915 bytes) O=PROBE ONLY not for products,CN=PROBE PK
+  EV_EFI_VARIABLE_DRIVER_CONFIG  1142503be5989c87  KEK (917 bytes) O=PROBE ONLY not for products,CN=PROBE KEK
+  EV_EFI_VARIABLE_DRIVER_CONFIG  b495ccb9594a7cc6  db (2454 bytes) O=PROBE ONLY not for products,CN=PROBE stand-in Microsoft UEFI CA 2023
+  EV_EFI_VARIABLE_DRIVER_CONFIG  1963d580fcc0cede  dbx (76 bytes) 
+  EV_SEPARATOR                   df3f619804a92fdb  
+  EV_EFI_VARIABLE_AUTHORITY      27418d26b6ba4965  db (945 bytes) O=PROBE ONLY not for products,CN=PROBE stand-in Microsoft UEFI CA 2023
+  EV_EFI_VARIABLE_AUTHORITY      bcf4d1ff6bf02f94  SbatLevel (47 bytes) b'sbat,1,2024040900\nshim,4\ngrub,4\ngrub.peimage,2\n'
+  EV_EFI_VARIABLE_AUTHORITY      00b1d2d0c037c467  db (1453 bytes) O=PROBE ONLY not for products,CN=PROBE ZERODAY Secure Boot CA (test)
+PCR 7 sha256 replayed: f5e9f81d3046a559fdbf97cdcdf32eef043dc16008693d855ff1f499d726708f

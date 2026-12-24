@@ -1,0 +1,11 @@
+# nx-shim-secboot: fw=secboot cpu=max first=sub-shim.efi boot=nxtest2.efi expect=text:NXTEST it ran 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# BOOTX64.EFI = sub-shim.efi sha256 671dbdcd40a0dffbd5fcef3841d866ae1cb63e06e2494fc3a98704c9747212bb
+# systemd-bootx64.efi = nxtest2.efi sha256 4e518509d1334d2f529b75c83a49c4dc4365484bbee86edbcec60d6c5e56ab66
+# firmware db: ms-ca-2023,vendor-ca
+# result: text: NXTEST it ran: the image's data is executable here
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+NXTEST calling code in the image's data section
+NXTEST it ran: the image's data is executable here

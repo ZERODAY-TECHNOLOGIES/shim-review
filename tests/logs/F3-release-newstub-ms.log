@@ -1,0 +1,48 @@
+# F3-release-newstub-ms: fw=strictnx cpu=Haswell disk=release db=ms-ca-2011,ms-ca-2023 first=tca-shim-ms.efi boot=boot.efi mm=sub-mm.efi uki=rel-newstub.efi expect=good dump=1 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.strictnx.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# firmware db: ms-ca-2011,ms-ca-2023
+# result: good, management port not asked
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x5,0x0)
+Memory KASLR using RDRAND RDTSC...
+Poking KASLR using RDRAND RDTSC...
+[!p]104    [!p]104      ZWAF 0.1.152 (zwaf)
+Administration: https://10.0.2.15/  (management port mgmt0, 10.0.2.15/24)
+Clock: 2026-12-24 13:50:27 UTC, NOT synchronised: sign-in codes need the right time (t sets the clock).
+Provisioning 1/3: the management network.
+The management port (mgmt0): DHCP, or a static address with its prefix length (192.0.2.10/24).
+Address [dhcp]: zwaf-boot-check: ok secure-boot
+zwaf-boot-check: ok root-verity
+zwaf-boot-check: ok var-luks2-tpm2
+zwaf-boot-check: ok selinux-enforcing
+zwaf-boot-check: ok kernel-lockdown
+zwaf-boot-check: ok landlock
+zwaf-boot-check: ok services
+zwaf-boot-check: ok selinux-domains
+zwaf-boot-check: ok identity
+zwaf-boot-check: ok mgmt-only-listeners
+zwaf-boot-check: ok data-ports
+zwaf-boot-check: ok waf-signatures
+zwaf-boot-check: ok ebpf
+zwaf-boot-check: ok sockets
+zwaf-boot-check: ok vpn
+zwaf-boot-check: ok ui-https
+zwaf-boot-check: ok events
+zwaf-boot-check: ok diagnostics
+zwaf-boot-check: ok cp-writable
+zwaf-boot-check: ok db-version
+[   83.222868] zwaf-postgres[1629]: [0;1;38:5:185m[9-1] 2026-12-24 13:50:38.263 UTC [1629] ERROR:  permission denied for schema public at character 14
+[   83.224136] zwaf-postgres[1629]: [0;1;38:5:185m[9-2] 2026-12-24 13:50:38.263 UTC [1629] STATEMENT:  CREATE TABLE zwaf_boot_probe (x int)
+[   83.259909] zwaf-postgres[1631]: [0;1;38:5:185m[9-1] 2026-12-24 13:50:38.300 UTC [1631] ERROR:  permission denied for table audit_log
+[   83.260094] zwaf-postgres[1631]: [0;1;38:5:185m[9-2] 2026-12-24 13:50:38.300 UTC [1631] STATEMENT:  DELETE FROM audit_log WHERE false
+[   83.374455] zwaf-postgres[1637]: [0;1;38:5:185m[9-1] 2026-12-24 13:50:38.415 UTC [1637] ERROR:  permission denied for table config_versions
+[   83.374691] zwaf-postgres[1637]: [0;1;38:5:185m[9-2] 2026-12-24 13:50:38.415 UTC [1637] STATEMENT:  UPDATE config_versions SET comment = comment WHERE false
+zwaf-boot-check: ok db-roles
+zwaf-boot-check: ok audit-rules
+zwaf-boot-check: ok kek-sealed
+zwaf-boot-check: ok tpm-binding PCR 7
+zwaf-boot-check: ok boot-menu locked
+zwaf-boot-check: ok boot-revocation 0.1.152 is on trial: nothing revoked
+zwaf-boot-check: ok no-failed-units
+zwaf-boot-check: good

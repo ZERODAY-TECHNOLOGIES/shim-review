@@ -1,0 +1,11 @@
+50 events, PCR 7:
+  EV_EFI_VARIABLE_DRIVER_CONFIG  ccfc4bb32888a345  SecureBoot (1 bytes) 
+  EV_EFI_VARIABLE_DRIVER_CONFIG  09ea8b39edb7bb9d  PK (915 bytes) O=PROBE ONLY not for products,CN=PROBE PK
+  EV_EFI_VARIABLE_DRIVER_CONFIG  1142503be5989c87  KEK (917 bytes) O=PROBE ONLY not for products,CN=PROBE KEK
+  EV_EFI_VARIABLE_DRIVER_CONFIG  85ff170198b5b026  db (977 bytes) O=PROBE ONLY not for products,CN=PROBE stand-in ZWAF Secure Boot db 2026
+  EV_EFI_VARIABLE_DRIVER_CONFIG  1963d580fcc0cede  dbx (76 bytes) 
+  EV_SEPARATOR                   df3f619804a92fdb  
+  EV_EFI_VARIABLE_AUTHORITY      a398a4512ad4b759  db (949 bytes) O=PROBE ONLY not for products,CN=PROBE stand-in ZWAF Secure Boot db 2026
+  EV_EFI_VARIABLE_AUTHORITY      9f9ecc2c145e3a8a  SbatLevel (47 bytes) b'sbat,1,2099010100\nshim,4\ngrub,5\ngrub.proxmox,2\n'
+  EV_EFI_VARIABLE_AUTHORITY      c743563d8f960825  MokListRT (1453 bytes) O=PROBE ONLY not for products,CN=PROBE ZERODAY Secure Boot CA (test)
+PCR 7 sha256 replayed: e8deea339862aefcb15f762d3ac512ab7b64ed1fc64a7fc3e334d555f77c0412

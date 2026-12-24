@@ -1,0 +1,13 @@
+# R2-release-uki-as-signed: fw=strictnx db=zeroday-db,pub:secure-boot/db.crt,pub:lab/secure-boot-lab-2026.crt first=tca-shim.efi boot=rel-boot3.efi uki=rel-asis.efi mm=sub-mm.efi expect=refused 
+# qemu 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1), ovmf 2025.02-8+deb13u1 OVMF_CODE_4M.secboot.strictnx.fd, swtpm 0.7.1-1.5, TCG icount, -smp 1
+# BOOTX64.EFI = tca-shim.efi sha256 93d2263d0dfff772fc0b7601121b947920468db84631755c05b7b29f6a1feed9
+# systemd-bootx64.efi = rel-boot3.efi sha256 76035683843a1367a24fadf31765122ba3a4bf2fc2ea6d6fa293615d4067055b
+# test.efi = rel-asis.efi sha256 86a02136611e2f291195889a377f78f68646ede2b536d4f7c83ee450973eb6cf
+# mmx64.efi = sub-mm.efi sha256 ae32c4ad7fe2bf410f3e5a560ca3f6cb03ad13c5f4ba8053435bda6ae618c0b6
+# firmware db: zeroday-db,pub:secure-boot/db.crt,pub:lab/secure-boot-lab-2026.crt
+# result: refused: Verification failed: Security Policy Violation
+
+  [=3h    [=3h    [=3h  BdsDxe: loading Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+BdsDxe: starting Boot0001 "UEFI Non-Block Boot Device" from PciRoot(0x0)/Pci(0x2,0x0)
+Verification failed: Security Policy Violation
+   ../src/boot/boot.c:2560@image_start: Error loading \EFI\Linux\test.efi: Security violation

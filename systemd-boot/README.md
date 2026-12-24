@@ -138,7 +138,7 @@ docker build --target artifacts --output out systemd-boot
 
 Both are unsigned here. Once Microsoft has signed our shim, we sign `systemd-bootx64.efi` with the
 ZERODAY vendor signing key in a separate step, in the key vault that holds the key (until then our
-images boot it signed with our firmware db keys). `linuxx64.efi.stub` is never signed on its own:
+images boot it signed with our firmware db key). `linuxx64.efi.stub` is never signed on its own:
 each unified kernel image is built on it, and we sign the image. With MokManager (`mmx64.efi`),
 these are all the binaries the vendor key signs; fallback (`fbx64.efi`) is built but neither
 installed nor signed. The hashes below are those of the binaries before signing.
@@ -171,4 +171,5 @@ built with `SOURCE_DATE_EPOCH` as their PE timestamp. We built this recipe twice
 (`docker build --no-cache`), with byte-identical results; `build.log` is the second build.
 
 The UKIs of ZWAF 0.1.150 to 0.1.152 hold the stub of our tag `zeroday-shim-x86_64-20261218` (`961625c0...`), which
-differs only by `stub-baseline-x86-64.patch`. The UKIs we sign with the vendor key will be built on the stub here.
+differs only by `stub-baseline-x86-64.patch`. Those of 0.1.153 and 0.1.154 hold the stub here, and
+so will the UKIs we sign with the vendor key.

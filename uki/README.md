@@ -1,12 +1,16 @@
 # The ZWAF unified kernel image: command line and initrd
 
 Our shim starts systemd-boot, which starts one unified kernel image (UKI) per ZWAF version. This
-file gives the kernel command line and the initrd units of the current release, ZWAF 0.1.152, and of
+file gives the kernel command line and the initrd units of ZWAF 0.1.152, the release tested here, and of
 its installer. They were read from that version's UKI, `zwaf_0.1.152.efi` (SHA256
-`86a02136611e2f291195889a377f78f68646ede2b536d4f7c83ee450973eb6cf`, as signed today with our
+`86a02136611e2f291195889a377f78f68646ede2b536d4f7c83ee450973eb6cf`, as released, signed with our
 field lab key and our firmware db key): the `.cmdline` section, and the archives of the `.initrd` section. mkosi builds the
 UKI from the appliance image's configuration: `mkosi.conf` (`KernelCommandLine=`, `UnifiedKernelImages=`),
 mkosi's default initrd, and `mkosi.finalize`, which adds an initrd archive of our own.
+
+In 0.1.153 and 0.1.154, the current release, the appliance's UKI is signed with our firmware db key
+alone. Its command line differs only in `<roothash>` and `<version>`, and the list of unit files, unit
+links and generators in its initrd is the same.
 
 ## Kernel command line
 

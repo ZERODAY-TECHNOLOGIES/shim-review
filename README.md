@@ -96,10 +96,9 @@ disk's option to enrol the updated Microsoft certificates: Hardware, EFI Disk, D
 Certificates).
 
 Where ZERODAY sets the keys, we use our own and need no shim: the ZWAF R28 hardware appliance (key enrolment at the
-factory prepared; the first units ship with the first order), and AWS. The AWS images we publish carry our production keys in the AMI's UEFI store, so they need no shim. (AMIs
-published before the production keys carry our field lab key instead, described under key custody below.)
-Appliances installed from our images up to version 0.1.133 also run with that field lab key as PK, KEK and db; they
-would get the shim and our revocations through a planned migration to our production keys, which is not built yet.
+factory prepared; the first units ship with the first order), and AWS. The AWS images we publish carry our production keys in the AMI's UEFI store, so they need no shim.
+Our images up to version 0.1.133 enrolled our field lab key (described under key custody below) as PK, KEK and db. No
+appliance installed from them exists outside our company, so there is nothing to migrate to our production keys.
 
 *******************************************************************************
 ### Why are you unable to reuse shim from another distro that is already signed?
@@ -433,28 +432,30 @@ This is in place and we checked it on 2026-12-18: an activation without approval
 reach the CA key. Issuing certificates and routine signing are therefore separate permissions on separate keys,
 although both keys are in one vault.
 
-Two more keys sign our binaries today, on firmware where ZERODAY sets the keys. Neither is in the vault and neither
-is embedded in the shim. Neither certificate has an Extended Key Usage extension (they have basicConstraints
+One more key signs our binaries today, on firmware where ZERODAY sets the keys, and a second one did up to ZWAF
+0.1.152. Neither is in the vault and neither is embedded in the shim. Neither certificate has an Extended Key Usage extension (they have basicConstraints
 CA:TRUE and the two key identifiers, no key usage), and this shim is built with ENABLE_CODESIGN_EKU=1, so it refuses a binary that carries only
 their signatures, even where the firmware db holds the certificates: in our tests shim refused the
 systemd-boot and the UKI of ZWAF 0.1.152 as released, with both certificates in db (tests/, cases R1 and R2). An
-earlier version of this answer said that shim accepts such a binary; that was wrong. Of our three signatures only the
-vendor key's counts under shim.
+earlier version of this answer said that shim accepts such a binary; that was wrong. Of these three keys only the
+vendor key's signature counts under shim.
 - The firmware db key "ZWAF Secure Boot db 2026" (RSA 2048). Its certificate is in the db of appliances that run with
   our own PK, KEK and db: the ZWAF R28 hardware appliance (key enrolment at the factory prepared; the first units
   ship with the first order), the AWS images we publish with our production keys, and appliances installed from our
-  images after version 0.1.133 on a firmware in setup mode. It signs systemd-boot and every UKI, as their second
-  signature.
+  images after version 0.1.133 on a firmware in setup mode. It signs systemd-boot and every UKI: from
+  0.1.153 on it is their only signature, from 0.1.134 to 0.1.152 it was the second.
 - The field lab key "ZWAF LAB Secure Boot (not for products)" (RSA 2048). Appliances installed from our images up to
-  version 0.1.133 enrolled it as their PK, KEK and db, so it signs every image for customers, as its first signature.
-  It stays until those appliances have moved to our production keys, through the planned migration mentioned above.
+  version 0.1.133 enrolled it as their PK, KEK and db, so up to 0.1.152 it signed every image for customers, from
+  0.1.134 on as the first of two signatures. Since 0.1.153 it signs none: no such appliance exists outside our company.
+  The key itself is not destroyed yet.
 
 Who can use them. The private keys of the db 2026 key, the field lab key, the PK and the KEK are files on ZERODAY's
 release machine, in Teodor-Cristian Radoi's account, and only he can use them. A copy of the field lab key is kept
 with the production keys; the PK and KEK also have an offline copy. The PK and KEK sign key database updates only,
-never an image, and no build step mounts them. Builds use the db key and the field lab key read-only, only in
-signing and check steps that have no network: the db key alone in its directory, the field lab key's volume in four
-such steps. The build works this way since 2026-12-18, and 0.1.150 was the first image built so. Until then the image
+never an image, and no build step mounts them. Builds use the db key read-only, alone in its directory,
+only in signing and check steps that have no network. The build works this way since 2026-12-18, and 0.1.150 was the
+first image built so. From then up to 0.1.152 four such steps also mounted the field lab key's volume, read-only; since
+0.1.153 no build step mounts it. Until 2026-12-18 the image
 build step (mkosi, with network) mounted the field lab key's volume writable, and the update bundle's signing steps
 (without network) mounted the whole directory of our release key, which also holds the PK, KEK, db key and the copy of the field lab key; they now mount the release key file alone.
 
@@ -462,7 +463,7 @@ Who manages the vault. Teodor-Cristian Radoi owns the subscription that holds it
 rights; role changes there are recorded in the subscription's Activity log, and changes to the PIM groups in Entra's
 audit logs.
 
-The factory db prepared for the ZWAF R28 holds, beside our db certificate, Microsoft Corporation UEFI CA 2011 and
+The factory db prepared for the ZWAF R28 holds, beside our db certificate and our CA, Microsoft Corporation UEFI CA 2011 and
 Microsoft Option ROM UEFI CA 2023 (for the option ROMs of network and storage cards); its dbx is left as the firmware
 ships it.
 
@@ -541,8 +542,8 @@ systemd-stub.zeroday is at generation 2 because the stub's SMBIOS fix (below) is
 systemd-stub.zeroday,2 revokes the UKIs built on our earlier stub (0.1.148 and 0.1.149). systemd-boot.zeroday stays
 at 1.
 
-Our UKI, here that of ZWAF 0.1.152, the current release (0.1.150 was the first built on this stub; ukify merges the
-stub's entries, the kernel's and our uki.zeroday entry; the kernel line follows the AlmaLinux kernel in each version):
+Our UKI, here that of ZWAF 0.1.152, the release tested here (ukify merges the stub's entries, the kernel's and our
+uki.zeroday entry; the kernel line follows the AlmaLinux kernel in each version):
 ```
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 systemd-stub,1,The systemd Developers,systemd,257,https://systemd.io/
@@ -551,6 +552,10 @@ systemd-stub.zeroday,2,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,m
 kernel.almalinux,1,AlmaLinux,kernel-core,6.12.0-264.28.1.el10_3.x86_64,mailto:security@almalinux.org
 uki.zeroday,1,ZERODAY TECHNOLOGIES,zwaf,0.1.152,mailto:security@zer0day.ro
 ```
+In the current release, ZWAF 0.1.154, only the last two lines differ: the kernel is 6.12.0-264.29.1.el10_3.x86_64 and
+the version 0.1.154. 0.1.150 was the first version on a stub with systemd-stub.zeroday,2; 0.1.153 is the first on
+exactly the stub in this repository, which adds stub-baseline-x86-64.patch.
+
 The installer's UKI carries the same lines. The kernel command lines and the units of both initrds are in
 uki/README.md.
 
@@ -644,7 +649,7 @@ No.
 *******************************************************************************
 ### What kernel are you using? Which patches and configuration does it include to enforce Secure Boot?
 *******************************************************************************
-AlmaLinux 10.3 kernel-core (6.12.0-264.28.1.el10_3 in version 0.1.152), unchanged, inside our signed UKI. When AlmaLinux publishes a kernel
+AlmaLinux 10.3 kernel-core (6.12.0-264.28.1.el10_3 in version 0.1.152, 6.12.0-264.29.1.el10_3 in 0.1.153 and 0.1.154), unchanged, inside our signed UKI. When AlmaLinux publishes a kernel
 security update we build, sign and ship a new image.
 
 *******************************************************************************
@@ -683,10 +688,11 @@ systemd.firstboot=off systemd.gpt_auto=0 systemd.import_credentials=no lockdown=
 systemd-boot beside it, the installer's UKI in EFI/Linux, signed with the vendor key.
 
 **Boot chain today and with this shim.** Today our images boot systemd-boot directly, on firmware where ZERODAY sets
-the keys. systemd-boot and each UKI carry two signatures, the field lab key's first and the db 2026 key's second; the
-firmware takes the first one its db allows. Once Microsoft signs this shim, the image puts shim at
+the keys. From 0.1.153 on, systemd-boot and each UKI carry one signature, the db 2026 key's. From 0.1.134 to 0.1.152
+they carried two, the field lab key's first and the db 2026 key's second; the firmware takes the first one its db
+allows. Once Microsoft signs this shim, the image puts shim at
 EFI/BOOT/BOOTX64.EFI with systemd-boot and MokManager beside it. We plan to append the vendor key's signature to
-systemd-boot and the UKIs after the two they carry, so that the firmware of the appliances that start them directly
+systemd-boot and the UKIs after the one they carry, so that the firmware of the appliances that start them directly
 today keeps taking, and measuring into PCR 7, the same signature; MokManager carries the vendor key's alone.
 Appliances that run with our own PK, KEK and db do not trust the Microsoft UEFI CA 2023, so we append a signature of
 our own to the Microsoft-signed shim (cases M01 and M03, described in the NX answer), first the db 2026 key's. What
@@ -702,37 +708,48 @@ kernel and 16.1 booted it.
 | Today, without shim | db (the certificate that allowed systemd-boot) | `05283e0ac95669ee63c2400b1b5922915eac336a100e8a09bcee79b01dad840b` |
 | Through shim | db (the certificate that allowed shim), SbatLevel, MokListRT (our CA) | `bc7135093ae16e494ebd0fd488438d467c0af6599c226191eb1687f2e76a3aaf` |
 
-Adding the vendor signature as the third to the files changes nothing by itself: the firmware still takes the signature
-it took before, and PCR 7 stays the same (case P3). The step to shim does change PCR 7, so an update that brings shim to an existing appliance must first
-reseal what its TPM holds (the key of /var among them) to the new value. That is planned, not built yet; new
+Adding the vendor signature after those the files carry changes nothing by itself: the firmware still takes the signature
+it took before, and PCR 7 stays the same (case P3, with the 0.1.152 files, where it was the third). The step to shim does change PCR 7, so an update that brings shim to an existing appliance must first
+reseal what its TPM holds (the key of /var among them) to the new value. That is planned, not built yet: what
+0.1.154 prepares the TPM for is a change of db or dbx (below), not this one. New
 installations are sealed with shim in place, as in case F2, where the appliance sealed /var under shim at its first
 start. The values above are of the test machine, where PK, KEK and part of db are test certificates. The db event also
 differs between the two rows there, because a test key stands in for the db 2026 key on the shim; with the real key it
 is the same certificate in both, and only the two new events are added.
 
 **Firmware keys and dbx, per appliance generation.** This concerns only appliances whose firmware holds our own keys.
-On machines with Microsoft's keys we change neither db nor dbx. Nothing below is built yet, except where it says
-"today".
+On machines with Microsoft's keys we change neither db nor dbx. The "planned" columns are not built yet; the status
+below says what is.
 
 | Appliances | PK, KEK and db today | Signature the firmware takes today | Planned in db | Planned in dbx |
 |---|---|---|---|---|
-| Installed from images up to 0.1.133, and AWS images published before the production keys | the field lab certificate, as all three | the first, field lab key | the migration to our production PK, KEK and db; the field lab certificate then leaves db | the field lab certificate, only once no image carries its signature |
-| Installed from images after 0.1.133 on a firmware in setup mode, and AWS images with the production keys | our production PK and KEK; db: db 2026 | the second, db 2026 key | our CA added, then the db 2026 certificate removed | the db 2026 certificate, only once no image carries its signature |
-| ZWAF R28 hardware appliance (first units ship with the first order) | our production PK and KEK; db: db 2026, Microsoft Corporation UEFI CA 2011 and Microsoft Option ROM UEFI CA 2023 | the second, db 2026 key | as the row above; the two Microsoft certificates stay | as the row above, beside the firmware's own dbx |
+| Installed from images up to 0.1.133 (none exists outside our company) | the field lab certificate, as all three | the field lab key's; from 0.1.153 on no image carries it, so these appliances cannot take the new releases | nothing planned | nothing planned |
+| Installed from images 0.1.134 to 0.1.152 on a firmware in setup mode, and the AWS images (the published one is 0.1.152) | our production PK and KEK; db: db 2026, and our CA once an administrator has run the update of 0.1.154 | the db 2026 key's | the db 2026 certificate removed | the db 2026 certificate, only once no image carries its signature |
+| Installed from images from 0.1.153 on, on a firmware in setup mode | our production PK and KEK; db: db 2026 and our CA | the db 2026 key's | as the row above | as the row above |
+| ZWAF R28 hardware appliance (first units ship with the first order) | our production PK and KEK; db: db 2026, our CA, Microsoft Corporation UEFI CA 2011 and Microsoft Option ROM UEFI CA 2023 | the db 2026 key's | as the row above; the two Microsoft certificates stay | as the row above, beside the firmware's own dbx |
 
 The order matters: a firmware refuses a file when dbx holds the certificate of any of its signatures, even if db
 allows another one (in our tests OVMF refused a UKI signed with both the db key and the vendor key once the db
 certificate was in dbx, case D1, and a shim that carries our db key's signature beside Microsoft's, case D3; started
 through shim, that UKI still ran on its vendor signature, case D4). So our images stop carrying a key's signature before its certificate goes to dbx. If a single flawed image has to be revoked
-on these appliances earlier, dbx takes the SHA256 Authenticode hashes of its systemd-boot or UKI instead.
+on these appliances earlier, dbx takes the SHA256 Authenticode hashes of its systemd-boot or UKI instead (not built yet, see the status).
 
-Status on 2026-12-24:
-- the KEK-signed db and dbx updates: not built yet, next on our list, no date set. A change to db or dbx changes PCR 7,
-  so the appliance must first reseal what its TPM holds to the new value;
-- the migration from the field lab key: not built yet, next on our list, no date set. Until then that key keeps signing
-  every image for customers, as the first signature. Up to 2026-12-18 our image build, a step with network, mounted the volume that
-  holds it writable (see the key custody answer); the migration is what ends the trust in it;
-- neither is part of the trust in this shim: it embeds our CA only, and refuses what those two keys sign.
+Status on 2026-12-24, with ZWAF 0.1.154:
+- the KEK-signed db update: built in 0.1.154. On an installed appliance an administrator starts it, and it appends our
+  CA to db. A change to db or dbx changes PCR 7, so before the write the appliance works out the new value and prepares
+  its TPM keys for it. Tested in virtual machines on OVMF and on one EC2 instance, not on physical hardware;
+- the KEK-signed dbx update: the same code takes one that adds certificates. It refuses one that holds hashes, so the
+  revocation of a single image on these appliances is not built yet. We have issued no dbx update;
+- the field lab key: it signs no image since 0.1.153, and no build step mounts it. Up to 2026-12-18 our image build, a
+  step with network, mounted the volume that holds it writable (see the key custody answer). No migration is built,
+  since no appliance that trusts the key exists outside our company. The key is not destroyed yet;
+- an update is refused before it is installed if the appliance's firmware would not accept the signature of its UKI
+  (built in 0.1.153; the installed version makes this check);
+- not built yet, no date set: the step of an existing appliance to shim, the vendor key's signature on the boot files,
+  the preparation of the TPM keys for a release that the firmware accepts through another db entry than today's, and
+  with it the retirement of the db 2026 certificate (its removal from db, or its entry in dbx);
+- none of this is part of the trust in this shim: it embeds our CA only, and refuses what only the db 2026 key or the
+  field lab key signs.
 
 **Revocation.** From 0.1.148 on, every binary that shim loads, directly or through systemd-boot, carries an SBAT entry
 of ours, and every security fix in it raises that entry's generation: systemd-boot.zeroday for systemd-boot, systemd-stub.zeroday
@@ -755,11 +772,12 @@ our own keys, the UKIs up to 0.1.147 can be revoked only through dbx or by retir
    2024040900. Our entry has to be in the upstream file: a later upstream payload without it, written by any newer
    shim, would replace one that only our shim carried.
    We have not sent such a request and see no need for one today: the vendor key has signed no UKI and no systemd-boot
-   yet, and shim refuses one that carries only our two other signatures, so there is nothing to revoke.
+   yet, and shim refuses one that carries only our other keys' signatures, so there is nothing to revoke.
 2. Appliances that run with our own PK, KEK and db (the ZWAF R28 hardware appliance, the AWS images we publish with
    our production keys, appliances installed from our images after version 0.1.133 on a firmware in setup mode): a
-   dbx update with the revoked binaries' hashes, signed with our KEK (which never signs an image) and delivered with an
-   image update. This route is planned, not built yet (status above).
+   dbx update with the revoked binaries' hashes, signed with our KEK (which never signs an image), delivered with an
+   image update and started by an administrator. This route is not complete: 0.1.154 has the mechanism, but it takes
+   certificates only, not hashes (status above).
 
 **An older A/B slot with an unrevoked UKI.** The appliance keeps the previous version's UKI on the ESP, so that a
 failed update can fall back to it. That UKI is signed and, until it is revoked, boots if it is chosen. If its version

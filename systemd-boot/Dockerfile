@@ -14,9 +14,11 @@
 # keeps AlmaLinux's SBAT entry next to ours, stub-sbat-padding.patch, upstream systemd's
 # padding of the stub's .sbat section to 1024 bytes (room for the unified kernel image's SBAT
 # entries), stub-no-smbios-cmdline.patch, which makes the stub ignore the SMBIOS string
-# io.systemd.stub.kernel-cmdline-extra when Secure Boot is enabled, and
-# stub-sbat-generation.patch, which raises the stub's own SBAT generation for that fix. The check stage compares
-# the AlmaLinux entry with AlmaLinux's own systemd-boot-unsigned binaries.
+# io.systemd.stub.kernel-cmdline-extra when Secure Boot is enabled,
+# stub-sbat-generation.patch, which raises the stub's own SBAT generation for that fix, and
+# stub-baseline-x86-64.patch, which keeps libgcc's popcnt out of the stub. The check stage compares
+# the AlmaLinux entry with AlmaLinux's own systemd-boot-unsigned binaries, and fails if a binary
+# holds an instruction that baseline x86-64 does not have.
 # Toolchain: AlmaLinux 10.3 packages at fixed versions.
 
 FROM almalinux:10.3@sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375 AS build
@@ -63,7 +65,8 @@ RUN curl -fsSLO https://vault.almalinux.org/10.3/BaseOS/Source/Packages/systemd-
  && echo '8da506d9ddcdaee7830a3bb8c378da358c179a8549bcf90ac6ff295576675f27  systemd-257-33.el10.alma.2.src.rpm' | sha256sum -c - \
  && rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-AlmaLinux-10 \
  && rpm -Kv systemd-257-33.el10.alma.2.src.rpm \
- && rpm -K systemd-257-33.el10.alma.2.src.rpm | grep -q ': digests signatures OK$' \
+ && rpm -K systemd-257-33.el10.alma.2.src.rpm > /tmp/rpm.status \
+ && grep -q ': digests signatures OK$' /tmp/rpm.status \
  && test "$(rpm -qp --qf '%{BUILDTIME}' systemd-257-33.el10.alma.2.src.rpm)" = "$SOURCE_DATE_EPOCH"
 
 # The SRPM's patches in the spec's order, each applied with git apply --index and committed,
@@ -129,6 +132,17 @@ RUN cd systemd-257 \
  && git commit -q -m stub-sbat-generation.patch \
  && git show --stat --format='applied %s' HEAD
 
+# systemd's meson compiles the EFI targets with -march=x86-64, but the stub's splash code calls
+# __popcountdi2, and AlmaLinux 10's libgcc is built for x86-64-v3: its __popcountdi2 is a popcnt
+# instruction. This patch counts the bits in plain C.
+COPY stub-baseline-x86-64.patch /build/
+RUN cd systemd-257 \
+ && export GIT_AUTHOR_DATE="@$SOURCE_DATE_EPOCH" GIT_COMMITTER_DATE="@$SOURCE_DATE_EPOCH" \
+ && git update-index -q --refresh \
+ && git apply --index -p1 ../stub-baseline-x86-64.patch \
+ && git commit -q -m stub-baseline-x86-64.patch \
+ && git show --stat --format='applied %s' HEAD
+
 # The EFI targets only. Every optional feature off, the boot loader on, the version tag and
 # the SBAT vendor entries (systemd-boot.zeroday, systemd-stub.zeroday) ours. -Dvcs-tag=false
 # keeps "-g<commit>" of the patch tree out of the version string, so it reads exactly
@@ -159,9 +173,27 @@ RUN mkdir /alma && cd /alma \
       || curl -fsSLO "https://vault.almalinux.org/10.3/AppStream/x86_64/os/Packages/$rpm"; } \
  && echo "cc6ada9bff3821d36652f625214a5249e2756d57a682dae94a8cb62a02728d68  $rpm" | sha256sum -c - \
  && rpm -Kv "$rpm" \
- && rpm -K "$rpm" | grep -q ': digests signatures OK$' \
+ && rpm -K "$rpm" > /tmp/rpm.status \
+ && grep -q ': digests signatures OK$' /tmp/rpm.status \
  && rpm2cpio "$rpm" | cpio -idm --quiet \
  && cp usr/lib/systemd/boot/efi/systemd-bootx64.efi usr/lib/systemd/boot/efi/linuxx64.efi.stub /alma/
+# Baseline x86-64 only: no instruction of x86-64-v2 or later (int: general purpose ones, sse: SSE3 to
+# SSE4.2, AES and SHA, and everything VEX or EVEX coded). A failed or empty disassembly counts as a
+# failure, not as "none found".
+RUN cd systemd-257/build/src/boot \
+ && int='andn|bextr|blsi|blsmsk|blsr|bzhi|lzcnt|movbe|mulx|pdep|pext|rorx|sarx|shlx|shrx|tzcnt|popcnt|crc32|cmpxchg16b|adcx|adox' \
+ && sse='addsub|p?h(add|sub)|lddqu|mov(ddup|shdup|sldup|ntdqa)|pshufb|palignr|pabs|psign|pmulhrsw|pmaddubsw|p?blend|dpp[sd]|extractps|insertps|mpsadbw|packusdw|pcmp(eqq|gtq|[ei]str)|p(extr|insr)[bdq]|phminpos|pm(ax|in)(sb|sd|uw|ud)|pmov[sz]x|pmul(dq|ld)|ptest|round[ps]|aes|pclmul|sha(1|256)' \
+ && newer="[[:space:]](($int)[bwlq]?([[:space:]]|\$)|($sse)[a-z0-9]*[[:space:]]|v[a-z0-9]+[[:space:]].*%[xyz]mm)" \
+ && for f in systemd-bootx64.efi linuxx64.efi.stub; do \
+      objdump -d --no-show-raw-insn "$f" > /tmp/dis.txt || { echo "$f: objdump failed"; exit 1; }; \
+      all="$(grep -cE '^ *[0-9a-f]+:[[:space:]]+[a-z]' /tmp/dis.txt)"; \
+      [ "${all:-0}" -ge 1000 ] || { echo "$f: only ${all:-0} instructions disassembled"; exit 1; }; \
+      n="$(grep -cE "$newer" /tmp/dis.txt)"; \
+      echo "$f: $all instructions, $n beyond baseline x86-64"; \
+      [ "$n" = 0 ] || { grep -m 20 -E "$newer" /tmp/dis.txt; \
+                        echo "$f is not baseline x86-64"; exit 1; }; \
+    done
+
 # objcopy writes the .sbat section to a separate file: without an output file it would
 # rewrite the binary in place.
 RUN cd systemd-257/build/src/boot \

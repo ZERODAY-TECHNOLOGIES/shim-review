@@ -1,0 +1,65 @@
+Count the splash image's channel masks in plain C
+
+systemd's meson compiles the EFI targets with -march=x86-64, but read_channel_maks() in
+src/boot/splash.c uses popcount(). Without popcnt in the target GCC calls libgcc's
+__popcountdi2(), and AlmaLinux 10's libgcc is built for x86-64-v3, so the stub ended up
+with a popcnt instruction. A processor without popcnt (baseline x86-64) would stop on it
+with an invalid opcode when a UKI's splash image is a 16 or 32 bit BMP with channel
+masks. The same function's __builtin_ctz() gives four "rep bsf", which disassemble as
+tzcnt; they are safe on any processor, since the masks are not zero, but look like BMI1
+to a check. Both are now simple loops over the 32 bits, with the same results for every
+mask that is not zero. Only the stub has this code: systemd-bootx64.efi does not change.
+
+--- a/src/boot/splash.c
++++ b/src/boot/splash.c
+@@ -126,6 +126,24 @@ static EFI_STATUS bmp_parse_header(
+         return EFI_SUCCESS;
+ }
+ 
++/* Plain C on purpose: without popcnt in the target GCC calls libgcc's __popcountdi2(), and a libgcc built for
++ * x86-64-v3 implements that with popcnt, which not every x86-64 processor has. */
++static unsigned mask_shift(uint32_t mask) {
++        unsigned n = 0;
++
++        while (n < 32 && (mask & (UINT32_C(1) << n)) == 0)
++                n++;
++        return n;
++}
++
++static unsigned mask_bits(uint32_t mask) {
++        unsigned n = 0;
++
++        for (unsigned i = 0; i < 32; i++)
++                n += (mask >> i) & 1;
++        return n;
++}
++
+ enum Channels { R, G, B, A, _CHANNELS_MAX };
+ static void read_channel_maks(
+                 const struct bmp_dib *dib,
+@@ -139,17 +157,17 @@ static void read_channel_maks(
+                 channel_mask[R] = dib->channel_mask_r;
+                 channel_mask[G] = dib->channel_mask_g;
+                 channel_mask[B] = dib->channel_mask_b;
+-                channel_shift[R] = __builtin_ctz(dib->channel_mask_r);
+-                channel_shift[G] = __builtin_ctz(dib->channel_mask_g);
+-                channel_shift[B] = __builtin_ctz(dib->channel_mask_b);
+-                channel_scale[R] = 0xff / ((1 << popcount(dib->channel_mask_r)) - 1);
+-                channel_scale[G] = 0xff / ((1 << popcount(dib->channel_mask_g)) - 1);
+-                channel_scale[B] = 0xff / ((1 << popcount(dib->channel_mask_b)) - 1);
++                channel_shift[R] = mask_shift(dib->channel_mask_r);
++                channel_shift[G] = mask_shift(dib->channel_mask_g);
++                channel_shift[B] = mask_shift(dib->channel_mask_b);
++                channel_scale[R] = 0xff / ((1 << mask_bits(dib->channel_mask_r)) - 1);
++                channel_scale[G] = 0xff / ((1 << mask_bits(dib->channel_mask_g)) - 1);
++                channel_scale[B] = 0xff / ((1 << mask_bits(dib->channel_mask_b)) - 1);
+ 
+                 if (dib->size >= SIZEOF_BMP_DIB_RGBA && dib->channel_mask_a != 0) {
+                         channel_mask[A] = dib->channel_mask_a;
+-                        channel_shift[A] = __builtin_ctz(dib->channel_mask_a);
+-                        channel_scale[A] = 0xff / ((1 << popcount(dib->channel_mask_a)) - 1);
++                        channel_shift[A] = mask_shift(dib->channel_mask_a);
++                        channel_scale[A] = 0xff / ((1 << mask_bits(dib->channel_mask_a)) - 1);
+                 } else {
+                         channel_mask[A] = 0;
+                         channel_shift[A] = 0;

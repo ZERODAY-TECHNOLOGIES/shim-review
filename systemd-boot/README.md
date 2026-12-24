@@ -18,10 +18,11 @@ AlmaLinux's systemd source package, the one the appliance's systemd comes from:
 The package holds the upstream systemd 257 tarball and 900 patches. The Dockerfile applies them
 in the spec's order, each with `git apply --index` and a commit, as the spec's
 `%autosetup -S git` does, then the one command the spec's `%prep` runs after it (`sed` on
-`sysusers.d`). We add four patches of our own, all below: `sbat-almalinux.patch` and
+`sysusers.d`). We add five patches of our own, all below: `sbat-almalinux.patch` and
 `stub-sbat-padding.patch` for the SBAT data, `stub-no-smbios-cmdline.patch`, which makes the stub
-ignore an SMBIOS addition to the kernel command line under Secure Boot, and
-`stub-sbat-generation.patch`, which raises the stub's SBAT generation for that fix.
+ignore an SMBIOS addition to the kernel command line under Secure Boot,
+`stub-sbat-generation.patch`, which raises the stub's SBAT generation for that fix, and
+`stub-baseline-x86-64.patch`, which keeps instructions beyond baseline x86-64 out of the stub.
 
 ## SBAT entries
 
@@ -74,6 +75,23 @@ with `systemd-stub.zeroday,2` then revokes every UKI built on our earlier stub. 
 `sbat-generations` records the current generation of each of our SBAT entries (`systemd-boot.zeroday`,
 `systemd-stub.zeroday`, `uki.zeroday`) and the security version of the ZWAF image from which it holds.
 The two patches change only the stub: `systemd-bootx64.efi` is the same binary as before them.
+
+## Baseline x86-64
+
+AlmaLinux 10's gcc builds for x86-64-v3 by default. systemd's EFI build passes `-march=x86-64` itself
+(`efi_arch_c_args` in `src/boot/meson.build`), so `systemd-bootx64.efi` never held a newer instruction. Our earlier
+stub (`961625c0...`) held five, all in `read_channel_maks()` in `src/boot/splash.c`:
+
+- four `tzcnt`, from `__builtin_ctz()`: gcc writes `rep bsf` for generic tuning even at `-march=x86-64`. A CPU
+  without BMI1 runs it as `bsf`, with the same result for a non-zero input;
+- one `popcnt`, from `__builtin_popcount()`: without the instruction gcc calls `__popcountdi2` in libgcc, and
+  AlmaLinux builds its libgcc for x86-64-v3. This one is an invalid opcode on a CPU without POPCNT.
+
+They run only for a splash image that is a BMP with colour masks; ZWAF's is not. `stub-baseline-x86-64.patch`
+replaces the two builtins there with plain loops, which give the same values for every non-zero mask (we compared
+all of them). `systemd-bootx64.efi` is unchanged by it.
+
+The check stage disassembles both binaries and fails on any instruction beyond baseline x86-64.
 
 ## Build options
 
@@ -128,7 +146,7 @@ installed nor signed. The hashes below are those of the binaries before signing.
 | File | SHA256 | DllCharacteristics |
 |---|---|---|
 | `systemd-bootx64.efi` | `59f7ce50fd23d44f94c2e488931df03363325cadb6ba6ccf506e6b9d36c5422d` | `0x0160` |
-| `linuxx64.efi.stub` | `961625c0450a41d076f446bd1a6501c822f402af5ee2799b9801532f3b7409c2` | `0x0160` |
+| `linuxx64.efi.stub` | `517596f8c6760966e7c4511e0992c99a4fe246195c5dd062f44a1fa24e382d07` | `0x0160` |
 
 `.sbat` of `systemd-bootx64.efi`:
 
@@ -149,7 +167,8 @@ systemd-stub.zeroday,2,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,m
 ```
 
 DllCharacteristics `0x0160` is DYNAMIC_BASE, HIGH_ENTROPY_VA and NX_COMPAT. Both binaries are
-built with `SOURCE_DATE_EPOCH` as their PE timestamp. ZWAF's own repository built this recipe twice
-from nothing on 2026-12-18 (`docker build --target artifacts`, then its `reproduce.sh`, which
-checks the committed files), with byte-identical results, and this repository's
-`docker build --no-cache` (`build.log`) gave the same two hashes.
+built with `SOURCE_DATE_EPOCH` as their PE timestamp. We built this recipe twice from nothing on 2026-12-24
+(`docker build --no-cache`), with byte-identical results; `build.log` is the second build.
+
+The UKIs of ZWAF 0.1.150 to 0.1.152 hold the stub of our tag `zeroday-shim-x86_64-20261218` (`961625c0...`), which
+differs only by `stub-baseline-x86-64.patch`. The UKIs we sign with the vendor key will be built on the stub here.

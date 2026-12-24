@@ -181,10 +181,18 @@ https://github.com/ZERODAY-TECHNOLOGIES/shim-review (this repository). The shim 
 ### What patches are being applied and why:
 Mention all the external patches and build process modifications, which are used during your building process, that make your shim binary be the exact one that you posted as part of this application.
 *******************************************************************************
-None. Only build settings: VENDOR_CERT_FILE (our CA), DEFAULT_LOADER=\systemd-bootx64.efi, ENABLE_CODESIGN_EKU=1,
-POST_PROCESS_PE_FLAGS=-n (NX_COMPAT), SOURCE_DATE_EPOCH set to the 16.1 release date for a reproducible build, and our
-SBAT entry in data/sbat.zeroday.csv. shim 16.1 is the latest upstream release as of 2026-12-16; if a newer
-release appears before review, we will rebuild on it.
+None. Only build settings:
+- CC='gcc -march=x86-64 -mtune=generic'. AlmaLinux 10's gcc builds for x86-64-v3 when no -march is given, and shim's
+  Makefile gives none, so our earlier binaries (tag zeroday-shim-x86_64-20261218 and before) held BMI1, BMI2 and MOVBE
+  instructions and stopped with #UD on a CPU older than Haswell. CC also reaches the gnu-efi that shim builds. The
+  Dockerfile's check stage now disassembles the three binaries and fails on any instruction beyond baseline x86-64;
+  systemd-boot/Dockerfile does the same for systemd-boot and the stub.
+- POST_PROCESS_PE_FLAGS='-n -x': -n sets NX_COMPAT, -x makes shim's own NX compatibility checks fatal.
+- VENDOR_CERT_FILE (our CA), DEFAULT_LOADER=\systemd-bootx64.efi, ENABLE_CODESIGN_EKU=1, SOURCE_DATE_EPOCH set to the
+  16.1 release date for a reproducible build, and our SBAT entry in data/sbat.zeroday.csv.
+
+shim 16.1 is the latest upstream release as of 2026-12-24 (17.0-rc1 is a release candidate); if a newer release
+appears before review, we will rebuild on it.
 
 *******************************************************************************
 ### Do you have the NX bit set in your shim? If so, is your entire boot stack NX-compatible and what testing have you done to ensure such compatibility?
@@ -194,26 +202,53 @@ See https://techcommunity.microsoft.com/t5/hardware-dev-center/nx-exception-for-
 Yes. shimx64.efi, mmx64.efi and fbx64.efi (all three in this repository) have NX_COMPAT (0x0100); our systemd-boot and systemd-stub have 0x0160;
 the AlmaLinux kernel has NX_COMPAT.
 
-What we have tested so far, on 2026-12-15, is a probe of the chain, not the submitted binaries: QEMU (TCG) with OVMF
-(edk2 20260221) and swtpm. Shim 16.1 was built with a test vendor CA and signed with test certificates standing in for
-Microsoft's UEFI CAs and for our db key; systemd-boot and the stub were a pre-final build from the same AlmaLinux
-source package (without any of our four patches, with RHEL's pending systemd pull request #174); the UKI was a probe
-image, the appliance's kernel with a small initrd that prints the Secure Boot state, SbatLevelRT and the PCRs, then
-powers off. 19 cases, M01 to M19:
+The build runs shim's own NX checks as errors (post-process-pe -x). On 2026-12-24 we tested the submitted binaries
+in QEMU 10.0.13 (TCG) with a swtpm TPM and Debian's OVMF 2025.02-8+deb13u1, Secure Boot on, with its normal firmware
+(OVMF_CODE_4M.secboot.fd) and its strict NX one (OVMF_CODE_4M.secboot.strictnx.fd). Test keys stand in for
+Microsoft's signature, our vendor key and our db key: the vendor key signed nothing for these tests. Every case, with
+its console log, PCR 7 events and the scripts, is in tests/.
+
+CPU models, shim, systemd-boot and a UKI on our stub, to userspace. This UKI holds a small initrd that reports the
+boot, and Debian's kernel, because AlmaLinux 10's kernel itself needs x86-64-v3:
+
+| -cpu | shim of our earlier tag, normal firmware | this shim, normal firmware | this shim, strict NX |
+|---|---|---|---|
+| qemu64 | #UD | boots | boots |
+| Nehalem | #UD | boots | boots |
+| IvyBridge | #UD | boots | boots |
+| Haswell | boots | boots | boots |
+| max | boots | boots | boots |
+
+mmx64.efi and fbx64.efi started directly on qemu64: the earlier ones stop with #UD, these run. With AlmaLinux's kernel
+in the UKI, Haswell and max boot on both firmwares; on qemu64, Nehalem and IvyBridge shim, systemd-boot and the stub
+run, and then the kernel's own EFI code stops with #UD (shrx). ZWAF is built from AlmaLinux 10 packages, so ZWAF needs
+an x86-64-v3 CPU, whatever the shim does.
+
+NX: a test program that calls code in its own data section, started by this shim, runs on the normal firmware and
+stops with a page fault on the strict NX one. So that firmware does enforce NX on what shim loads.
+
+The probe's matrix of 2026-12-15, repeated on the strict NX firmware (-cpu max) with this repository's systemd-boot,
+stub and MokManager. The shim in it is built by the same Dockerfile with a test CA in place of ours, since only our
+vendor key could sign for the submitted one:
 - booted as expected: M01 to M03 (db with our key, Microsoft's or both), M05 (db with UEFI CA 2011 only, shim signed
-  2011 first), M14 (a newer SbatLevel with nothing of ours), M15 (today's chain, without shim);
+  2011 first), M14 (a newer SbatLevel with nothing of ours), M15 (AlmaLinux's systemd-boot and stub signed with the db
+  key, no shim), M12b (an SbatLevel with systemd-stub.zeroday,2: our stub is at 2);
 - refused as expected: M04 (db with UEFI CA 2011 only, shim signed by the 2023 stand-in), M06 (shim with only
   Microsoft's signature on firmware that trusts only our db), M07 (systemd-boot signed outside our CA), M10 (unsigned
-  UKI), M11, M12 and M13 (an SbatLevel revoking systemd-boot.zeroday, systemd-stub.zeroday and shim.zeroday at
-  generation 2: shim refused systemd-boot, the UKI and itself), M18 (shim 16.0 with AlmaLinux's stub);
-- observed: M09, M16 and M17 booted (AlmaLinux's systemd-boot under shim; a UKI signed with both our db key and the
-  vendor key, under shim and without it);
-- not as first expected: M08 booted (AlmaLinux's stub under shim 16.1, which accepts it) and M19 was refused (shim 16.0
-  with the pre-final stub): hence our requirement of shim 16.1.
-M01 hit one kernel panic in the kernel's own crypto self-test after the chain had worked, and passed on two reruns.
-We did not check whether this OVMF enforces NX. We will run the same matrix with the submitted shim, systemd-boot and
-stub and a real UKI, then on Azure Trusted Launch, before release.
+  UKI), M11 to M13 (an SbatLevel that revokes systemd-boot.zeroday, systemd-stub.zeroday or shim.zeroday at its current
+  generation), M12c (systemd-stub.zeroday,2 against a UKI on our generation 1 stub);
+- observed: M08, M09, M16 and M17 booted (AlmaLinux's stub, AlmaLinux's systemd-boot, and a UKI signed with both our db
+  key and the vendor key, under shim and without it).
+All results were as expected at the first run. M18 and M19 of the probe were about shim 16.0 and were not repeated.
 
+The release: on the strict NX firmware we booted the disk of ZWAF 0.1.152 from its first start until the appliance's
+own boot check reported "good" (Secure Boot, lockdown, the dm-verity root, /var sealed to the TPM, all services), three
+times: as released, without shim (F1); through shim, with its systemd-boot and UKI unchanged but for a test vendor
+signature added as the third (F2); and through shim with the same kernel, initrd and command line on the stub in this
+repository (F3, -cpu Haswell). The UKI of its installer starts through shim too (R3).
+
+We have not tested on real hardware or on Azure with these binaries. Azure Trusted Launch comes once Microsoft has
+signed the shim, before release.
 *******************************************************************************
 ### What exact implementation of Secure Boot in GRUB2 do you have? (Either Upstream GRUB2 shim_lock verifier or Downstream RHEL/Fedora/Debian/Canonical-like implementation)
 Skip this, if you're not using GRUB2.
@@ -376,7 +411,7 @@ None: first submission.
 *******************************************************************************
 ### What is the SHA256 hash of your final shim binary?
 *******************************************************************************
-41b979a5ab2fcbf201f584ef644138fc25207493e57313c8571e3cca2ec625db
+64901928a446e797404e3dc0ffed152be2ece19a8a3a05e94b199cd0fa789d2a
 
 *******************************************************************************
 ### How do you manage and protect the keys used in your shim?
@@ -397,8 +432,11 @@ reach the CA key. Issuing certificates and routine signing are therefore separat
 although both keys are in one vault.
 
 Two more keys sign our binaries today, on firmware where ZERODAY sets the keys. Neither is in the vault and neither
-is embedded in the shim. Shim also checks the firmware db, so it accepts a binary signed with one of them only where
-the firmware db holds that key's certificate:
+is embedded in the shim. Neither certificate has an Extended Key Usage extension (their only extension is
+basicConstraints CA:TRUE), and this shim is built with ENABLE_CODESIGN_EKU=1, so it refuses a binary that carries only
+their signatures, even where the firmware db holds the certificates: in our tests shim refused the systemd-boot and
+the UKI of ZWAF 0.1.152 as released, with both certificates in db (tests/, cases R1 and R2). An earlier version of this answer said
+that shim accepts such a binary; that was wrong. Under shim only the vendor key's signature counts.
 - The firmware db key "ZWAF Secure Boot db 2026" (RSA 2048). Its certificate is in the db of appliances that run with
   our own PK, KEK and db: the ZWAF R28 hardware appliance (key enrolment at the factory prepared; the first units
   ship with the first order), the AWS images we publish with our production keys, and appliances installed from our
@@ -413,9 +451,8 @@ release machine, in Teodor-Cristian Radoi's account, and only he can use them. A
 with the production keys; the PK and KEK also have an offline copy. The PK and KEK sign key database updates only,
 never an image, and no build step mounts them. Builds use the db key and the field lab key read-only, only in
 signing and check steps that have no network: the db key alone in its directory, the field lab key's volume in four
-such steps. The build works this way since 2026-12-18, and 0.1.150, our next release, will be the first image built
-so. Until then the image build step (mkosi, with network) mounted the field lab key's volume writable, and the
-update bundle's signing steps (without network) mounted the whole directory of our release key, which also holds the
+such steps. The build works this way since 2026-12-18, and 0.1.150 was the first image built so. Until then the image
+build step (mkosi, with network) mounted the field lab key's volume writable, and the update bundle's signing steps (without network) mounted the whole directory of our release key, which also holds the
 PK, KEK, db key and the copy of the field lab key; they now mount the release key file alone.
 
 Who manages the vault. Teodor-Cristian Radoi owns the subscription that holds it and so holds its management-plane
@@ -501,19 +538,18 @@ systemd-stub.zeroday is at generation 2 because the stub's SMBIOS fix (below) is
 systemd-stub.zeroday,2 revokes the UKIs built on our earlier stub (0.1.148 and 0.1.149). systemd-boot.zeroday stays
 at 1.
 
-Our UKI, from ZWAF 0.1.150 on (our next release, the first version built on this stub; ukify merges the stub's
-entries, the kernel's and our uki.zeroday entry; the kernel line follows the AlmaLinux kernel in each version, here
-that of 0.1.149):
+Our UKI, here that of ZWAF 0.1.152, the current release (0.1.150 was the first built on this stub; ukify merges the
+stub's entries, the kernel's and our uki.zeroday entry; the kernel line follows the AlmaLinux kernel in each version):
 ```
 sbat,1,SBAT Version,sbat,1,https://github.com/rhboot/shim/blob/main/SBAT.md
 systemd-stub,1,The systemd Developers,systemd,257,https://systemd.io/
 systemd-stub.almalinux,1,AlmaLinux Kitten,systemd,257-33.el10.alma.2-g6a45444,mailto:security@almalinux.org
 systemd-stub.zeroday,2,ZERODAY TECHNOLOGIES,systemd,257-33.el10.alma.2.zeroday,mailto:security@zer0day.ro
-kernel.almalinux,1,AlmaLinux,kernel-core,6.12.0-264.27.2.el10_3.x86_64,mailto:security@almalinux.org
-uki.zeroday,1,ZERODAY TECHNOLOGIES,zwaf,0.1.150,mailto:security@zer0day.ro
+kernel.almalinux,1,AlmaLinux,kernel-core,6.12.0-264.28.1.el10_3.x86_64,mailto:security@almalinux.org
+uki.zeroday,1,ZERODAY TECHNOLOGIES,zwaf,0.1.152,mailto:security@zer0day.ro
 ```
-The current release, 0.1.149, has the same lines with systemd-stub.zeroday,1 and uki.zeroday's version 0.1.149. The
-UKI's kernel command line and its initrd's units are in uki/README.md.
+The installer's UKI carries the same lines. The kernel command lines and the units of both initrds are in
+uki/README.md.
 
 *******************************************************************************
 ### If shim is loading GRUB2 bootloader, which modules are built into your signed GRUB2 image?
@@ -532,13 +568,15 @@ Not applicable: x86_64 only.
 ### What is the origin and full version number of your bootloader (GRUB2 or systemd-boot or other)?
 *******************************************************************************
 systemd-boot 257 from AlmaLinux 10.3's source package systemd-257-33.el10.alma.2 (SHA256 8da506d9...5f27, signature
-checked against the AlmaLinux 10 key), with all of AlmaLinux's patches and four small ones of ours:
+checked against the AlmaLinux 10 key), with all of AlmaLinux's patches and five small ones of ours:
 sbat-almalinux.patch, our SBAT entry added next to AlmaLinux's; stub-sbat-padding.patch, a backport of upstream commit
 b4a1854397e4 that pads the stub's .sbat to 1 KiB so the UKI's entries fit; stub-no-smbios-cmdline.patch, so that under
-Secure Boot the stub ignores the SMBIOS string io.systemd.stub.kernel-cmdline-extra (see the next answers); and
+Secure Boot the stub ignores the SMBIOS string io.systemd.stub.kernel-cmdline-extra (see the next answers);
 stub-sbat-generation.patch, which gives systemd-stub.zeroday generation 2 for that fix while systemd-boot.zeroday stays
-at 1. The last two change only the stub: systemd-bootx64.efi stays the same binary (SHA256 59f7ce50...c5422d), the stub
-is now 961625c0...7409c2. We build only the EFI targets; recipe and log in systemd-boot/.
+at 1; and stub-baseline-x86-64.patch, which removes the stub's five instructions beyond baseline x86-64 (four tzcnt, one
+popcnt, in the splash image code). The last three change only the stub: systemd-bootx64.efi stays the same binary
+(SHA256 59f7ce50...c5422d), the stub is now 517596f8...382d07. We build only the EFI targets; recipe and log in
+systemd-boot/.
 
 *******************************************************************************
 ### If your shim launches any other components apart from your bootloader, please provide further details on what is launched.
@@ -549,8 +587,8 @@ Only MokManager (mmx64.efi from this build, signed with our signing key). We do 
 DEFAULT_LOADER. Both are in this repository as the Dockerfile builds them, unsigned:
 
 ```
-7384097ab50be7c117431f0e18dba1392991c13a0510a30d27d77bd49506e032  mmx64.efi
-385adeeaab1887325311a15869caf5337685367c70691cbe043019e103eb9655  fbx64.efi
+362da5831dcf2de2ff15e2fbaf84d30856f19aa5f7e9aa16423c4763818376a2  mmx64.efi
+ec227494e7db657f9a71068f1422c67a0c0d16a72fec71da05065984b2a07cb4  fbx64.efi
 ```
 
 *******************************************************************************
@@ -562,7 +600,7 @@ or the firmware verifies it. Under Secure Boot the stub also ignores a command l
 UKIs carry their own. Upstream systemd 257's stub still appends the SMBIOS Type 11 string
 io.systemd.stub.kernel-cmdline-extra to the command line (except in a confidential VM), and on a VM that string is
 set by whoever controls the hypervisor. Our stub ignores it under Secure Boot (stub-no-smbios-cmdline.patch, see the
-previous answer); ZWAF 0.1.150, our next release, will be the first version built on it.
+previous answer); ZWAF 0.1.150 was the first version built on it.
 
 systemd-stub hands the initrd what it finds beside the UKI on the ESP: credentials and system and configuration
 extensions. systemd 257 treats them so (AlmaLinux's patches do not change this code):
@@ -585,7 +623,7 @@ What else is read from the ESP: systemd-boot reads loader/loader.conf (no menu, 
 counters in the UKIs' file names and loader/random-seed; the stub adds what it finds beside the UKI (credentials and
 extensions) to the initrd as /.extra archives, which the initrd leaves unused as above. None of it can change the
 signed command line. The command line comes from mkosi.conf of the appliance image and the masks from its
-mkosi.finalize; uki/README.md lists the command line of version 0.1.149 and its initrd's units.
+mkosi.finalize; uki/README.md lists the command line of version 0.1.152 and its initrd's units.
 
 *******************************************************************************
 ### How do the launched components prevent execution of unauthenticated code?
@@ -603,7 +641,7 @@ No.
 *******************************************************************************
 ### What kernel are you using? Which patches and configuration does it include to enforce Secure Boot?
 *******************************************************************************
-AlmaLinux 10.3 kernel-core (6.12.0-264.27.2.el10_3 in version 0.1.149), unchanged, inside our signed UKI. When AlmaLinux publishes a kernel
+AlmaLinux 10.3 kernel-core (6.12.0-264.28.1.el10_3 in version 0.1.152), unchanged, inside our signed UKI. When AlmaLinux publishes a kernel
 security update we build, sign and ship a new image.
 
 *******************************************************************************
@@ -614,9 +652,12 @@ A reasonable timeframe of waiting for a review can reach 2-3 months. Helping us 
 
 For newcomers, the applications labeled as [*easy to review*](https://github.com/rhboot/shim-review/issues?q=is%3Aopen+is%3Aissue+label%3A%22easy+to+review%22) are recommended to start the contribution process.
 *******************************************************************************
-We reproduced and reviewed two open submissions:
+We have reviewed these open submissions, each with a rebuild of the binaries:
 - #603 Memtest86+: https://github.com/rhboot/shim-review/issues/603#issuecomment-7801395500
 - #599 AmZetta Technologies: https://github.com/rhboot/shim-review/issues/599#issuecomment-7801423137
+- #594 OpenText ZENworks: https://github.com/rhboot/shim-review/issues/594#issuecomment-7810873372
+- #581 ZeronsoftN: https://github.com/rhboot/shim-review/issues/581#issuecomment-7810154545
+- #605 Ivanti: https://github.com/rhboot/shim-review/issues/605#issuecomment-8005085684
 
 *******************************************************************************
 ### Add any additional information you think we may need to validate this shim signing application.
@@ -644,38 +685,73 @@ EFI/BOOT/BOOTX64.EFI with systemd-boot and MokManager beside it. We plan to appe
 systemd-boot and the UKIs after the two they carry, so that the firmware of the appliances that start them directly
 today keeps taking, and measuring into PCR 7, the same signature; MokManager carries the vendor key's alone.
 Appliances that run with our own PK, KEK and db do not trust the Microsoft UEFI CA 2023, so we append a signature of
-our own to the Microsoft-signed shim (probe cases M01 and M03, described in the NX answer). First that signature is the db 2026
-key's. Then a db update signed with our KEK, delivered with an image update, is to add our CA to those appliances'
-db; the db 2026 key keeps signing until every appliance has our CA certificate in its db, and only then is it
-retired and its certificate moved to dbx. That db and dbx update is planned, not built yet: a change to db or dbx
-changes PCR 7, so the appliance must first reseal what its TPM holds to the new PCR 7 value. Shim 16.1 is required:
-in the probe, shim 16.0 refused the UKI's embedded kernel and 16.1 booted it.
+our own to the Microsoft-signed shim (cases M01 and M03, described in the NX answer), first the db 2026 key's. Shim
+16.1 is required: in the probe of 2026-12-15, shim 16.0 refused the UKI's embedded kernel and 16.1 booted it.
+
+**PCR 7.** On an appliance with our own keys the shim adds two events to PCR 7. Read from the TCG event logs of the
+0.1.152 disk (tests/pcr7/, cases P1, P3 and F2), after the unchanged SecureBoot, PK, KEK, db, dbx and separator events:
+
+| | EV_EFI_VARIABLE_AUTHORITY events | PCR 7 (SHA256) in the test |
+|---|---|---|
+| Today, without shim | db (the certificate that allowed systemd-boot) | 05283e0ac95669ee... |
+| Through shim | db (the certificate that allowed shim), SbatLevel, MokListRT (our CA) | bc7135093ae16e49... |
+
+Adding the vendor signature as the third to the files changes nothing by itself: the firmware still takes the signature
+it took before, and PCR 7 stays the same (case P3). The step to shim does change PCR 7, so an update that brings shim to an existing appliance must first
+reseal what its TPM holds (the key of /var among them) to the new value. That is planned, not built yet; new
+installations are sealed with shim in place, as in case F2, where the appliance sealed /var under shim at its first
+start. The values above are of the test machine: PK, KEK and part of db are test certificates there.
+
+**Firmware keys and dbx, per appliance generation.** This concerns only appliances whose firmware holds our own keys.
+On machines with Microsoft's keys we change neither db nor dbx. Nothing below is built yet, except where it says
+"today".
+
+| Appliances | PK, KEK and db today | Signature the firmware takes today | Planned in db | Planned in dbx |
+|---|---|---|---|---|
+| Installed from images up to 0.1.133, and AWS images published before the production keys | the field lab certificate, as all three | the first, field lab key | the migration to our production PK, KEK and db; the field lab certificate then leaves db | the field lab certificate, only once no image carries its signature |
+| Installed from images after 0.1.133 on a firmware in setup mode, and AWS images with the production keys | our production PK and KEK; db: db 2026 | the second, db 2026 key | our CA added, then the db 2026 certificate removed | the db 2026 certificate, only once no image carries its signature |
+| ZWAF R28 hardware appliance (first units ship with the first order) | our production PK and KEK; db: db 2026, Microsoft Corporation UEFI CA 2011 and Microsoft Option ROM UEFI CA 2023 | the second, db 2026 key | as the row above; the two Microsoft certificates stay | as the row above, beside the firmware's own dbx |
+
+The order matters: a firmware refuses a file when dbx holds the certificate of any of its signatures, even if db
+allows another one (in our tests OVMF refused a UKI signed with both the db key and the vendor key once the db
+certificate was in dbx, case D1, and a shim that carries our db key's signature beside Microsoft's, case D3; started
+through shim, that UKI still ran on its vendor signature, case D4). So our images stop carrying a key's signature before its certificate goes to dbx. If a single flawed image has to be revoked
+on these appliances earlier, dbx takes the SHA256 Authenticode hashes of its systemd-boot or UKI instead.
+
+Status on 2026-12-24:
+- the KEK-signed db and dbx updates: planned, not built, no date set. A change to db or dbx changes PCR 7, so the
+  appliance must first reseal what its TPM holds to the new value;
+- the migration from the field lab key: planned, not built, no date set. Until then that key keeps signing every image
+  for customers, as the first signature. Up to 2026-12-18 our image build, a step with network, mounted the volume that
+  holds it writable (see the key custody answer); the migration is what ends the trust in it;
+- neither is part of the trust in this shim: it embeds our CA only, and refuses what those two keys sign.
 
 **Revocation.** From 0.1.148 on, every binary that shim loads, directly or through systemd-boot, carries an SBAT entry
 of ours, and every security fix in it raises that entry's generation: systemd-boot.zeroday for systemd-boot, systemd-stub.zeroday
 for the stub (and so for every UKI built on it), uki.zeroday for what a UKI holds (its initrd, its command line, the
-kernel it pins). In the probe, an SbatLevel that revoked systemd-boot.zeroday, systemd-stub.zeroday or shim.zeroday
+kernel it pins). In our tests, an SbatLevel that revoked systemd-boot.zeroday, systemd-stub.zeroday or shim.zeroday
 made shim refuse systemd-boot, the UKI or itself (cases M11 to M13). The first such raise is already made:
 systemd-stub.zeroday is at generation 2 for the stub's SMBIOS fix, so an SbatLevel with systemd-stub.zeroday,2 revokes
-the UKIs built on our earlier stub (0.1.148 and 0.1.149). The UKIs up to 0.1.147 are built on AlmaLinux's stub and
-carry no entry of ours, and shim does not revoke a binary by an entry it does not carry. No UKI is signed with the
+the UKIs built on our earlier stub (0.1.148 and 0.1.149; tested, cases M12b and M12c). The UKIs up to 0.1.147 are
+built on AlmaLinux's stub and carry no entry of ours, and shim does not revoke a binary by an entry it does not carry. No UKI is signed with the
 vendor key yet, so on machines that trust only Microsoft's keys shim refuses all of them anyway; on appliances with
 our own keys, the UKIs up to 0.1.147 can be revoked only through dbx or by retiring the db 2026 key, both planned
-(below). The raised generation reaches the machines so:
+(above). The raised generation reaches the machines so:
 
-1. Machines that trust only Microsoft's keys: we ask the shim maintainers to add our raised entry to the upstream
-   SbatLevel revocations, which already hold vendor entries (shim 16.1's SbatLevel_Variable.txt has grub.debian,4 in
+1. Machines that trust only Microsoft's keys: when a UKI or systemd-boot signed with the vendor key has to be revoked,
+   we ask the shim maintainers to add our raised entry to the upstream SbatLevel revocations, which already hold
+   vendor entries (shim 16.1's SbatLevel_Variable.txt has grub.debian,4 in
    2023012900 and 2024010900, grub.peimage,2 in 2024040900 and grub.proxmox,2 in 2025051000). Then we ship a new shim,
    through a new review, built with SBAT_AUTOMATIC_DATE set to that payload's date, so that it writes the payload to
    SbatLevel on every machine it boots. The submitted build leaves SBAT_AUTOMATIC_DATE at shim 16.1's default,
    2024040900. Our entry has to be in the upstream file: a later upstream payload without it, written by any newer
    shim, would replace one that only our shim carried.
+   We have not sent such a request and see no need for one today: the vendor key has signed no UKI and no systemd-boot
+   yet, and shim refuses one that carries only our two other signatures, so there is nothing to revoke.
 2. Appliances that run with our own PK, KEK and db (the ZWAF R28 hardware appliance, the AWS images we publish with
    our production keys, appliances installed from our images after version 0.1.133 on a firmware in setup mode): a
-   dbx update with
-   the revoked binaries' hashes, signed with our KEK (which never signs an image) and delivered with an image update.
-   This route is planned, not built yet: a change to dbx changes PCR 7, so the appliance must first reseal what its
-   TPM holds to the new PCR 7 value.
+   dbx update with the revoked binaries' hashes, signed with our KEK (which never signs an image) and delivered with an
+   image update. This route is planned, not built yet (status above).
 
 **An older A/B slot with an unrevoked UKI.** The appliance keeps the previous version's UKI on the ESP, so that a
 failed update can fall back to it. That UKI is signed and, until it is revoked, boots if it is chosen. If its version
@@ -683,11 +759,11 @@ has a flaw, it is revoked like any other: through uki.zeroday (or the entry of t
 machines that trust only Microsoft's keys, for the UKIs that carry our entries (0.1.148 on), and through dbx on
 appliances with our own keys; then shim or the firmware refuses it wherever it is. In addition, an update removes the
 UKIs whose generations it revokes from the ESP once the new version is confirmed (its boot blessed by systemd's boot
-assessment); before that, a failed trial still falls back to the previous version. This will ship in ZWAF 0.1.150,
-our next release and the first version on the new stub: once confirmed, it removes the UKIs of 0.1.149 and older from
+assessment); before that, a failed trial still falls back to the previous version. This shipped in ZWAF 0.1.150,
+the first version on the new stub: once confirmed, it removes the UKIs of 0.1.149 and older from
 the ESP (it counts a UKI without our entry as generation 1). It stops only the automatic fallback to a revoked UKI; it
 is not itself a revocation. The appliance also keeps a security version floor in the TPM, raised after a blessed boot
-(0.1.150 will raise it to 3); it is checked when an update is staged, and it is not part of the TPM unseal policy, so
+(0.1.150 raised it to 3); it is checked when an update is staged, and it is not part of the TPM unseal policy, so
 it does not stop an older UKI already on the ESP from booting.
 
 If the signing key were compromised: we revoke its certificate, put it in vendor_dbx of a new shim (a new review),
